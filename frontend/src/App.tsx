@@ -14,7 +14,7 @@ export const App: React.FC = () => {
       <AuthProvider>
         <CartProvider>
           <MainHeader />
-          <main className="flex-1 flex flex-col">
+          <main className="flex-1 flex flex-col bg-gray-100">
             <AppRoutes />
           </main>
           <MainFooter name="Photography App" />

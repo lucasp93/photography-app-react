@@ -70,9 +70,9 @@ export const ContactPage: React.FC = () => {
           <div className="flex justify-center mb-4">
             <Camera className="w-10 h-10 text-neutral-400" />
           </div>
-          <h3 className="text-4xl md:text-5xl font-light tracking-wide uppercase">
+          <h1 className="text-4xl md:text-5xl font-light tracking-wide capitalize">
             Let's Capture Memories
-          </h3>
+          </h1>
           <p className="mt-4 text-neutral-400 max-w-xl mx-auto text-sm md:text-base tracking-wider">
             Available for bookings worldwide. Fill out the form below or reach out directly to discuss your upcoming project.
           </p>

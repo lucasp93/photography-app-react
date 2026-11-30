@@ -4,9 +4,9 @@ import { Card, ListGroup } from 'react-bootstrap';
 export const ExperiencePage: React.FC = () => {
     return (
         <div className="flex flex-col items-center flex-1 bg-gray-100 py-6">
-            <h3 className="text-4xl md:text-5xl font-light tracking-wide uppercase">
+            <h1 className="text-4xl md:text-5xl font-light tracking-wide capitalize">
                 Experiences
-            </h3>
+            </h1>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 mb-4 px-4 w-full max-w-7xl">
                 <Card border="secondary">
                     <Card.Header>The journey from start to gallery</Card.Header>

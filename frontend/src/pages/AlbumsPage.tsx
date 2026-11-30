@@ -52,7 +52,9 @@ export const AlbumPage: React.FC = () => {
     return (
         <div className="flex-1 flex flex-col">
             <div className="flex flex-col items-center justify-center flex-1 bg-gray-100 px-4 py-6">
-                <h4 className="mb-4 font-serif text-3xl sm:text-4xl font-bold text-center bg-transparent">{event_name?.toUpperCase()}</h4>
+                <h1 className="mb-4 font-serif text-3xl sm:text-4xl font-bold text-center bg-transparent">
+                    {event_name ? event_name.charAt(0).toUpperCase() + event_name.slice(1) : ''}
+                </h1>
                 {isAuthenticated && user?.role === 'admin' ?
                     <Button variant="contained" className="mx-auto mb-4" onClick={handleAddClick}>Add Album</Button>
                     : null

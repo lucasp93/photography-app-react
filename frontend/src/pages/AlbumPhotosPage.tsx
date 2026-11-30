@@ -91,7 +91,9 @@ export const AlbumPhotosPage: React.FC = () => {
     return (
         <div className="flex-1 flex flex-col">
             <div className="flex flex-col items-center justify-center flex-1 bg-gray-100 px-4 pt-5 pb-5">
-                <h4 className={`mb-4 font-serif text-3xl sm:text-4xl font-bold text-center bg-transparent ${isAuthenticated && user?.role === 'admin' ? 'mt-2' : ''}`}>{album?.name?.toUpperCase()}</h4>
+                <h1 className={`mb-4 font-serif text-3xl sm:text-4xl font-bold text-center bg-transparent ${isAuthenticated && user?.role === 'admin' ? 'mt-2' : ''}`}>
+                    {album ? album.name : ''}
+                </h1>
                 {isAuthenticated && user?.role === 'admin' ?
                     <Button variant="contained" className="mx-auto mb-4" onClick={handleAddClick}>Add Photo</Button>
                     : null

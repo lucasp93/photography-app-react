@@ -9,9 +9,9 @@ import PhotoCameraBackIcon from '@mui/icons-material/PhotoCameraBack';
 export const TestimonialsPage: React.FC = () => {
     return (
         <div className="flex flex-col items-center justify-start md:justify-center flex-1 bg-gray-200 px-3 sm:px-4 py-4 sm:py-6">
-            <h3 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-wide uppercase mb-2">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-wide capitalize mb-2">
                 Testimonials
-            </h3>
+            </h1>
             <div className="w-full max-w-4xl min-w-0 px-0 sm:px-4 py-3 sm:py-6 mx-auto">
                 <Carousel fade>
                     <Carousel.Item>
