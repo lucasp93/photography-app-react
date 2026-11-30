@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
+import axios from 'axios';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
@@ -10,7 +11,35 @@ import ToggleButton from '@mui/material/ToggleButton';
 import type { Photo } from '../interfaces/interfaces';
 import { Button } from 'react-bootstrap';
 import { useCart } from '../context/CartContext';
-import { photoSizesArray, PhotoPriceArray } from '../constants/app.constant';
+import { PhotoPriceArray } from '../constants/app.constant';
+import { ApiUrls } from '../utils/ApiUrls';
+
+interface PrintPriceItem {
+    size: string;
+    price: number;
+}
+
+let cachedPrintPrices: PrintPriceItem[] | null = null;
+let printPricesRequest: Promise<PrintPriceItem[]> | null = null;
+
+function fetchPrintPrices(): Promise<PrintPriceItem[]> {
+    if (cachedPrintPrices) {
+        return Promise.resolve(cachedPrintPrices);
+    }
+    if (!printPricesRequest) {
+        printPricesRequest = axios
+            .get<PrintPriceItem[]>(ApiUrls.getPrintPrices)
+            .then(({ data }) => {
+                if (Array.isArray(data) && data.length > 0) {
+                    cachedPrintPrices = data;
+                    return data;
+                }
+                return PhotoPriceArray;
+            })
+            .catch(() => PhotoPriceArray);
+    }
+    return printPricesRequest;
+}
 
 const style = {
     position: 'absolute',
@@ -40,7 +69,22 @@ export const PrintSizeModal: React.FC<{
 }> = ({ photo, size, trigger, showAddToCartButton = false }) => {
     const [open, setOpen] = useState<boolean>(false);
     const [photoSize, setPhotoSize] = useState<string | null>('15x20');
+    const [printPrices, setPrintPrices] = useState<PrintPriceItem[]>(
+        () => cachedPrintPrices ?? PhotoPriceArray
+    );
     const { addItem, updateSize } = useCart();
+
+    useEffect(() => {
+        let isMounted = true;
+        fetchPrintPrices().then((prices) => {
+            if (isMounted) {
+                setPrintPrices(prices);
+            }
+        });
+        return () => {
+            isMounted = false;
+        };
+    }, []);
     const handleOpen = () => { setOpen(true) };
     const handleClose = () => { setOpen(false); };
 
@@ -57,14 +101,14 @@ export const PrintSizeModal: React.FC<{
 
     const handleChangeSize = () => {
         // Get new size price
-        const newPrice = PhotoPriceArray.find((item) => item.size === photoSize)?.price ?? 20;
+        const newPrice = printPrices.find((item) => item.size === photoSize)?.price ?? 20;
         updateSize(photo.id, photoSize ? photoSize : '15x20', newPrice);
         setOpen(false);
     }
 
     const handleAddToCart = () => {
         if (photoSize === null) return;
-        const photoPrice = PhotoPriceArray.find((item) => item.size === photoSize)?.price ?? 20; // Default price if not found
+        const photoPrice = printPrices.find((item) => item.size === photoSize)?.price ?? 20; // Default price if not found
         addItem(photo, photoSize, photoPrice);
         handleClose();
     };
@@ -110,9 +154,9 @@ export const PrintSizeModal: React.FC<{
                                             gap: 1,
                                         }}
                                     >
-                                        {photoSizesArray.map((size) => (
-                                            <ToggleButton key={size} value={size} className="border border-neutral-400 rounded-xl p-2">
-                                                {size}
+                                        {printPrices.map(({ size: optionSize }) => (
+                                            <ToggleButton key={optionSize} value={optionSize} className="border border-neutral-400 rounded-xl p-2">
+                                                {optionSize}
                                             </ToggleButton>
                                         ))}
                                     </ToggleButtonGroup>

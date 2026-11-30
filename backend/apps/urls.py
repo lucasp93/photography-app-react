@@ -5,6 +5,9 @@ from rest_framework_simplejwt.views import (
     TokenVerifyView,
 )
 
+from apps.chatbot.views import ChatView
+from apps.print_prices import PrintPricesView
+
 from apps.users.serializers import CustomTokenObtainPairSerializer
 
 
@@ -19,4 +22,8 @@ urlpatterns = [
     # Endpoint to get a new access token using a refresh token
     path("token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
     path("token/verify/", TokenVerifyView.as_view(), name="token_verify"),
+    # Gemini chatbot
+    path("chat/", ChatView.as_view(), name="chat-bot"),
+    # Print prices
+    path("print-prices/", PrintPricesView.as_view(), name="print-prices"),
 ]

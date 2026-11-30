@@ -80,3 +80,8 @@ export interface EmailProps {
     email: string;
     message: string;
 }
+
+export interface ChatMessage {
+    role: 'user' | 'model';
+    text: string;
+}

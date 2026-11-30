@@ -13,6 +13,7 @@ dependencies = [
     "djangorestframework>=3.18.0",
     "djangorestframework-simplejwt>=5.5.1",
     "drf-nested-routers>=0.95.3",
+    "google-genai>=3.6.1",
     "phonenumbers>=8.5.0",
     "psycopg2-binary>=2.9.12",
     "python-dotenv>=1.0.1",

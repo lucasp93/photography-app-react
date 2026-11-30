@@ -6,6 +6,7 @@ import MainFooter from './components/MainFooter';
 import AppRoutes from './routes/AppRoutes';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
+import { ChatbotWidget } from './components/ChatbotWidget';
 
 export const App: React.FC = () => {
   return (
@@ -17,6 +18,7 @@ export const App: React.FC = () => {
             <AppRoutes />
           </main>
           <MainFooter name="Photography App" />
+          <ChatbotWidget />
         </CartProvider>
       </AuthProvider>
     </BrowserRouter>

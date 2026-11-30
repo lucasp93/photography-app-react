@@ -27,4 +27,8 @@ export const ApiUrls = {
     deleteUser: '/api/users',
     updateUser: '/api/users/:id/',
     confirmPasswordReset: '/api/password/reset/confirm/',
+    // Chatbot
+    chatBot: "/api/chat/",
+    // Print prices
+    getPrintPrices: "/api/print-prices/",
 }
