@@ -45,7 +45,9 @@ export interface Order {
     client_name: string;
     client_contact: string;
     client_email: string;
+    created_at: Date;
     price: number;
+    status: string;
     photos: Photo[];
 }
 

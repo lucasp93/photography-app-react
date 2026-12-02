@@ -14,7 +14,16 @@ class OrderSerializer(serializers.ModelSerializer):
         many=True,
         queryset=Photo.objects.all(),
         write_only=True,
-        required=False
+        required=False,
+    )
+
+    status = serializers.ChoiceField(
+        choices=Order.STATUS_CHOISES,
+        error_messages={
+            "invalid_choice": f"Invalid stastus. Must be one of: {list}".format(
+                list=Order.STATUS_CHOISES
+            )
+        },
     )
 
     def validate_order_number(self, value):
@@ -33,6 +42,7 @@ class OrderSerializer(serializers.ModelSerializer):
             "price",
             "photos",
             "photo_ids",
+            "status",
             "created_at",
             "updated_at",
         ]

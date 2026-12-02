@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import HomePage from '../pages/HomePage';
 import AlbumsPage from '../pages/AlbumsPage';
 import ContactPage from '../pages/ContactPage';
@@ -17,11 +17,13 @@ import { OrderListPage } from '../pages/OrderListPage';
 import { ResetPasswordRequestPage } from '../pages/ResetPasswordRequestPage';
 import { FavouritesPage } from '../pages/FavoritesPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
+import { StatisticsPage } from '../pages/StatisticsPage';
 
 function AppRoutes() {
     return (
         <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
             <Route path="/portfolio/:event_name" element={<AlbumsPage />} />
             <Route path='/contact' element={<ContactPage />} />
             <Route path='/info/experience' element={<ExperiencePage />} />
@@ -32,6 +34,7 @@ function AppRoutes() {
             <Route path='/login' element={<LoginPage />} />
             <Route path='/signup' element={<SignUpPage />} />
             <Route path='/checkout/cart' element={<CheckoutPage />} />
+            <Route path='/statistics' element={<StatisticsPage />} />
             {/* Protected Routes Group */}
             {/* Unauthenticated users attempting to access any child route will be redirected to "/" */}
             <Route element={<ProtectedRoute redirectTo="/" />}>

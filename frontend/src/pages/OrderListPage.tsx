@@ -21,11 +21,13 @@ export const OrderListPage: React.FC = () => {
     const [filterOrderNumber, setFilterOrderNumber] = useState<string>('');
     const [filterClientName, setFilterClientName] = useState<string>('');
     const [filterClientEmail, setFilterClientEmail] = useState<string>('');
+    const [filterStatus, setFilterStatus] = useState<string>('');
 
     const handleClearFilters = () => {
         setFilterOrderNumber('');
         setFilterClientName('');
         setFilterClientEmail('');
+        setFilterStatus('');
         setCurrentPage(1);
     };
 
@@ -80,8 +82,11 @@ export const OrderListPage: React.FC = () => {
         const matchesEmail = (item.client_email ?? '')
             .toLowerCase()
             .includes(filterClientEmail.trim().toLowerCase());
+        const matchesStatus = (item.status ?? '')
+            .toLowerCase()
+            .includes(filterStatus.trim().toLowerCase());
 
-        return matchesOrder && matchesClient && matchesEmail;
+        return matchesOrder && matchesClient && matchesEmail && matchesStatus;
     });
 
     // 2. Pagination Calculations
@@ -126,7 +131,7 @@ export const OrderListPage: React.FC = () => {
 
                     {/* Filter Inputs */}
                     <Row className="g-2 align-items-center">
-                        <Col md={3}>
+                        <Col md={2}>
                             <Form.Control
                                 size="sm"
                                 type="text"
@@ -138,7 +143,7 @@ export const OrderListPage: React.FC = () => {
                                 }}
                             />
                         </Col>
-                        <Col md={4}>
+                        <Col md={3}>
                             <Form.Control
                                 size="sm"
                                 type="text"
@@ -149,6 +154,25 @@ export const OrderListPage: React.FC = () => {
                                     setCurrentPage(1);
                                 }}
                             />
+                        </Col>
+                        <Col md={2}>
+                            <Form.Select
+                                size="sm"
+                                name="status"
+                                aria-label="Default select status"
+                                value={filterStatus}
+                                onChange={(e) => {
+                                    setFilterStatus(e.target.value)
+                                    setCurrentPage(1);
+                                }}
+                            >
+                                <option value="">Select Status</option>
+                                <option value="pending">pending</option>
+                                <option value="confirmed">confirmed</option>
+                                <option value="canceled">canceled</option>
+                                <option value="completed">completed</option>
+                                <option value="delivered">delivered</option>
+                            </Form.Select>
                         </Col>
                         <Col md={3}>
                             <Form.Control
@@ -168,7 +192,7 @@ export const OrderListPage: React.FC = () => {
                                 size="sm"
                                 className="w-100"
                                 onClick={handleClearFilters}
-                                disabled={!filterOrderNumber && !filterClientName && !filterClientEmail}
+                                disabled={!filterOrderNumber && !filterClientName && !filterClientEmail && !filterStatus}
                             >
                                 Clear Filters
                             </Button>
@@ -186,6 +210,7 @@ export const OrderListPage: React.FC = () => {
                                 <th>Email</th>
                                 <th>Contact</th>
                                 <th>Price</th>
+                                <th>Status</th>
                                 <th>Photos</th>
                                 {currentItems.length > 0 ?
                                     <th className="text-center" style={{ width: '120px' }}>
@@ -211,6 +236,7 @@ export const OrderListPage: React.FC = () => {
                                         <td>{item.client_email ?? '—'}</td>
                                         <td>{item.client_contact ?? '—'}</td>
                                         <td>{item.price ?? '—'}</td>
+                                        <td>{item.status ?? '-'}</td>
                                         <td className="align-items-center">
                                             <Row className="align-items-center justify-content-center">
                                                 <Col>

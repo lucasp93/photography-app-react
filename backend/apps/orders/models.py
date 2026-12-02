@@ -6,6 +6,14 @@ from phonenumber_field.modelfields import PhoneNumberField  # type:ignore
 
 
 class Order(models.Model):
+    STATUS_CHOISES = (
+        ("pending", "Pending"),
+        ("confirmed", "Confirmed"),
+        ("canceled", "Canceled"),
+        ("completed", "Completed"),
+        ("delivered", "Delivered"),
+    )
+
     order_number = models.CharField(
         max_length=200,
         unique=True,
@@ -21,6 +29,8 @@ class Order(models.Model):
     client_email = models.EmailField()
     client_contact = PhoneNumberField()
     price = models.DecimalField(max_digits=10, decimal_places=2)
+    status = models.CharField(max_length=200, choices=STATUS_CHOISES, default="pending")
+    idempotency_key = models.CharField(max_length=64, unique=True, null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -39,9 +49,7 @@ class Order(models.Model):
             self.order_number = f"{prefix}-{random_str}"
 
             # Double-check uniqueness in case of extreme edge collision
-            while (
-                Order.objects.filter(
-                    order_number=self.order_number)).exists():
+            while (Order.objects.filter(order_number=self.order_number)).exists():
                 ramdom_str = uuid.uuid4().hex[:8].upper()
                 self.order_number = f"{prefix}-{ramdom_str}"
 
@@ -55,6 +63,7 @@ class Order(models.Model):
             "client_email": self.client_email,
             "client_contact": self.client_contact,
             "price": self.price,
+            "status": self.status,
             "created_at": self.created_at.isoformat(),
             "updated_at": self.updated_at.isoformat(),
         }

@@ -110,10 +110,14 @@ export async function apiGet<T = any>(path: string): Promise<T> {
   return (await res.json()) as T;
 }
 
-export async function apiPost<T = any>(path: string, body: any): Promise<T> {
+export async function apiPost<T = any>(
+  path: string,
+  body: any,
+  extraHeaders?: Record<string, string>,
+): Promise<T> {
   const res = await authFetch(path, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...extraHeaders },
     body: JSON.stringify(body),
   });
 

@@ -13,7 +13,7 @@ import { DrawerContent } from './DrawerContent';
 
 
 export const UserDropdownComponent: React.FC = () => {
-    const adminSettings = ['Users', 'Albums', 'Photos', 'Orders', 'Login', 'Logout'];
+    const adminSettings = ['Users', 'Albums', 'Photos', 'Orders', 'Statistics', 'Login', 'Logout'];
     const userSettings = ['Favourites', 'Logout'];
     const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(null);
     const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) => setAnchorElUser(event.currentTarget);
@@ -37,6 +37,9 @@ export const UserDropdownComponent: React.FC = () => {
                 break;
             case 'Orders':
                 navigate('/orders');
+                break;
+            case 'Statistics':
+                navigate('/statistics');
                 break;
             case 'Logout':
                 logout();

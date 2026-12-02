@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -53,14 +53,22 @@ export interface CreateOrderPayload {
     price: number;
 }
 
-const defaultCreateOrder = (order: CreateOrderPayload): Promise<unknown> =>
-    api.apiPost(ApiUrls.createOrder, order);
+const createIdempotencyKey = (): string =>
+    globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+const defaultCreateOrder = (order: CreateOrderPayload, idempotencyKey?: string): Promise<unknown> =>
+    api.apiPost(
+        ApiUrls.createOrder,
+        order,
+        idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : undefined,
+    );
 
 export const FinishOrderModal: React.FC<{
     trigger?: React.ReactNode;
-    onSubmitOrder?: (order: CreateOrderPayload) => Promise<unknown>;
+    onSubmitOrder?: (order: CreateOrderPayload, idempotencyKey?: string) => Promise<unknown>;
 }> = ({ trigger, onSubmitOrder = defaultCreateOrder }) => {
     const [open, setOpen] = useState(false);
+    const idempotencyKeyRef = useRef<string>(createIdempotencyKey());
     const handleOpen = () => { setOpen(true) };
     const handleClose = () => { setOpen(false) };
     const { items, totalPrice, clearCart } = useCart();
@@ -129,9 +137,10 @@ export const FinishOrderModal: React.FC<{
 
         try {
             // Create order
-            await onSubmitOrder(newOrder);
+            await onSubmitOrder(newOrder, idempotencyKeyRef.current);
 
             setSuccessMessage('Order created successfully!');
+            idempotencyKeyRef.current = createIdempotencyKey();
             clearCart();
             setOpen(false);
             navigate('/');
