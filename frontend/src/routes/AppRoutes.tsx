@@ -34,7 +34,6 @@ function AppRoutes() {
             <Route path='/login' element={<LoginPage />} />
             <Route path='/signup' element={<SignUpPage />} />
             <Route path='/checkout/cart' element={<CheckoutPage />} />
-            <Route path='/statistics' element={<StatisticsPage />} />
             {/* Protected Routes Group */}
             {/* Unauthenticated users attempting to access any child route will be redirected to "/" */}
             <Route element={<ProtectedRoute redirectTo="/" />}>
@@ -46,6 +45,7 @@ function AppRoutes() {
                 <Route path='/albums/edit/:id' element={<FormPage target={"album"} action={"update"} />} />
                 <Route path="/photos/create/:album_id" element={<FormPage target={"photo"} action={"create"} />} />
                 <Route path='/favourites' element={<FavouritesPage />} />
+                <Route path='/statistics' element={<StatisticsPage />} />
             </Route>
         </Routes>
     )

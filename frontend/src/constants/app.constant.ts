@@ -22,3 +22,5 @@ export const PhotoPriceArray = [
     { 'size': '50x60', 'price': 48 },
     { 'size': '60x90', 'price': 50 },
 ]
+
+export const OrderStatusArray = ['pending', 'confirmed', 'cancelled', 'completed', 'delivered'];

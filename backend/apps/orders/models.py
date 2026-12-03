@@ -9,7 +9,7 @@ class Order(models.Model):
     STATUS_CHOISES = (
         ("pending", "Pending"),
         ("confirmed", "Confirmed"),
-        ("canceled", "Canceled"),
+        ("cancelled", "Cancelled"),
         ("completed", "Completed"),
         ("delivered", "Delivered"),
     )
@@ -30,7 +30,9 @@ class Order(models.Model):
     client_contact = PhoneNumberField()
     price = models.DecimalField(max_digits=10, decimal_places=2)
     status = models.CharField(max_length=200, choices=STATUS_CHOISES, default="pending")
-    idempotency_key = models.CharField(max_length=64, unique=True, null=True, blank=True)
+    idempotency_key = models.CharField(
+        max_length=64, unique=True, null=True, blank=True
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

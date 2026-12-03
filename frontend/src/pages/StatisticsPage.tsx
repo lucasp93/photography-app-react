@@ -1,31 +1,74 @@
 import React, { useState, useCallback, useEffect, useMemo } from 'react';
 import { Card, Form, Spinner } from 'react-bootstrap';
 import { LineChart } from '@mui/x-charts/LineChart';
+import { pieClasses, PieChart } from '@mui/x-charts/PieChart';
+import { useDrawingArea } from '@mui/x-charts/hooks';
+import { styled } from '@mui/material/styles';
+import type { Theme } from '@mui/material/styles';
+
+import Stack from '@mui/material/Stack';
 import Alert from '@mui/material/Alert';
 
 import type { Order } from '../interfaces/interfaces';
 import { Typography } from '@mui/material';
 
 import { getOrders } from '../services/orderService';
+import { OrderStatusArray } from '../constants/app.constant';
 
-const testSoldPhoto = [
-    { name: 'tesphoto1', copies: 20, barValue: 20 },
-    { name: 'testphoto2', copies: 50, barValue: 50 },
-    { name: 'testphoto3', copies: 15, barValue: 15 },
-    { name: 'testphoto4', copies: 120, barValue: 120 },
-    { name: 'testphoto5', copies: 99, barValue: 99 },
-];
+// Pie chart settings and styling
+const STATUS_COLORS: Record<string, string> = {
+    pending: '#FFBB28',
+    confirmed: '#1976D2',
+    cancelled: '#EF4444',
+    completed: '#22C55E',
+    delivered: '#00C49F',
+};
+
+const settings = {
+    margin: { right: 5 },
+    width: 240,
+    height: 220,
+};
+
+const StyledText = styled('text')(({ theme }: { theme: Theme }) => ({
+    fill: theme.palette.text.primary,
+    textAnchor: 'middle',
+    dominantBaseline: 'central',
+    fontSize: 20,
+}));
+
+interface PieCenterLabelProps {
+    total: number;
+}
+
+function PieCenterLabel({ total }: PieCenterLabelProps): React.ReactElement {
+    const { width, height, left, top } = useDrawingArea();
+    const centerX = left + width / 2;
+    const centerY = top + height / 2;
+    return (
+        <StyledText x={centerX} y={centerY}>
+            <tspan x={centerX} dy="-0.35em" fontSize={24} fontWeight={700}>
+                {total}
+            </tspan>
+            <tspan x={centerX} dy="1.3em" fontSize={13} fill="#6b7280">
+                Orders
+            </tspan>
+        </StyledText>
+    );
+}
 
 export const StatisticsPage: React.FC = () => {
     const [orders, setOrders] = useState<Order[]>([]);
     const [errorMessage, setErrorMessage] = useState<string>('');
     const [loading, setLoading] = useState<boolean>(false);
     const [totalSales, setTotalSales] = useState<number>(0);
-    const [totalCanceled, setTotalCanceled] = useState<number>(0);
+    const [totalCancelled, setTotalCancelled] = useState<number>(0);
     const [totalOrders, setTotalOrders] = useState<number>(0);
     const [totalCustomers, setTotalCustomers] = useState<number>(0);
     const [totalAverageSales, setTotalAverageSales] = useState<number>(0);
     const [totalPending, setTotalPending] = useState<number>(0);
+    // Pie chart 
+    const [key, rerender] = React.useReducer((x) => x + 1, 0);
 
     const currentYear = new Date().getFullYear();
     const monthsArray = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -96,7 +139,7 @@ export const StatisticsPage: React.FC = () => {
     }, [fetchOrders]);
 
     useEffect(() => {
-        const canceled = filteredOrders.filter((order) => order.status === 'canceled').length;
+        const cancelled = filteredOrders.filter((order) => order.status === 'cancelled').length;
         const pending = filteredOrders.filter((order) => order.status === 'pending').length;
         const totalSales = filteredOrders
             .filter((order) => order.status === 'completed')
@@ -107,7 +150,7 @@ export const StatisticsPage: React.FC = () => {
         ).size;
         const average = customers > 0 ? totalSales / customers : 0;
         setTotalSales(totalSales);
-        setTotalCanceled(canceled);
+        setTotalCancelled(cancelled);
         setTotalPending(pending);
         setTotalOrders(total);
         setTotalCustomers(customers);
@@ -196,6 +239,21 @@ export const StatisticsPage: React.FC = () => {
         [buildTimeSeriesDataset, filteredOrders]
     );
 
+    // Status pie chart dataset
+    const statusPieDataset = useMemo(
+        () =>
+            OrderStatusArray.map((status) => {
+                const count = filteredOrders.filter((order) => order.status === status).length;
+                return {
+                    id: status,
+                    label: status.charAt(0).toUpperCase() + status.slice(1),
+                    value: count,
+                    color: STATUS_COLORS[status] ?? '#9CA3AF',
+                };
+            }).filter((item) => item.value > 0),
+        [filteredOrders]
+    );
+
     if (loading) return (
         <div className='flex min-h-screen items-center justify-center'>
             <Spinner animation="border" />
@@ -243,7 +301,7 @@ export const StatisticsPage: React.FC = () => {
                 </Card>
             </div>
             {filteredOrders.length === 0 ? (
-                <div className="flex min-h-screen items-center justify-center w-full mx-auto">
+                <div className="flex items-center justify-center w-full mx-auto">
                     <Alert severity='info'>No orders found</Alert>
                 </div>
             ) : (
@@ -260,8 +318,8 @@ export const StatisticsPage: React.FC = () => {
                             </Card>
                             <Card>
                                 <Card.Body>
-                                    <Card.Title>Canceled</Card.Title>
-                                    <Card.Text>{totalCanceled}</Card.Text>
+                                    <Card.Title>Cancelled</Card.Title>
+                                    <Card.Text>{totalCancelled}</Card.Text>
                                 </Card.Body>
                             </Card>
                             <Card>
@@ -289,6 +347,35 @@ export const StatisticsPage: React.FC = () => {
                                 series={[{ dataKey: 'total', label: `Total Orders: ${totalOrders}` }]}
                                 height={300}
                             />
+                        </Card>
+                        <Card className="p-3 overflow-hidden">
+                            <Stack>
+                                <Typography variant="subtitle1" className="mb-2 font-semibold">
+                                    Status Breakdown
+                                </Typography>
+                                {statusPieDataset.length > 0 ? (
+                                    <PieChart
+                                        series={[
+                                            {
+                                                innerRadius: 55,
+                                                outerRadius: 95,
+                                                data: statusPieDataset,
+                                                valueFormatter: (item) =>
+                                                    totalOrders > 0
+                                                        ? `${item.value} (${Math.round((item.value / totalOrders) * 100)}%)`
+                                                        : String(item.value),
+                                            },
+                                        ]}
+                                        {...settings}
+                                    >
+                                        <PieCenterLabel total={totalOrders} />
+                                    </PieChart>
+                                ) : (
+                                    <Typography variant="body2" className="py-8 text-center text-gray-500">
+                                        No orders for this period.
+                                    </Typography>
+                                )}
+                            </Stack>
                         </Card>
                     </div>
                     {/* Right Column */}
