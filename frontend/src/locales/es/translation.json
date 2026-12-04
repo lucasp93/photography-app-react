@@ -1,0 +1,196 @@
+{
+    "loginPage": {
+        "email": "Email o nombre de usuario",
+        "firstName": "Nombre",
+        "lastName": "Apellido",
+        "mail": "Email",
+        "username": "Nombre de usuario",
+        "password": "Contraseña",
+        "confirmPassword": "Confirmar contraseña",
+        "passwordNotMatch": "Las contraseñas no coinciden",
+        "login": "Acceder",
+        "forgotPassword": "¿Olvidaste tu contraseña?",
+        "noAccount": "¿No tienes una cuenta?",
+        "signUp": "Registrarse",
+        "signUpSuccesful": "Registro exitoso!",
+        "loginSuccessful": "Acceso exitoso!",
+        "createAccount": "Crear Cuenta",
+        "createAccountStatus": "Creando cuenta..."
+    },
+    "header": {
+        "home": "Inicio",
+        "portfolio": "Portafolio",
+        "weddings": "Bodas",
+        "birthday": "Cumpleaños",
+        "family": "Familia",
+        "business": "Empresas",
+        "maternity": "Maternidad",
+        "newborn": "Recién nacidos",
+        "info": "Información",
+        "experience": "Experiencia",
+        "testimonials": "Testimonios",
+        "contact": "Contacto"
+    },
+    "userMenu": {
+        "settings": "Configuración",
+        "shoppingBag": "Bolsa de compras",
+        "languageSelector": "Selector de idioma",
+        "users": "Usuarios",
+        "albums": "Álbumes",
+        "photos": "Fotos",
+        "orders": "Pedidos",
+        "statistics": "Estadísticas",
+        "favourites": "Favoritos",
+        "login": "Iniciar sesión",
+        "logout": "Cerrar sesión"
+    },
+    "cart": {
+        "title": "Bolsa de compras",
+        "myCart": "Mi carrito",
+        "empty": "El carrito está vacío",
+        "total": "TOTAL",
+        "finishOrder": "Finalizar pedido",
+        "keepShopping": "Seguir comprando",
+        "checkout": "Pagar"
+    },
+    "footer": {
+        "allRightsReserved": "Todos los derechos reservados"
+    },
+    "chatbot": {
+        "title": "Asistente de Chat",
+        "greetingMorning": "Buenos días",
+        "greetingAfternoon": "Buenas tardes",
+        "greetingEvening": "Buenas noches",
+        "welcome": "¿En qué puedo ayudarte hoy?",
+        "placeholder": "Haz una pregunta...",
+        "thinking": "Pensando...",
+        "error": "Lo siento, algo salió mal. Por favor, inténtalo de nuevo."
+    },
+    "items": {
+        "loading": "Cargando...",
+        "loadingItems": "Cargando contenido...",
+        "loadingPhotos": "Cargando fotos...",
+        "addAlbum": "Agregar Álbum",
+        "noAlbumFound": "No se encontraron álbumes",
+        "addPhoto": "Agregar foto",
+        "noPhotosFound": "No se encontraron fotos"
+    },
+    "events": {
+        "title": "Eventos",
+        "weddings": "Bodas",
+        "birthday": "Cumpleaños",
+        "family": "Familia",
+        "business": "Empresas",
+        "maternity": "Maternidad",
+        "newborn": "Recién nacidos"
+    },
+    "testimonials": {
+        "title": "Testimonios",
+        "slides": [
+            {
+                "alt": "Primera diapositiva",
+                "title": "Capturando momentos que ni siquiera sabíamos que estaban pasando",
+                "quote": "Ver nuestra galería de boda nos hizo revivir cada emoción de aquel día. No solo capturó los grandes momentos, sino todas las interacciones espontáneas con nuestra familia que se nos escaparon con las prisas del día.",
+                "author": "Sarah & David - Boda en Napa Valley"
+            },
+            {
+                "alt": "Segunda diapositiva",
+                "title": "¡Hace milagros con niños llenos de energía!",
+                "quote": "Nuestro hijo de tres años tuvo una rabieta enorme 20 minutos antes de la sesión. De algún modo, convirtió toda la hora en un juego, fue increíblemente paciente y nos entregó las fotos familiares más dulces que hemos tenido.",
+                "author": "La familia Miller - Sesión de retrato al atardecer"
+            },
+            {
+                "alt": "Tercera diapositiva",
+                "title": "Producción impecable y entrega excepcional para nuestra marca",
+                "quote": "La contratamos para la sesión de lanzamiento trimestral de nuestro producto. La ejecución de la lista de tomas fue impecable, las vistas previas en vivo mantuvieron alineado a nuestro director creativo y la edición se entregó días antes de lo previsto.",
+                "author": "Alex Rivera - Director de Marca, Studio Simply Co."
+            }
+        ],
+        "ratingLabel": "Calificación en más de 120 reseñas verificadas de clientes",
+        "featuredLabel": "Destacada en Test Weddings & Portraits"
+    },
+    "experience": {
+        "title": "Experiencias",
+        "cards": [
+            {
+                "header": "El recorrido desde el inicio hasta la galería",
+                "items": [
+                    {
+                        "title": "Consulta y Visión",
+                        "description": "Comenzamos con una charla relajada por teléfono o tomando un café. Hablaremos sobre tu estilo visual, opciones de locación y cronograma del evento para estar totalmente alineados antes del día de la sesión."
+                    },
+                    {
+                        "title": "La Experiencia Espontánea",
+                        "description": "Sin poses rígidas ni sonrisas forzadas. Mi dirección se centra en el movimiento natural y propuestas auténticas, creando un ambiente donde simplemente puedas disfrutar el momento."
+                    },
+                    {
+                        "title": "Entrega Cuidadosamente Curada",
+                        "description": "Recibirás un adelanto editado de la galería en 48 horas. Tu colección completa en alta resolución llegará después en una galería digital interactiva con opciones para pedir impresiones."
+                    }
+                ]
+            },
+            {
+                "header": "Cómo es trabajar juntos",
+                "items": [
+                    {
+                        "title": "Planificando tu historia",
+                        "description": "Una vez reservada la fecha, recibirás una guía de estilo y locaciones. Coordinaremos los colores del vestuario, el horario ideal para la luz natural y los escenarios que mejor reflejen tu estilo."
+                    },
+                    {
+                        "title": "Una sesión relajada",
+                        "description": "Piensa en nuestra sesión como una hora de tu día para conectar mientras yo me encargo de los ángulos. Te guiaré con interacciones naturales para que todos se sientan cómodos frente a la cámara."
+                    },
+                    {
+                        "title": "Reviviendo el momento",
+                        "description": "En un plazo de tres semanas se abrirá tu galería personal en línea. Desde allí podrás descargar archivos en alta resolución, compartir con tu familia o pedir impresiones de archivo directo a tu puerta."
+                    }
+                ]
+            },
+            {
+                "header": "Nuestro Proceso de Producción",
+                "items": [
+                    {
+                        "title": "Estrategia y Lista de Tomas",
+                        "description": "Definimos objetivos de marca, mood boards, esquema de iluminación y necesidades de talento. Un cronograma detallado asegura que cada entregable requerido se capture con eficiencia."
+                    },
+                    {
+                        "title": "Ejecución en Set",
+                        "description": "La captura conectada en vivo permite revisar composiciones y ajustar la iluminación en tiempo real en el set, garantizando total alineación con los lineamientos de tu marca."
+                    },
+                    {
+                        "title": "Postproducción y Entrega",
+                        "description": "Gradación de color, retoque de piel y ajuste de formatos entregados mediante descarga segura en la nube con documentación completa de licencia comercial."
+                    }
+                ]
+            }
+        ]
+    },
+    "contact": {
+        "header": {
+            "title": "Capturemos Recuerdos",
+            "subtitle": "Disponible para reservas en todo el mundo. Completa el siguiente formulario o contáctame directamente para hablar sobre tu próximo proyecto."
+        },
+        "info": {
+            "title": "Ponte en Contacto",
+            "locationLabel": "Ubicación del Estudio",
+            "responseTimeLabel": "Tiempo de Respuesta",
+            "responseTimeText": "Normalmente respondo en un plazo de 24 a 48 horas hábiles. Para consultas urgentes de reserva, por favor llama directamente."
+        },
+        "form": {
+            "successTitle": "¡Mensaje Recibido!",
+            "successMessage": "Gracias por comunicarte. He recibido tu solicitud y te responderé a la brevedad.",
+            "sendAnother": "Enviar otro mensaje",
+            "fullNameLabel": "Nombre Completo *",
+            "fullNamePlaceholder": "Ana García",
+            "emailLabel": "Correo Electrónico *",
+            "emailPlaceholder": "ana@ejemplo.com",
+            "phoneLabel": "Teléfono",
+            "shootTypeLabel": "Tipo de Sesión *",
+            "preferredDateLabel": "Fecha Preferida",
+            "messageLabel": "Detalles del Proyecto y Visión *",
+            "messagePlaceholder": "Cuéntame sobre tus preferencias de locación, tamaño estimado del grupo, ideas creativas...",
+            "sending": "Enviando...",
+            "submit": "Enviar Consulta"
+        }
+    }
+}

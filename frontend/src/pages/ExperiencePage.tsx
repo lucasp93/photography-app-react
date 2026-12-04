@@ -1,70 +1,42 @@
 import React from 'react';
 import { Card, ListGroup } from 'react-bootstrap';
+import { useTranslation } from 'react-i18next';
+
+interface ExperienceItem {
+    title: string;
+    description: string;
+}
+
+interface ExperienceCard {
+    header: string;
+    items: ExperienceItem[];
+}
 
 export const ExperiencePage: React.FC = () => {
+    const { t } = useTranslation();
+    const cards = t('experience.cards', { returnObjects: true }) as ExperienceCard[];
+
     return (
         <div className="flex flex-col items-center flex-1 bg-gray-100 py-6">
             <h1 className="text-4xl md:text-5xl font-light tracking-wide capitalize">
-                Experiences
+                {t('experience.title')}
             </h1>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 mb-4 px-4 w-full max-w-7xl">
-                <Card border="secondary">
-                    <Card.Header>The journey from start to gallery</Card.Header>
-                    <Card.Body>
-                        <ListGroup>
-                            <ListGroup.Item>
-                                <p><b>Consultation & Vision</b></p>
-                                <p>We begin with an easygoing conversation over phone or coffee. We'll discuss your visual style, location options, and event timeline so we're entirely aligned before shoot day.</p>
-                            </ListGroup.Item>
-                            <ListGroup.Item>
-                                <p><b>The Unscripted Experience</b></p>
-                                <p>No stiff posing or forced smiles. My direction is centered on natural movement and authentic prompts, creating an environment where you can simply enjoy the moment.</p>
-                            </ListGroup.Item>
-                            <ListGroup.Item>
-                                <p><b>Carefully Curated Delivery</b></p>
-                                <p>You’ll receive a polished sneak peek gallery within 48 hours. Your full, high-resolution collection follows in an interactive digital gallery complete with print-ordering options.</p>
-                            </ListGroup.Item>
-                        </ListGroup>
-                    </Card.Body>
-                </Card>
-                <Card border="secondary">
-                    <Card.Header>What Working Together Feels Like</Card.Header>
-                    <Card.Body>
-                        <ListGroup>
-                            <ListGroup.Item>
-                                <p><b>Planning Your Story</b></p>
-                                <p>Once booked, you’ll receive a curated Style & Location Guide. We’ll coordinate wardrobe colors, timing for optimal natural light, and setting choices tailored to your style.</p>
-                            </ListGroup.Item>
-                            <ListGroup.Item>
-                                <p><b>A Relaxed Session</b></p>
-                                <p>Think of our shoot as an hour out of your day to connect while I handle the angles. I guide you through natural interactions so everyone feels comfortable in front of the camera.</p>
-                            </ListGroup.Item>
-                            <ListGroup.Item>
-                                <p><b>Reliving the Moment</b></p>
-                                <p>Within three weeks, your personal online gallery opens. From there, you can download high-res files, share with family, or order archival prints directly to your door.</p>
-                            </ListGroup.Item>
-                        </ListGroup>
-                    </Card.Body>
-                </Card>
-                <Card border="secondary">
-                    <Card.Header>Our Production Process</Card.Header>
-                    <Card.Body>
-                        <ListGroup>
-                            <ListGroup.Item>
-                                <p><b>Strategy & Shot Lists</b></p>
-                                <p>We define brand goals, mood boards, lighting setup, and talent needs. A granular schedule ensures every required deliverable is captured efficiently.</p>
-                            </ListGroup.Item>
-                            <ListGroup.Item>
-                                <p><b>On-Set Execution</b></p>
-                                <p>Direct tethered shooting allows real-time review of compositions and lighting adjustments on set, ensuring total alignment with your brand guidelines.</p>
-                            </ListGroup.Item>
-                            <ListGroup.Item>
-                                <p><b>Post-Production & Delivery</b></p>
-                                <p>Color grading, skin retouching, and asset sizing delivered via secure cloud download with full commercial licensing documentation.</p>
-                            </ListGroup.Item>
-                        </ListGroup>
-                    </Card.Body>
-                </Card>
+                {cards.map((card, cardIndex) => (
+                    <Card key={cardIndex} border="secondary">
+                        <Card.Header>{card.header}</Card.Header>
+                        <Card.Body>
+                            <ListGroup>
+                                {card.items.map((item, itemIndex) => (
+                                    <ListGroup.Item key={itemIndex}>
+                                        <p><b>{item.title}</b></p>
+                                        <p>{item.description}</p>
+                                    </ListGroup.Item>
+                                ))}
+                            </ListGroup>
+                        </Card.Body>
+                    </Card>
+                ))}
             </div>
         </div>
     )

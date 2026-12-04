@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import axios from 'axios';
@@ -9,6 +10,7 @@ import Fab from '@mui/material/Fab';
 import { Typography } from '@mui/material';
 
 export const ChatbotWidget: React.FC = () => {
+    const { t } = useTranslation();
     const [isChatOpen, setIsChatOpen] = useState<boolean>(false);
     const [inputValue, setInputValue] = useState<string>('');
     const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -44,7 +46,7 @@ export const ChatbotWidget: React.FC = () => {
             });
             setMessages((prev) => [...prev, { role: 'model', text: data.reply }]);
         } catch {
-            setErrorMessage('Sorry, something went wrong. Please try again.');
+            setErrorMessage(t('chatbot.error'));
         } finally {
             setLoading(false);
         }
@@ -53,11 +55,11 @@ export const ChatbotWidget: React.FC = () => {
     const timeOfTheDay = new Date().getHours();
     let timeMessage = '';
     if (timeOfTheDay < 12) {
-        timeMessage = 'Good morning';
+        timeMessage = t('chatbot.greetingMorning');
     } else if (timeOfTheDay < 18) {
-        timeMessage = 'Good afternoon';
+        timeMessage = t('chatbot.greetingAfternoon');
     } else {
-        timeMessage = 'Good evening';
+        timeMessage = t('chatbot.greetingEvening');
     }
 
     return (
@@ -66,7 +68,7 @@ export const ChatbotWidget: React.FC = () => {
                 <div className="flex h-[28rem] w-60 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl sm:w-96">
                     {/* Header */}
                     <div className="flex items-center justify-between bg-[#1976D2] px-4 py-3 text-white">
-                        <span className="text-sm font-semibold">Chat Assistant</span>
+                        <span className="text-sm font-semibold">{t('chatbot.title')}</span>
                         <button
                             type="button"
                             onClick={() => setIsChatOpen(false)}
@@ -85,7 +87,7 @@ export const ChatbotWidget: React.FC = () => {
                                 className="text-gray-500 bg-neutral-200 p-2 rounded-xl"
                             >
                                 {timeMessage}! &#128075;<br />
-                                How can I help you today?
+                                {t('chatbot.welcome')}
                             </Typography>
                         )}
                         {messages.map((msg, idx) => (
@@ -129,7 +131,7 @@ export const ChatbotWidget: React.FC = () => {
                         {loading && (
                             <div className="flex justify-start">
                                 <div className="rounded-2xl border border-gray-200 bg-white px-3.5 py-2 text-gray-400">
-                                    Thinking...
+                                    {t('chatbot.thinking')}
                                 </div>
                             </div>
                         )}
@@ -142,7 +144,7 @@ export const ChatbotWidget: React.FC = () => {
                             type="text"
                             value={inputValue}
                             onChange={(e) => setInputValue(e.target.value)}
-                            placeholder="Ask a question..."
+                            placeholder={t('chatbot.placeholder')}
                             disabled={loading}
                             className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-xs focus:border-gray-900 focus:outline-none disabled:bg-gray-100"
                         />

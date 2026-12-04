@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Camera, Mail, Phone, MapPin, Send, CheckCircle2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { sendEmail } from '../services/emailService';
 
 // Define the TypeScript interface for the form fields
@@ -13,6 +14,8 @@ interface ContactFormData {
 }
 
 export const ContactPage: React.FC = () => {
+  const { t } = useTranslation();
+
   // Initialize form state
   const [formData, setFormData] = useState<ContactFormData>({
     fullName: '',
@@ -71,10 +74,10 @@ export const ContactPage: React.FC = () => {
             <Camera className="w-10 h-10 text-neutral-400" />
           </div>
           <h1 className="text-4xl md:text-5xl font-light tracking-wide capitalize">
-            Let's Capture Memories
+            {t('contact.header.title')}
           </h1>
           <p className="mt-4 text-neutral-400 max-w-xl mx-auto text-sm md:text-base tracking-wider">
-            Available for bookings worldwide. Fill out the form below or reach out directly to discuss your upcoming project.
+            {t('contact.header.subtitle')}
           </p>
         </div>
 
@@ -84,7 +87,7 @@ export const ContactPage: React.FC = () => {
           <div className="lg:col-span-1 space-y-8 bg-neutral-200/50 p-8 rounded-2xl border border-neutral-800">
             <div>
               <h2 className="text-xl font-medium tracking-wide uppercase text-neutral-200 mb-6">
-                Get in Touch
+                {t('contact.info.title')}
               </h2>
 
               <div className="space-y-6">
@@ -109,7 +112,7 @@ export const ContactPage: React.FC = () => {
                 <div className="flex items-start space-x-4">
                   <MapPin className="w-5 h-5 text-neutral-400 mt-1" />
                   <div>
-                    <p className="text-xs uppercase tracking-widest text-neutral-900">Studio Location</p>
+                    <p className="text-xs uppercase tracking-widest text-neutral-900">{t('contact.info.locationLabel')}</p>
                     <p className="text-sm text-neutral-600">
                       123 Creative Studio Way<br />
                       New York, NY 10001
@@ -124,10 +127,10 @@ export const ContactPage: React.FC = () => {
             {/* Response Time Notice */}
             <div>
               <span className="text-lg text-neutral-600 uppercase tracking-widest mb-2">
-                Response Time
+                {t('contact.info.responseTimeLabel')}
               </span>
               <p className="text-sm text-neutral-400 leading-relaxed">
-                I typically respond within 24–48 business hours. For urgent booking inquiries, please call directly.
+                {t('contact.info.responseTimeText')}
               </p>
             </div>
           </div>
@@ -137,15 +140,15 @@ export const ContactPage: React.FC = () => {
             {isSubmitted ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-12">
                 <CheckCircle2 className="w-16 h-16 text-emerald-500 mb-4 animate-bounce" />
-                <h3 className="text-2xl font-light text-neutral-500 mb-2">Message Received!</h3>
+                <h3 className="text-2xl font-light text-neutral-500 mb-2">{t('contact.form.successTitle')}</h3>
                 <p className="text-neutral-400 max-w-md">
-                  Thank you for reaching out. I've received your request and will get back to you shortly.
+                  {t('contact.form.successMessage')}
                 </p>
                 <button
                   onClick={() => setIsSubmitted(false)}
                   className="mt-6 text-sm text-neutral-400 underline hover:text-neutral-500"
                 >
-                  Send another message
+                  {t('contact.form.sendAnother')}
                 </button>
               </div>
             ) : (
@@ -154,7 +157,7 @@ export const ContactPage: React.FC = () => {
                   {/* Full Name */}
                   <div>
                     <label htmlFor="fullName" className="block text-xs uppercase tracking-widest text-neutral-600 mb-2">
-                      Full Name *
+                      {t('contact.form.fullNameLabel')}
                     </label>
                     <input
                       type="text"
@@ -163,7 +166,7 @@ export const ContactPage: React.FC = () => {
                       required
                       value={formData.fullName}
                       onChange={handleChange}
-                      placeholder="Jane Doe"
+                      placeholder={t('contact.form.fullNamePlaceholder')}
                       className="w-full bg-neutral-100 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-neutral-500 placeholder-neutral-600 focus:outline-none focus:border-neutral-500 transition"
                     />
                   </div>
@@ -171,7 +174,7 @@ export const ContactPage: React.FC = () => {
                   {/* Email */}
                   <div>
                     <label htmlFor="email" className="block text-xs uppercase tracking-widest text-neutral-600 mb-2">
-                      Email Address *
+                      {t('contact.form.emailLabel')}
                     </label>
                     <input
                       type="email"
@@ -180,7 +183,7 @@ export const ContactPage: React.FC = () => {
                       required
                       value={formData.email}
                       onChange={handleChange}
-                      placeholder="jane@example.com"
+                      placeholder={t('contact.form.emailPlaceholder')}
                       className="w-full bg-neutral-100 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-neutral-500 placeholder-neutral-600 focus:outline-none focus:border-neutral-500 transition"
                     />
                   </div>
@@ -190,7 +193,7 @@ export const ContactPage: React.FC = () => {
                   {/* Phone */}
                   <div>
                     <label htmlFor="phone" className="block text-xs uppercase tracking-widest text-neutral-600 mb-2">
-                      Phone Number
+                      {t('contact.form.phoneLabel')}
                     </label>
                     <input
                       type="tel"
@@ -206,7 +209,7 @@ export const ContactPage: React.FC = () => {
                   {/* Event Type */}
                   <div>
                     <label htmlFor="eventType" className="block text-xs uppercase tracking-widest text-neutral-600 mb-2">
-                      Shoot Type *
+                      {t('contact.form.shootTypeLabel')}
                     </label>
                     <select
                       id="eventType"
@@ -215,12 +218,12 @@ export const ContactPage: React.FC = () => {
                       onChange={handleChange}
                       className="w-full bg-neutral-100 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-black focus:outline-none focus:border-neutral-500 transition"
                     >
-                      <option value="wedding">Weddings</option>
-                      <option value="birthday">Birthday</option>
-                      <option value="family">Family</option>
-                      <option value="business">Business</option>
-                      <option value="maternity">Maternity</option>
-                      <option value="newborn">Newborn</option>
+                      <option value="wedding">{t('events.weddings')}</option>
+                      <option value="birthday">{t('events.birthday')}</option>
+                      <option value="family">{t('events.family')}</option>
+                      <option value="business">{t('events.business')}</option>
+                      <option value="maternity">{t('events.maternity')}</option>
+                      <option value="newborn">{t('events.newborn')}</option>
                     </select>
                   </div>
                 </div>
@@ -228,7 +231,7 @@ export const ContactPage: React.FC = () => {
                 {/* Event Date */}
                 <div>
                   <label htmlFor="eventDate" className="block text-xs uppercase tracking-widest text-neutral-600 mb-2">
-                    Preferred Date
+                    {t('contact.form.preferredDateLabel')}
                   </label>
                   <input
                     type="date"
@@ -243,7 +246,7 @@ export const ContactPage: React.FC = () => {
                 {/* Message */}
                 <div>
                   <label htmlFor="message" className="block text-xs uppercase tracking-widest text-neutral-600 mb-2">
-                    Project Details & Vision *
+                    {t('contact.form.messageLabel')}
                   </label>
                   <textarea
                     id="message"
@@ -252,7 +255,7 @@ export const ContactPage: React.FC = () => {
                     required
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Tell me about location preferences, expected group size, creative ideas..."
+                    placeholder={t('contact.form.messagePlaceholder')}
                     className="w-full bg-neutral-100 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-black placeholder:text-neutral-600 focus:outline-none focus:border-neutral-500 transition"
                   />
                 </div>
@@ -264,10 +267,10 @@ export const ContactPage: React.FC = () => {
                   className="w-full bg-white text-black font-medium py-3.5 px-6 rounded-lg hover:bg-neutral-200 transition duration-200 flex items-center justify-center space-x-2 disabled:opacity-50"
                 >
                   {isSubmitting ? (
-                    <span>Sending...</span>
+                    <span>{t('contact.form.sending')}</span>
                   ) : (
                     <>
-                      <span>Send Inquiry</span>
+                      <span>{t('contact.form.submit')}</span>
                       <Send className="w-4 h-4" />
                     </>
                   )}

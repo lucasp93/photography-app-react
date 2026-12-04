@@ -8,6 +8,8 @@ import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import { createUser } from '../services/userService';
 import type { User } from '../interfaces/interfaces';
 
+import { useTranslation } from 'react-i18next';
+
 export interface SignUpFormData {
     email: string;
     username: string;
@@ -32,6 +34,7 @@ export const SignUpPage: React.FC = () => {
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const navigate = useNavigate();
+    const { t } = useTranslation();
 
     const [formData, setFormData] = useState<SignUpFormData>({
         email: '',
@@ -110,7 +113,7 @@ export const SignUpPage: React.FC = () => {
                             <UserPlus className="w-10 h-10 text-neutral-400" />
                         </div>
                         <h2 className="text-4xl md:text-5xl font-light tracking-wide uppercase">
-                            Create Account
+                            {t('loginPage.createAccount')}
                         </h2>
                     </div>
 
@@ -120,7 +123,7 @@ export const SignUpPage: React.FC = () => {
                             {isSubmitted ? (
                                 <div className="h-full flex flex-col items-center justify-center text-center py-12">
                                     <CheckCircle2 className="w-16 h-16 text-emerald-500 mb-4 animate-bounce" />
-                                    <h3 className="text-2xl font-light text-neutral-500 mb-2">SignUp Successful!</h3>
+                                    <h3 className="text-2xl font-light text-neutral-500 mb-2">{t('loginPage.signUpSuccesful')}</h3>
                                 </div>
                             ) : (
                                 <form onSubmit={handleSubmit} className="space-y-6 w-full max-w-md">
@@ -128,7 +131,7 @@ export const SignUpPage: React.FC = () => {
                                         {/* Username */}
                                         <div>
                                             <label htmlFor="username" className="block text-xs uppercase tracking-widest text-neutral-600 mb-2">
-                                                Username
+                                                {t('loginPage.username')}
                                             </label>
                                             <input
                                                 type="text"
@@ -137,7 +140,7 @@ export const SignUpPage: React.FC = () => {
                                                 required
                                                 value={formData.username}
                                                 onChange={handleChange}
-                                                placeholder="Username"
+                                                placeholder={`${t('loginPage.username')}`}
                                                 className="w-full bg-neutral-100 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-neutral-500 placeholder-neutral-600 focus:outline-none focus:border-neutral-500 transition"
                                             />
                                         </div>
@@ -145,7 +148,7 @@ export const SignUpPage: React.FC = () => {
                                         {/* Email */}
                                         <div>
                                             <label htmlFor="email" className="block text-xs uppercase tracking-widest text-neutral-600 mb-2">
-                                                Email
+                                                {t('loginPage.mail')}
                                             </label>
                                             <input
                                                 type="email"
@@ -154,7 +157,7 @@ export const SignUpPage: React.FC = () => {
                                                 required
                                                 value={formData.email}
                                                 onChange={handleChange}
-                                                placeholder="Email"
+                                                placeholder={`${t('loginPage.mail')}`}
                                                 className="w-full bg-neutral-100 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-neutral-500 placeholder-neutral-600 focus:outline-none focus:border-neutral-500 transition"
                                             />
                                         </div>
@@ -162,7 +165,7 @@ export const SignUpPage: React.FC = () => {
                                         {/* Password Input with Eye Icon */}
                                         <div>
                                             <label htmlFor="password" className="block text-xs uppercase tracking-widest text-neutral-600 mb-2">
-                                                Password
+                                                {t('loginPage.password')}
                                             </label>
                                             <div className="relative flex items-center">
                                                 <input
@@ -172,7 +175,7 @@ export const SignUpPage: React.FC = () => {
                                                     required
                                                     value={formData.password}
                                                     onChange={handleChange}
-                                                    placeholder="Password"
+                                                    placeholder={`${t('loginPage.password')}`}
                                                     className="w-full bg-neutral-100 border border-neutral-800 rounded-lg pl-4 pr-10 py-3 text-sm text-neutral-500 placeholder-neutral-600 focus:outline-none focus:border-neutral-500 transition"
                                                 />
                                                 <button
@@ -197,7 +200,7 @@ export const SignUpPage: React.FC = () => {
                                                 className={`block text-xs uppercase tracking-widest mb-2 transition ${isPasswordMismatch ? 'text-red-500' : 'text-neutral-600'
                                                     }`}
                                             >
-                                                Confirm Password
+                                                {t('loginPage.confirmPassword')}
                                             </label>
                                             <div className="relative flex items-center">
                                                 <input
@@ -208,7 +211,7 @@ export const SignUpPage: React.FC = () => {
                                                     value={formData.confirmPassword}
                                                     onChange={handleChange}
                                                     onBlur={() => setConfirmPasswordTouched(true)}
-                                                    placeholder="Confirm Password"
+                                                    placeholder={`${t('loginPage.confirmPassword')}`}
                                                     className={`w-full bg-neutral-100 rounded-lg pl-4 pr-10 py-3 text-sm placeholder-neutral-600 focus:outline-none transition ${isPasswordMismatch
                                                         ? 'border-2 border-red-500 text-red-500 focus:border-red-500'
                                                         : 'border border-neutral-800 text-neutral-500 focus:border-neutral-500'
@@ -229,7 +232,7 @@ export const SignUpPage: React.FC = () => {
                                             </div>
                                             {isPasswordMismatch && (
                                                 <p className="text-xs text-red-500 mt-1">
-                                                    Passwords do not match.
+                                                    {t('loginPage.passwordNotMatch')}
                                                 </p>
                                             )}
                                         </div>
@@ -237,7 +240,7 @@ export const SignUpPage: React.FC = () => {
                                         {/* First Name */}
                                         <div>
                                             <label htmlFor="firstName" className="block text-xs uppercase tracking-widest text-neutral-600 mb-2">
-                                                First Name
+                                                {t('loginPage.firstName')}
                                             </label>
                                             <input
                                                 type="text"
@@ -246,7 +249,7 @@ export const SignUpPage: React.FC = () => {
                                                 required
                                                 value={formData.firstName}
                                                 onChange={handleChange}
-                                                placeholder="First Name"
+                                                placeholder={t('loginPage.firstName')}
                                                 className="w-full bg-neutral-100 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-neutral-500 placeholder-neutral-600 focus:outline-none focus:border-neutral-500 transition"
                                             />
                                         </div>
@@ -254,7 +257,7 @@ export const SignUpPage: React.FC = () => {
                                         {/* Last Name */}
                                         <div>
                                             <label htmlFor="lastName" className="block text-xs uppercase tracking-widest text-neutral-600 mb-2">
-                                                Last Name
+                                                {t('loginPage.lastName')}
                                             </label>
                                             <input
                                                 type="text"
@@ -263,7 +266,7 @@ export const SignUpPage: React.FC = () => {
                                                 required
                                                 value={formData.lastName}
                                                 onChange={handleChange}
-                                                placeholder="Last Name"
+                                                placeholder={t('loginPage.lastName')}
                                                 className="w-full bg-neutral-100 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-neutral-500 placeholder-neutral-600 focus:outline-none focus:border-neutral-500 transition"
                                             />
                                         </div>
@@ -276,10 +279,10 @@ export const SignUpPage: React.FC = () => {
                                         className="w-full max-w-3xs border-solid rounded-md bg-white text-black font-medium py-3.5 px-6 hover:bg-neutral-200 transition duration-200 space-x-2 disabled:opacity-50"
                                     >
                                         {isSubmitting ? (
-                                            <span>Creating account...</span>
+                                            <span>{t('loginPage.createAccountStatus')}</span>
                                         ) : (
                                             <div className="flex items-center justify-center space-x-2 w-full">
-                                                <span>Create Account</span>
+                                                <span>{t('loginPage.createAccount')}</span>
                                             </div>
                                         )}
                                     </button>

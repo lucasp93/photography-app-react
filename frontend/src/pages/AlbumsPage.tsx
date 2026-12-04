@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import api from '../services/api';
 import type { Album } from '../interfaces/interfaces';
 import { AlbumCard } from '../components/AlbumCard';
@@ -17,7 +18,7 @@ export const AlbumPage: React.FC = () => {
     const [albums, setAlbums] = useState<Album[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
-
+    const { t } = useTranslation();
     const navigate = useNavigate();
 
     const { isAuthenticated, user } = useAuth();
@@ -47,16 +48,16 @@ export const AlbumPage: React.FC = () => {
         navigate('/albums/create/' + event_name);
     };
 
-    if (loading) return <p>Loading items...</p>
+    if (loading) return <p>{t('items.loadingItems')}</p>
     { error && <Alert severity="error">{error}</Alert> }
     return (
         <div className="flex-1 flex flex-col">
             <div className="flex flex-col items-center justify-center flex-1 bg-gray-100 px-4 py-6">
-                <h1 className="mb-4 font-serif text-3xl sm:text-4xl font-bold text-center bg-transparent">
-                    {event_name ? event_name.charAt(0).toUpperCase() + event_name.slice(1) : ''}
+                <h1 className="mb-4 font-serif text-3xl sm:text-4xl font-bold text-center bg-transparent capitalize">
+                    {event_name ? t(`events.${event_name}`) : ''}
                 </h1>
                 {isAuthenticated && user?.role === 'admin' ?
-                    <Button variant="contained" className="mx-auto mb-4" onClick={handleAddClick}>Add Album</Button>
+                    <Button variant="contained" className="mx-auto mb-4" onClick={handleAddClick}>{t('items.addAlbum')}</Button>
                     : null
                 }
                 {albums.length > 0 ?
@@ -68,7 +69,7 @@ export const AlbumPage: React.FC = () => {
                         ))}
                     </Row> :
                     <Alert severity="info">
-                        <p>No albums found</p>
+                        <p>{t('items.noAlbumFound')}</p>
                     </Alert>}
             </div>
         </div>

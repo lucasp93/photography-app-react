@@ -7,8 +7,7 @@ import { PhotoCard } from '../components/PhotoCard';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Alert from 'react-bootstrap/Alert';
-import Button from '@mui/material/Button';
-
+import { useTranslation } from 'react-i18next';
 
 export const FavouritesPage: React.FC = () => {
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -16,6 +15,7 @@ export const FavouritesPage: React.FC = () => {
     const [loading, setLoading] = useState<boolean>(false);
     const [favoritePhotos, setFavoritePhotos] = useState<Photo[]>([]);
     const { user } = useAuth();
+    const { t } = useTranslation()
 
     const fetchFavoritePhotos = useCallback(async () => {
         let favorite_photos: Photo[] | null = [];
@@ -44,7 +44,7 @@ export const FavouritesPage: React.FC = () => {
         }
     }
 
-    if (loading) return <p className="p-4">Loading items...</p>;
+    if (loading) return <p className="p-4">{t('items.loading')}</p>;
     if (error) return <p className="p-4 text-danger">Error: {error}</p>;
 
     return (
@@ -65,7 +65,7 @@ export const FavouritesPage: React.FC = () => {
                         ))}
                     </Row> :
                     <Alert variant="light">
-                        <p>No photos found</p>
+                        <span>{t('items.noPhotosFound')}</span>
                     </Alert>}
             </div>
         </div>

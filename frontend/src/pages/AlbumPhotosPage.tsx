@@ -11,6 +11,7 @@ import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
 import { useAuth } from '../context/AuthContext';
 import { getUserFavoritePhotos } from '../services/photoService';
+import { useTranslation } from 'react-i18next';
 
 export const AlbumPhotosPage: React.FC = () => {
     const { album_id } = useParams<{ album_id: string }>();
@@ -19,6 +20,7 @@ export const AlbumPhotosPage: React.FC = () => {
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const [favoritePhotos, setFavoritePhotos] = useState<number[]>([]); // Store favorite photo IDs
+    const { t } = useTranslation();
 
     const { isAuthenticated, user } = useAuth();
 
@@ -86,7 +88,7 @@ export const AlbumPhotosPage: React.FC = () => {
         fetchFavoritePhotos();
     }, [fetchPhotos, fetchAlbum, fetchFavoritePhotos]);
 
-    if (loading) return <p>Loading photos...</p>
+    if (loading) return <p>{t('items.loadingPhotos')}</p>
     { error && <Alert severity="error">{error}</Alert> }
     return (
         <div className="flex-1 flex flex-col">
@@ -95,7 +97,7 @@ export const AlbumPhotosPage: React.FC = () => {
                     {album ? album.name : ''}
                 </h1>
                 {isAuthenticated && user?.role === 'admin' ?
-                    <Button variant="contained" className="mx-auto mb-4" onClick={handleAddClick}>Add Photo</Button>
+                    <Button variant="contained" className="mx-auto mb-4" onClick={handleAddClick}>{t('items.addPhoto')}</Button>
                     : null
                 }
                 {photos.length > 0 ?
@@ -103,7 +105,6 @@ export const AlbumPhotosPage: React.FC = () => {
                         {photos.map((photo) => (
                             <Col key={photo.id} className="flex justify-center">
                                 <PhotoCard
-                                    //key={photo.id}
                                     photo={photo}
                                     isFavorited={Boolean(favoritePhotos.includes(Number(photo.id)))}
                                     showLinks={true}
@@ -112,7 +113,7 @@ export const AlbumPhotosPage: React.FC = () => {
                         ))}
                     </Row> :
                     <Alert severity="info">
-                        <p>No photos found</p>
+                        <span>{t('items.noPhotosFound')}</span>
                     </Alert>}
             </div>
         </div>

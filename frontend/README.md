@@ -14,6 +14,10 @@ This frontend provides:
   - **Orders (`/orders`)**: Paginated table with live filters (**Order #**, **Client**, **Email**), photo list modal preview, and delete actions.
   - **Users (`/users`)**: Paginated user management table.
   - **Favourites (`/favourites`)**: Authenticated user's saved favorite photos.
+  - **Statistics (`/statistics`)**: Order, sales, top-selling photos, and status charts (`@mui/x-charts`).
+- **Internationalization & AI Assistant**:
+  - **Language Switching**: English (`en`) and Spanish (`es`) via `i18next` (`src/i18n.ts`, `src/locales/{en,es}/translation.json`).
+  - **AI Chat Widget**: `ChatbotWidget` powered by `/api/chat/` with `react-markdown`, enabled via `VITE_ENABLE_CHATBOT=true`.
 
 ---
 
@@ -21,11 +25,12 @@ This frontend provides:
 
 - **Framework**: React 19 + TypeScript 6 + Vite 8
 - **Routing**: React Router DOM v7
+- **Internationalization**: `i18next`, `react-i18next`, `i18next-browser-languagedetector`
 - **Styling & UI Components**:
   - Tailwind CSS v4 (`@tailwindcss/vite`)
   - React Bootstrap & Bootstrap 5
-  - Material UI (`@mui/material`, `@mui/icons-material`)
-  - Lucide React icons & Swiper carousels
+  - Material UI (`@mui/material`, `@mui/icons-material`, `@mui/x-charts`)
+  - Lucide React icons, Swiper carousels, and `react-markdown`
 - **HTTP & Email**: Axios (centralized in `src/services/api.ts`), EmailJS (`@emailjs/browser`)
 - **Unit Testing**: Jest 30, `ts-jest`, React Testing Library (`@testing-library/react`, `@testing-library/jest-dom`), JSDOM
 
@@ -49,6 +54,7 @@ VITE_EMAILJS_SERVICE_ID=your_service_id
 VITE_EMAILJS_CLIENT_TEMPLATE_ID=your_client_template_id
 VITE_EMAILJS_ADMIN_TEMPLATE_ID=your_admin_template_id
 VITE_EMAILJS_PUBLIC_KEY=your_public_key
+VITE_ENABLE_CHATBOT=true
 ```
 
 Make sure the Django backend is running at `http://127.0.0.1:8000` before interacting with API-backed pages.

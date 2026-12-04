@@ -1,0 +1,197 @@
+{
+    "loginPage": {
+        "email": "Email or Username",
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "mail": "Email",
+        "username": "Username",
+        "password": "Password",
+        "confirmPassword": "Confirm Password",
+        "passwordNotMatch": "Passwords do not match",
+        "login": "Login",
+        "forgotPassword": "Forgot your password?",
+        "noAccount": "Don't have an account?",
+        "signUp": "Sign up",
+        "signUpSuccesful": "SignUp Successful!",
+        "loginSuccessful": "Login Successful!",
+        "loginStatus": "Loggin in...",
+        "createAccount": "Create Account",
+        "createAccountStatus": "Creating account..."
+    },
+    "header": {
+        "home": "Home",
+        "portfolio": "Portfolio",
+        "weddings": "Weddings",
+        "birthday": "Birthday",
+        "family": "Family",
+        "business": "Business",
+        "maternity": "Maternity",
+        "newborn": "Newborn",
+        "info": "Info",
+        "experience": "Experience",
+        "testimonials": "Testimonials",
+        "contact": "Contact"
+    },
+    "userMenu": {
+        "settings": "Settings",
+        "shoppingBag": "Shopping bag",
+        "languageSelector": "Language Selector",
+        "users": "Users",
+        "albums": "Albums",
+        "photos": "Photos",
+        "orders": "Orders",
+        "statistics": "Statistics",
+        "favourites": "Favourites",
+        "login": "Login",
+        "logout": "Logout"
+    },
+    "cart": {
+        "title": "Shopping Bag",
+        "myCart": "My Cart",
+        "empty": "Cart is empty",
+        "total": "TOTAL",
+        "finishOrder": "Finish Order",
+        "keepShopping": "Keep Shopping",
+        "checkout": "Checkout"
+    },
+    "footer": {
+        "allRightsReserved": "All Rights Reserved"
+    },
+    "chatbot": {
+        "title": "Chat Assistant",
+        "greetingMorning": "Good morning",
+        "greetingAfternoon": "Good afternoon",
+        "greetingEvening": "Good evening",
+        "welcome": "How can I help you today?",
+        "placeholder": "Ask a question...",
+        "thinking": "Thinking...",
+        "error": "Sorry, something went wrong. Please try again."
+    },
+    "items": {
+        "loading": "Loading...",
+        "loadingItems": "Loading items...",
+        "loadingPhotos": "Loading photos...",
+        "addAlbum": "Add Album",
+        "noAlbumFound": "No albums found",
+        "addPhoto": "Add Photo",
+        "noPhotosFound": "No photos found"
+    },
+    "events": {
+        "title": "Events",
+        "weddings": "Weddings",
+        "birthday": "Birthday",
+        "family": "Family",
+        "business": "Business",
+        "maternity": "Maternity",
+        "newborn": "Newborn"
+    },
+    "testimonials": {
+        "title": "Testimonials",
+        "slides": [
+            {
+                "alt": "First slide",
+                "title": "Capturing moments we didn't even know were happening",
+                "quote": "Looking through our wedding gallery brought back every single emotion from the day. She didn't just capture the big moments, but all the candid interactions with our family that we missed in the rush of the day.",
+                "author": "Sarah & David - Napa Valley Wedding"
+            },
+            {
+                "alt": "Second slide",
+                "title": "A miracle worker with energetic toddlers!",
+                "quote": "Our three-year-old was having a full meltdown 20 minutes before our shoot. Somehow, she turned the whole hour into a game, stayed incredibly patient, and delivered the sweetest family photos we’ve ever had.",
+                "author": "The Miller Family - Golden Hour Portrait Session"
+            },
+            {
+                "alt": "Third slide",
+                "title": "Seamless production and exceptional brand delivery",
+                "quote": "We hired her for our quarterly product launch shoot. Shot list execution was flawless, tethered previews kept our creative director aligned on set, and the post-production edits were delivered days ahead of schedule.",
+                "author": "Alex Rivera - Head of Brand, Studio Simply Co."
+            }
+        ],
+        "ratingLabel": "Rating across 120+ Verified Client Reviews",
+        "featuredLabel": "Featured in Test Weddings & Portraits"
+    },
+    "experience": {
+        "title": "Experiences",
+        "cards": [
+            {
+                "header": "The journey from start to gallery",
+                "items": [
+                    {
+                        "title": "Consultation & Vision",
+                        "description": "We begin with an easygoing conversation over phone or coffee. We'll discuss your visual style, location options, and event timeline so we're entirely aligned before shoot day."
+                    },
+                    {
+                        "title": "The Unscripted Experience",
+                        "description": "No stiff posing or forced smiles. My direction is centered on natural movement and authentic prompts, creating an environment where you can simply enjoy the moment."
+                    },
+                    {
+                        "title": "Carefully Curated Delivery",
+                        "description": "You’ll receive a polished sneak peek gallery within 48 hours. Your full, high-resolution collection follows in an interactive digital gallery complete with print-ordering options."
+                    }
+                ]
+            },
+            {
+                "header": "What Working Together Feels Like",
+                "items": [
+                    {
+                        "title": "Planning Your Story",
+                        "description": "Once booked, you’ll receive a curated Style & Location Guide. We’ll coordinate wardrobe colors, timing for optimal natural light, and setting choices tailored to your style."
+                    },
+                    {
+                        "title": "A Relaxed Session",
+                        "description": "Think of our shoot as an hour out of your day to connect while I handle the angles. I guide you through natural interactions so everyone feels comfortable in front of the camera."
+                    },
+                    {
+                        "title": "Reliving the Moment",
+                        "description": "Within three weeks, your personal online gallery opens. From there, you can download high-res files, share with family, or order archival prints directly to your door."
+                    }
+                ]
+            },
+            {
+                "header": "Our Production Process",
+                "items": [
+                    {
+                        "title": "Strategy & Shot Lists",
+                        "description": "We define brand goals, mood boards, lighting setup, and talent needs. A granular schedule ensures every required deliverable is captured efficiently."
+                    },
+                    {
+                        "title": "On-Set Execution",
+                        "description": "Direct tethered shooting allows real-time review of compositions and lighting adjustments on set, ensuring total alignment with your brand guidelines."
+                    },
+                    {
+                        "title": "Post-Production & Delivery",
+                        "description": "Color grading, skin retouching, and asset sizing delivered via secure cloud download with full commercial licensing documentation."
+                    }
+                ]
+            }
+        ]
+    },
+    "contact": {
+        "header": {
+            "title": "Let's Capture Memories",
+            "subtitle": "Available for bookings worldwide. Fill out the form below or reach out directly to discuss your upcoming project."
+        },
+        "info": {
+            "title": "Get in Touch",
+            "locationLabel": "Studio Location",
+            "responseTimeLabel": "Response Time",
+            "responseTimeText": "I typically respond within 24–48 business hours. For urgent booking inquiries, please call directly."
+        },
+        "form": {
+            "successTitle": "Message Received!",
+            "successMessage": "Thank you for reaching out. I've received your request and will get back to you shortly.",
+            "sendAnother": "Send another message",
+            "fullNameLabel": "Full Name *",
+            "fullNamePlaceholder": "Jane Doe",
+            "emailLabel": "Email Address *",
+            "emailPlaceholder": "jane@example.com",
+            "phoneLabel": "Phone Number",
+            "shootTypeLabel": "Shoot Type *",
+            "preferredDateLabel": "Preferred Date",
+            "messageLabel": "Project Details & Vision *",
+            "messagePlaceholder": "Tell me about location preferences, expected group size, creative ideas...",
+            "sending": "Sending...",
+            "submit": "Send Inquiry"
+        }
+    }
+}

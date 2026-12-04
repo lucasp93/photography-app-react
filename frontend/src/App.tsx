@@ -9,6 +9,7 @@ import { CartProvider } from './context/CartContext';
 import { ChatbotWidget } from './components/ChatbotWidget';
 
 export const App: React.FC = () => {
+  const enableChatbot = import.meta.env.VITE_ENABLE_CHATBOT === "true";
   return (
     <BrowserRouter>
       <AuthProvider>
@@ -18,7 +19,9 @@ export const App: React.FC = () => {
             <AppRoutes />
           </main>
           <MainFooter name="Photography App" />
-          <ChatbotWidget />
+          {enableChatbot ?
+            <ChatbotWidget />
+            : null}
         </CartProvider>
       </AuthProvider>
     </BrowserRouter>

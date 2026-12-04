@@ -8,7 +8,8 @@ This backend provides:
 - **User Accounts & Recovery**: Custom `User` model, registration, login, and password reset emails.
 - **Album Management**: CRUD endpoints with search (`name`, `event`, `author`) and ordering (`created_at`, `name`).
 - **Photo Management**: CRUD endpoints for album photos, photo sizes (`15x20`), featured filtering, and user favorites toggling.
-- **Order Processing**: Order creation (`ORD-...`), photo associations, and order listing/filtering (`order_number`, `client_name`, `client_email`).
+- **Order Processing**: Idempotent order creation (`ORD-...`, `Idempotency-Key`), photo associations, status tracking, and order listing/filtering (`order_number`, `client_name`, `client_email`).
+- **Print Pricing & AI Chatbot**: Single-source-of-truth print prices (`/api/print-prices/`) and Gemini-powered chat assistant (`/api/chat/`).
 - **Async Email Tasks (Celery + Redis)**: Sends HTML order confirmation emails (`send_order_confirmation_email`) and password reset emails (`send_password_reset_email_task`).
 
 ---
@@ -17,10 +18,11 @@ This backend provides:
 
 - **Python 3.13+**
 - **Django 6.1** & **Django REST Framework 3.18**
+- **AI Integration**: Google GenAI SDK (`google-genai`)
 - **Uvicorn** (ASGI server)
-- **PostgreSQL 15** (`psycopg2-binary`)
+- **PostgreSQL** (`psycopg2-binary`)
 - **Celery 5.6** & **Redis** (`redis`)
-- **Django Filter**, **Django CORS Headers**, **Django Phonenumber Field** (`phonenumbers`)
+- **Django Filter**, **Django CORS Headers**, **Django Phonenumber Field** (`phonenumbers`), **Simple JWT** (`djangorestframework-simplejwt`)
 
 ---
 
@@ -72,6 +74,8 @@ EMAIL_HOST_PASSWORD=
 EMAIL_USE_TLS=true
 EMAIL_USE_SSL=false
 DEFAULT_FROM_EMAIL=noreply@localhost
+
+GEMINI_API_KEY=your-gemini-api-key
 ```
 
 ### 3) Install Dependencies
@@ -130,8 +134,10 @@ All endpoints are prefixed with `/api/`:
 | **Photos** | `/api/photos/` | `GET`, `POST` | List/filter photos (`album_id`, `featured`) or create |
 | | `/api/photos/<id>/` | `GET`, `PUT`, `PATCH`, `DELETE` | Retrieve, update, or delete photo |
 | | `/api/photos/favorites/` | `GET` | List user's favorite photos |
-| **Orders** | `/api/orders/` | `GET`, `POST` | Create or list orders |
+| **Orders** | `/api/orders/` | `GET`, `POST` | Create (supports `Idempotency-Key`) or list orders |
 | | `/api/orders/<id>/` | `GET`, `PUT`, `PATCH`, `DELETE` | Retrieve, update, or delete order |
+| **Pricing** | `/api/print-prices/` | `GET` | Retrieve print sizes and prices |
+| **Chatbot** | `/api/chat/` | `POST` | Send messages to the Gemini AI assistant |
 
 ---
 

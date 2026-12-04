@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
@@ -17,31 +18,32 @@ import { UserDropdownComponent } from './UserDropdownComponent';
 // 1. FIXED DATA STRUCTURE: Items are now objects with labels and paths
 const pages = [
     {
-        label: 'Portfolio',
+        labelKey: 'header.portfolio',
         path: '/portfolio',
         items: [
-            { label: 'Weddings', path: '/portfolio/weddings' },
-            { label: 'Birthday', path: '/portfolio/birthday' },
-            { label: 'Family', path: '/portfolio/family' },
-            { label: 'Business', path: '/portfolio/business' },
-            { label: 'Maternity', path: '/portfolio/maternity' },
-            { label: 'Newborn', path: '/portfolio/newborn' },
+            { labelKey: 'header.weddings', path: '/portfolio/weddings' },
+            { labelKey: 'header.birthday', path: '/portfolio/birthday' },
+            { labelKey: 'header.family', path: '/portfolio/family' },
+            { labelKey: 'header.business', path: '/portfolio/business' },
+            { labelKey: 'header.maternity', path: '/portfolio/maternity' },
+            { labelKey: 'header.newborn', path: '/portfolio/newborn' },
         ]
     },
     {
-        label: 'Info',
+        labelKey: 'header.info',
         path: '/info',
         items: [
-            { label: 'Experience', path: '/info/experience' },
-            { label: 'Testimonials', path: '/info/testimonials' }
+            { labelKey: 'header.experience', path: '/info/experience' },
+            { labelKey: 'header.testimonials', path: '/info/testimonials' }
         ]
     },
-    { label: 'Contact', path: '/contact' }
+    { labelKey: 'header.contact', path: '/contact' }
 ];
 
 export const NavMenu: React.FC<{ page: typeof pages[0] }> = ({ page }) => {
     const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-    const navigate = useNavigate(); // Hook enabled    
+    const navigate = useNavigate(); // Hook enabled
+    const { t } = useTranslation();
 
     const handleOpen = (event: React.MouseEvent<HTMLElement>) => {
         if (page.items) setAnchorEl(event.currentTarget);
@@ -68,7 +70,7 @@ export const NavMenu: React.FC<{ page: typeof pages[0] }> = ({ page }) => {
                 endIcon={page.items ? <KeyboardArrowDownIcon /> : null}
                 sx={{ my: 2, color: 'white', display: 'flex', textTransform: 'none' }}
             >
-                {page.label}
+                {t(page.labelKey)}
             </Button>
             {page.items && (
                 <Menu
@@ -80,10 +82,10 @@ export const NavMenu: React.FC<{ page: typeof pages[0] }> = ({ page }) => {
                 >
                     {page.items.map((item) => (
                         <MenuItem
-                            key={item.label}
+                            key={item.labelKey}
                             onClick={() => handleNavigate(item.path)}
                         >
-                            <Typography sx={{ textAlign: 'center' }}>{item.label}</Typography>
+                            <Typography sx={{ textAlign: 'center' }}>{t(item.labelKey)}</Typography>
                         </MenuItem>
                     ))}
                 </Menu>
@@ -95,6 +97,7 @@ export const NavMenu: React.FC<{ page: typeof pages[0] }> = ({ page }) => {
 export const MainHeader: React.FC = () => {
     const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
     const navigate = useNavigate(); // Hook enabled
+    const { t } = useTranslation();
 
     const handleOpenNavMenu = (event: React.MouseEvent<HTMLElement>) => setAnchorElNav(event.currentTarget);
     const handleCloseNavMenu = () => setAnchorElNav(null);
@@ -113,12 +116,11 @@ export const MainHeader: React.FC = () => {
         '/reset-password',
         '/checkout',
     ].some((prefix) => pathname.startsWith(prefix)) || pathname === '/albums' || pathname === '/photos';
-    console.log('hideNavMenu', hideNavMenu)
     return (
         <AppBar position="static">
             <Container maxWidth="xl">
                 <Toolbar disableGutters sx={{ justifyContent: 'space-between' }}>
-                    <IconButton size="medium" onClick={() => navigate('/')} color="inherit" title="Home">
+                    <IconButton size="medium" onClick={() => navigate('/')} color="inherit" title={t('header.home')}>
                         <CameraIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }} />
                     </IconButton>
                     {!hideNavMenu && (
@@ -129,31 +131,31 @@ export const MainHeader: React.FC = () => {
                                     {pages.map((page) =>
                                         page.items ? (
                                             [
-                                                <MenuItem key={page.label} disabled>
-                                                    <Typography sx={{ fontWeight: 'bold' }}>{page.label}</Typography>
+                                                <MenuItem key={page.labelKey} disabled>
+                                                    <Typography sx={{ fontWeight: 'bold' }}>{t(page.labelKey)}</Typography>
                                                 </MenuItem>,
                                                 ...page.items.map((item) => (
                                                     <MenuItem
-                                                        key={item.label}
+                                                        key={item.labelKey}
                                                         sx={{ pl: 4 }}
                                                         onClick={() => {
                                                             handleCloseNavMenu();
                                                             navigate(item.path);
                                                         }}
                                                     >
-                                                        <Typography>{item.label}</Typography>
+                                                        <Typography>{t(item.labelKey)}</Typography>
                                                     </MenuItem>
                                                 )),
                                             ]
                                         ) : (
                                             <MenuItem
-                                                key={page.label}
+                                                key={page.labelKey}
                                                 onClick={() => {
                                                     handleCloseNavMenu();
                                                     navigate(page.path);
                                                 }}
                                             >
-                                                <Typography>{page.label}</Typography>
+                                                <Typography>{t(page.labelKey)}</Typography>
                                             </MenuItem>
                                         )
                                     )}
@@ -162,7 +164,7 @@ export const MainHeader: React.FC = () => {
 
                             <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
                                 {pages.map((page) => (
-                                    <NavMenu key={page.label} page={page} />
+                                    <NavMenu key={page.labelKey} page={page} />
                                 ))}
                             </Box>
                         </>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
@@ -10,6 +11,7 @@ import MenuItem from '@mui/material/MenuItem';
 import Box from '@mui/material/Box';
 import { useAuth } from '../context/AuthContext';
 import { DrawerContent } from './DrawerContent';
+import { LanguageSelector } from './LanguageSelector';
 
 
 export const UserDropdownComponent: React.FC = () => {
@@ -20,7 +22,10 @@ export const UserDropdownComponent: React.FC = () => {
 
     const navigate = useNavigate();
     const { logout, isAuthenticated, user } = useAuth();
+    const { t } = useTranslation();
     const handleCloseUserMenu = () => setAnchorElUser(null);
+
+    const settingLabel = (setting: string) => t(`userMenu.${setting.toLowerCase()}`);
 
 
     const handleUserMenuClick = (setting: string) => {
@@ -59,20 +64,23 @@ export const UserDropdownComponent: React.FC = () => {
     return (
         <div>
             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Tooltip title="Settings">
+                <Tooltip title={t('userMenu.settings')}>
                     <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
                         {isAuthenticated ?
                             <div className="flex items-center">
                                 <Avatar alt="User" src="/static/images/avatar/2.jpg" sx={{ width: 30, height: 30 }} />
-                                <p className="text-sm pl-2 pr-2 text-neutral-200">{user?.username}</p>
+                                <span className="text-sm pl-2 pr-2 text-neutral-200">{user?.username}</span>
                             </div>
                             :
                             <AccountCircleIcon className="text-neutral-200" fontSize="medium" />
                         }
                     </IconButton>
                 </Tooltip>
-                <Tooltip title="Shopping bag">
+                <Tooltip title={t('userMenu.shoppingBag')}>
                     <DrawerContent />
+                </Tooltip>
+                <Tooltip title={t('userMenu.languageSelector')}>
+                    <LanguageSelector />
                 </Tooltip>
             </Box>
             <Menu sx={{ mt: '45px' }} anchorEl={anchorElUser} open={Boolean(anchorElUser)} onClose={handleCloseUserMenu} anchorOrigin={{ vertical: 'top', horizontal: 'right' }} transformOrigin={{ vertical: 'top', horizontal: 'right' }}>
@@ -81,7 +89,7 @@ export const UserDropdownComponent: React.FC = () => {
                         <MenuItem key={setting} onClick={() => {
                             handleUserMenuClick(setting);
                         }}>
-                            <Typography sx={{ textAlign: "center" }}>{setting}</Typography>
+                            <Typography sx={{ textAlign: "center" }}>{settingLabel(setting)}</Typography>
                         </MenuItem>
                         : null
                 )) : isAuthenticated && user?.role === "user" ? userSettings.map((setting) => (
@@ -89,14 +97,14 @@ export const UserDropdownComponent: React.FC = () => {
                         <MenuItem key={setting} onClick={() => {
                             handleUserMenuClick(setting);
                         }}>
-                            <Typography sx={{ textAlign: "center" }}>{setting}</Typography>
+                            <Typography sx={{ textAlign: "center" }}>{settingLabel(setting)}</Typography>
                         </MenuItem>
                         : null
                 )) :
                     <MenuItem key="login" onClick={() => {
                         handleUserMenuClick("Login");
                     }}>
-                        <Typography sx={{ textAlign: "center" }}>Login</Typography>
+                        <Typography sx={{ textAlign: "center" }}>{t('userMenu.login')}</Typography>
                     </MenuItem>
                 }
             </Menu>

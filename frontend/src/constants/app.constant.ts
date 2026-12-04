@@ -24,3 +24,8 @@ export const PhotoPriceArray = [
 ]
 
 export const OrderStatusArray = ['pending', 'confirmed', 'cancelled', 'completed', 'delivered'];
+
+export const languageOptions = [
+    { label: 'English', value: 'en' },
+    { label: 'Spanish', value: 'es' }
+]

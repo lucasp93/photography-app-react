@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import Box from '@mui/material/Box';
 import List from '@mui/material/List';
 import { ListGroup, ListGroupItem } from 'react-bootstrap';
@@ -25,10 +26,11 @@ export const DrawerContent: React.FC = () => {
     };
 
     const navigate = useNavigate();
+    const { t } = useTranslation();
 
     const DrawerItems = (
         <Box sx={{ width: 400, maxWidth: '100%', display: 'flex', flexDirection: 'column', height: '100%' }} role="presentation">
-            <title>Shopping Bag</title>
+            <title>{t('cart.title')}</title>
             <List
                 sx={{
                     width: '100%',
@@ -41,7 +43,7 @@ export const DrawerContent: React.FC = () => {
                 }}
                 subheader={<li />}
             >
-                <ListSubheader>My Cart</ListSubheader>
+                <ListSubheader>{t('cart.myCart')}</ListSubheader>
                 <Divider />
                 <ListGroup>
                     {items.length > 0 ? (
@@ -51,14 +53,14 @@ export const DrawerContent: React.FC = () => {
                             </ListGroupItem>
                         ))
                     ) : (
-                        <Typography variant="body2" className="text-center">Cart is empty </Typography>
+                        <Typography variant="body2" className="text-center">{t('cart.empty')}</Typography>
                     )}
                 </ListGroup>
             </List>
             <Divider />
             <Container className="flex flex-col align-center items-center w-full px-4 py-4">
                 <div className="flex justify-between w-full gap-2 mb-2">
-                    <span>TOTAL</span>
+                    <span>{t('cart.total')}</span>
                     <span>${totalPrice > 0 ? totalPrice.toFixed(2) : 0.00}</span>
                 </div>
                 <Button
@@ -68,7 +70,7 @@ export const DrawerContent: React.FC = () => {
                         setOpen(false);
                         navigate('/checkout/cart');
                     }}
-                >Finish Order</Button>
+                >{t('cart.finishOrder')}</Button>
                 <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginTop: '15px' }}>
                     <Link
                         href="#"
@@ -77,12 +79,12 @@ export const DrawerContent: React.FC = () => {
                             setOpen(false);
                         }}
                         sx={{ fontSize: '15px', color: 'grey', textDecoration: 'none', '&:hover': { color: 'lightgrey', textDecoration: 'none' } }}>
-                        &lt; Keep Shopping
+                        &lt; {t('cart.keepShopping')}
                     </Link>
                     <Link
                         href="/checkout/cart"
                         sx={{ fontSize: '15px', color: 'grey', textDecoration: 'none', '&:hover': { color: 'lightgrey', textDecoration: 'none' } }}>
-                        Checkout &gt;
+                        {t('cart.checkout')} &gt;
                     </Link>
                 </div>
             </Container>

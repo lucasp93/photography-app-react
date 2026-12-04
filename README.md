@@ -7,7 +7,10 @@ A full-stack photography portfolio, booking, and print-ordering platform built w
 - **User Accounts & Access Control**: User registration, login, and password reset via email.
 - **Portfolio & Album Management**: Browse albums by event category (`weddings`, `birthday`, `family`, `business`, `maternity`, `newborn`), create/update/delete albums, and view album galleries.
 - **Photo Catalog & Favorites**: Manage photos with size options (`15x20`, etc.), featured flags, and per-user favorite photo lists.
-- **Shopping Cart & Order Checkout**: Persistent cart (`CartContext`), guest and authenticated checkout, order management table with pagination, photo preview modals, and filters (by Order #, Client Name, and Email).
+- **Shopping Cart & Order Checkout**: Persistent cart (`CartContext`), guest and authenticated checkout with `Idempotency-Key` protection, single-source-of-truth print pricing (`/api/print-prices/`), order management table with pagination, photo preview modals, and filters (by Order #, Client Name, and Email).
+- **Analytics Dashboard**: Order, sales, top-selling photos, and status breakdown charts (`/statistics`) powered by `@mui/x-charts`.
+- **AI Chat Assistant**: Floating Gemini-powered assistant (`ChatbotWidget` + `/api/chat/`) with markdown rendering (`react-markdown`), toggleable via `VITE_ENABLE_CHATBOT`.
+- **Internationalization (i18n)**: English (`en`) and Spanish (`es`) language switching via `i18next` and `LanguageSelector`.
 - **Asynchronous Email Notifications**:
   - **Backend (Celery + Redis + Django SMTP)**: Queues and sends HTML order confirmation emails and password reset links.
   - **Frontend (EmailJS)**: Handles contact form inquiries.
@@ -19,7 +22,7 @@ A full-stack photography portfolio, booking, and print-ordering platform built w
 ```text
 photography-app-react/
 ├── backend/                  # Django 6 REST API + Celery tasks
-│   ├── apps/                 # Domain apps (users, albums, photos, orders) & tasks.py
+│   ├── apps/                 # Domain apps (users, albums, photos, orders, chatbot) & print_prices.py / tasks.py
 │   ├── core/                 # Project settings, URLs, ASGI/WSGI, Celery config
 │   ├── docker-compose.yml    # PostgreSQL 15 & Redis 7 services
 │   ├── .env.example          # Backend environment template
@@ -32,6 +35,7 @@ photography-app-react/
 │   │   ├── components/       # Reusable UI components, modals, forms & Jest tests
 │   │   ├── context/          # AuthContext & CartContext
 │   │   ├── interfaces/       # TypeScript domain interfaces (Photo, Album, Order, User)
+│   │   ├── locales/          # i18next translation files (en, es)
 │   │   ├── pages/            # Public & protected route pages
 │   │   ├── routes/           # AppRoutes & ProtectedRoute
 │   │   ├── services/         # Axios API client & CRUD helpers
@@ -50,16 +54,18 @@ photography-app-react/
 
 ### Frontend
 - **React 19** + **TypeScript 6** + **Vite 8**
-- **Styling & UI**: Tailwind CSS 4, React Bootstrap, Bootstrap 5, Material UI (`@mui/material`, `@mui/icons-material`), Lucide React, Swiper
+- **Styling & UI**: Tailwind CSS 4, React Bootstrap, Bootstrap 5, Material UI (`@mui/material`, `@mui/icons-material`, `@mui/x-charts`), Lucide React, Swiper, `react-markdown`
+- **Internationalization**: `i18next`, `react-i18next`, `i18next-browser-languagedetector`
 - **Routing & State**: React Router v7, React Context (`AuthContext`, `CartContext`)
 - **HTTP & Services**: Axios (centralized API wrapper), EmailJS (`@emailjs/browser`)
 - **Testing**: Jest 30, `ts-jest`, React Testing Library (`@testing-library/react`, `@testing-library/jest-dom`)
 
 ### Backend
 - **Python 3.13+**
-- **Web Framework**: Django 6.1, Django REST Framework (`djangorestframework`), `django-cors-headers`, `django-filter`, `django-phonenumber-field`
+- **Web Framework**: Django 6.1, Django REST Framework (`djangorestframework`), `djangorestframework-simplejwt`, `django-cors-headers`, `django-filter`, `django-phonenumber-field`
+- **AI Integration**: Google GenAI SDK (`google-genai`)
 - **ASGI Server**: Uvicorn (`uvicorn`)
-- **Database**: PostgreSQL 15 (`psycopg2-binary`)
+- **Database**: PostgreSQL (`psycopg2-binary`)
 - **Task Queue & Broker**: Celery 5.6 + Redis (`redis`)
 
 ---
@@ -123,6 +129,7 @@ EMAIL_HOST_PASSWORD=[host_password]
 EMAIL_USE_TLS=true
 EMAIL_USE_SSL=false
 DEFAULT_FROM_EMAIL=noreply@localhost
+GEMINI_API_KEY=<your-gemini-api-key>
 ```
 
 ### 4) Install Backend Dependencies & Run Migrations
@@ -162,6 +169,7 @@ VITE_EMAILJS_SERVICE_ID=your_service_id
 VITE_EMAILJS_CLIENT_TEMPLATE_ID=your_client_template_id
 VITE_EMAILJS_ADMIN_TEMPLATE_ID=your_admin_template_id
 VITE_EMAILJS_PUBLIC_KEY=your_public_key
+VITE_ENABLE_CHATBOT=true
 ```
 
 Install dependencies and start Vite:

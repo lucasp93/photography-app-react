@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { User, CheckCircle2, LogIn } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Alert from '@mui/material/Alert';
+import { useTranslation } from 'react-i18next';
 
 export interface LoginFormData {
     email: string;
@@ -14,6 +15,7 @@ export const LoginPage: React.FC = () => {
     const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const { login } = useAuth();
+    const { t } = useTranslation();
 
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
     const navigate = useNavigate();
@@ -72,7 +74,7 @@ export const LoginPage: React.FC = () => {
                             {isSubmitted ? (
                                 <div className="h-full flex flex-col items-center justify-center text-center py-12">
                                     <CheckCircle2 className="w-16 h-16 text-emerald-500 mb-4 animate-bounce" />
-                                    <h3 className="text-2xl font-light text-neutral-500 mb-2">Login Successful!</h3>
+                                    <h3 className="text-2xl font-light text-neutral-500 mb-2">{t('loginPage.loginSuccessful')}</h3>
                                 </div>
                             ) : (
                                 <form onSubmit={handleSubmit} className="space-y-6 w-full max-w-md">
@@ -81,7 +83,7 @@ export const LoginPage: React.FC = () => {
                                         {/* Email or Username */}
                                         <div>
                                             <label htmlFor="email" className="block text-xs uppercase tracking-widest text-neutral-600 mb-2">
-                                                Email or Username
+                                                {t('loginPage.email')}
                                             </label>
                                             <input
                                                 type="text"
@@ -90,7 +92,7 @@ export const LoginPage: React.FC = () => {
                                                 required
                                                 value={formData.email}
                                                 onChange={handleChange}
-                                                placeholder="Email or Username"
+                                                placeholder={`${t('loginPage.email')}`}
                                                 className="w-full bg-neutral-100 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-neutral-500 placeholder-neutral-600 focus:outline-none focus:border-neutral-500 transition"
                                             />
                                         </div>
@@ -98,7 +100,7 @@ export const LoginPage: React.FC = () => {
                                         {/* Password */}
                                         <div>
                                             <label htmlFor="password" className="block text-xs uppercase tracking-widest text-neutral-600 mb-2">
-                                                Password
+                                                {t('loginPage.password')}
                                             </label>
                                             <input
                                                 type="password"
@@ -107,7 +109,7 @@ export const LoginPage: React.FC = () => {
                                                 required
                                                 value={formData.password}
                                                 onChange={handleChange}
-                                                placeholder="Password"
+                                                placeholder={`${t('loginPage.password')}`}
                                                 className="w-full bg-neutral-100 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-neutral-500 placeholder-neutral-600 focus:outline-none focus:border-neutral-500 transition"
                                             />
                                         </div>
@@ -119,10 +121,10 @@ export const LoginPage: React.FC = () => {
                                         className="w-full max-w-3xs border-solid rounded-md bg-white text-black font-medium py-3.5 px-6 hover:bg-neutral-200 transition duration-200 space-x-2 disabled:opacity-50"
                                     >
                                         {isSubmitting ? (
-                                            <span>Logging in...</span>
+                                            <span>{t('loginPage.loginStatus')}</span>
                                         ) : (
                                             <div className="flex items-center justify-center space-x-2 w-full">
-                                                <span>Login</span>
+                                                <span>{t('loginPage.login')}</span>
                                                 <LogIn className="w-4 h-4" />
                                             </div>
                                         )}
@@ -130,12 +132,12 @@ export const LoginPage: React.FC = () => {
                                     <div>
                                         <a href="#" className="text-xs text-neutral-600 hover:text-neutral-700 transition mt-2" onClick={() => {
                                             navigate('/password/reset');
-                                        }}>Forgot your password?</a>
+                                        }}>{t('loginPage.forgotPassword')}</a>
                                     </div>
                                     <div>
-                                        <p className="text-xs text-neutral-500 mt-2">Don't have an account? <a href="#" className="text-neutral-600 hover:text-neutral-700 transition" onClick={() => {
+                                        <p className="text-xs text-neutral-500 mt-2">{t('loginPage.noAccount')} <a href="#" className="text-neutral-600 hover:text-neutral-700 transition" onClick={() => {
                                             navigate('/signup');
-                                        }}>Sign up</a></p>
+                                        }}>{t('loginPage.signUp')}</a></p>
                                     </div>
                                 </form>
                             )}
