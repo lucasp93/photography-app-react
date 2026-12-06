@@ -12,6 +12,7 @@ import Typography from '@mui/material/Typography';
 import ImageIcon from '@mui/icons-material/Image';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
+import { useTranslation } from 'react-i18next';
 
 const style = {
     position: 'absolute',
@@ -41,6 +42,8 @@ export const PhotoListModal: React.FC<{
     const handleOpen = () => { setOpen(true) };
     const handleClose = () => { setOpen(false) };
 
+    const { t } = useTranslation();
+
     return (
         <div>
             {trigger ? (
@@ -62,9 +65,9 @@ export const PhotoListModal: React.FC<{
                             <List className="w-full">
                                 <Typography className="text-center" variant="h5">
                                     {photos.length > 1 ?
-                                        'Photos'
+                                        t('adminPage.photos')
                                         :
-                                        'Photo'
+                                        t('adminPage.photo')
                                     }
                                 </Typography>
                                 <Divider orientation="horizontal" className="bg-neutral-500 mx-auto w-40" />
@@ -94,7 +97,7 @@ export const PhotoListModal: React.FC<{
                                                 }
                                             />
                                         </ListItem>
-                                    )) : "No photos in order."}
+                                    )) : t('adminPage.table.noOrderPhotos')}
                             </List>
                         </Stack>
                     </Box>

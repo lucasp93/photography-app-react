@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { User, CheckCircle2, LogIn } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 export interface ResetPasswordFormData {
     password: string;
     confirmPassword: string;
@@ -8,6 +9,7 @@ export interface ResetPasswordFormData {
 
 
 export const ResetPasswordConfirmPage: React.FC = () => {
+    const { t } = useTranslation();
     const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
     const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -25,7 +27,7 @@ export const ResetPasswordConfirmPage: React.FC = () => {
         setIsSubmitting(true);
 
         if (password !== confirmPassword) {
-            setErrorMessage('Passwords do not match.');
+            setErrorMessage(t('resetPassword.passwordMismatch'));
             setIsSubmitting(false);
             return;
         }
@@ -47,9 +49,9 @@ export const ResetPasswordConfirmPage: React.FC = () => {
                 const error_data =
                     data.detail ||
                     (Array.isArray(data.new_password) ? data.new_password[0] : data.new_password) ||
-                    'Failed to reset password.';
+                    t('resetPassword.resetFailed');
                 throw new Error(
-                    error_data || 'Failed to update password.');
+                    error_data || t('resetPassword.updateFailed'));
             }
             // Handle success
             setStatus('success');
@@ -58,7 +60,7 @@ export const ResetPasswordConfirmPage: React.FC = () => {
             navigate('/login');
         } catch (err: any) {
             console.error('Failed to update user password:', err);
-            setErrorMessage(err.message || 'Failed to update password, an unexpected error ocurred.');
+            setErrorMessage(err.message || t('resetPassword.unexpectedError'));
             setStatus('error');
         } finally {
             setIsSubmitting(false);
@@ -83,7 +85,7 @@ export const ResetPasswordConfirmPage: React.FC = () => {
                             {isSubmitted ? (
                                 <div className="h-full flex flex-col items-center justify-center text-center py-12">
                                     <CheckCircle2 className="w-16 h-16 text-emerald-500 mb-4 animate-bounce" />
-                                    <h3 className="text-2xl font-light text-neutral-500 mb-2">Login Successful!</h3>
+                                    <h3 className="text-2xl font-light text-neutral-500 mb-2">{t('loginPage.loginSuccessful')}</h3>
                                 </div>
                             ) : (
                                 <form onSubmit={handleSubmit} className="space-y-6 w-full max-w-md">
@@ -91,7 +93,7 @@ export const ResetPasswordConfirmPage: React.FC = () => {
                                         {/* Password */}
                                         <div>
                                             <label htmlFor="password" className="block text-xs uppercase tracking-widest text-neutral-600 mb-2">
-                                                Password
+                                                {t('loginPage.password')}
                                             </label>
                                             <input
                                                 type="password"
@@ -100,14 +102,14 @@ export const ResetPasswordConfirmPage: React.FC = () => {
                                                 required
                                                 value={password}
                                                 onChange={(e) => setPassword(e.target.value)}
-                                                placeholder="Password"
+                                                placeholder={t('loginPage.password')}
                                                 className="w-full bg-neutral-100 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-neutral-500 placeholder-neutral-600 focus:outline-none focus:border-neutral-500 transition"
                                             />
                                         </div>
                                         {/* Confirm Password */}
                                         <div>
                                             <label htmlFor="confirmPassword" className="block text-xs uppercase tracking-widest text-neutral-600 mb-2">
-                                                Confirm Password
+                                                {t('loginPage.confirmPassword')}
                                             </label>
                                             <input
                                                 type="password"
@@ -116,7 +118,7 @@ export const ResetPasswordConfirmPage: React.FC = () => {
                                                 required
                                                 value={confirmPassword}
                                                 onChange={(e) => setConfirmPassword(e.target.value)}
-                                                placeholder="Password"
+                                                placeholder={t('loginPage.password')}
                                                 className="w-full bg-neutral-100 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-neutral-500 placeholder-neutral-600 focus:outline-none focus:border-neutral-500 transition"
                                             />
                                         </div>
@@ -128,10 +130,10 @@ export const ResetPasswordConfirmPage: React.FC = () => {
                                         className="w-full max-w-3xs border-solid rounded-md bg-white text-black font-medium py-3.5 px-6 hover:bg-neutral-200 transition duration-200 space-x-2 disabled:opacity-50"
                                     >
                                         {isSubmitting ? (
-                                            <span>Changing password...</span>
+                                            <span>{t('resetPassword.changingPassword')}</span>
                                         ) : (
                                             <div className="flex items-center justify-center space-x-2 w-full">
-                                                <span>Submit</span>
+                                                <span>{t('resetPassword.submit')}</span>
                                                 <LogIn className="w-4 h-4" />
                                             </div>
                                         )}

@@ -4,6 +4,7 @@ import { Paper, Typography } from '@mui/material';
 import type { Photo } from '../interfaces/interfaces';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
+import { useTranslation } from 'react-i18next';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
@@ -27,6 +28,7 @@ export const PhotoCarousel: React.FC<PhotoCarouselProps> = ({
     loopEnabled = true,
     className = "",
 }) => {
+    const { t } = useTranslation();
     const navigate = useNavigate();
 
     const handlePhotoClick = (photo: Photo) => {
@@ -39,7 +41,7 @@ export const PhotoCarousel: React.FC<PhotoCarouselProps> = ({
     if (!photos || photos.length === 0) {
         return (
             <Paper className="p-8 text-center text-gray-500 rounded-2xl">
-                <Typography variant="body1">No photos available</Typography>
+                <Typography variant="body1">{t('items.noPhotosAvailable')}</Typography>
             </Paper>
         );
     }

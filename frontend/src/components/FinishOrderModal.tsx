@@ -12,6 +12,7 @@ import api from '../services/api';
 import { ApiUrls } from '../utils/ApiUrls';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import { useTranslation } from 'react-i18next';
 
 const style = {
     position: 'absolute',
@@ -72,6 +73,7 @@ export const FinishOrderModal: React.FC<{
     const handleOpen = () => { setOpen(true) };
     const handleClose = () => { setOpen(false) };
     const { items, totalPrice, clearCart } = useCart();
+    const { t } = useTranslation();
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const [successMessage, setSuccessMessage] = useState<string | null>(null);
     const [loading, setLoading] = useState<boolean>(false);
@@ -139,7 +141,7 @@ export const FinishOrderModal: React.FC<{
             // Create order
             await onSubmitOrder(newOrder, idempotencyKeyRef.current);
 
-            setSuccessMessage('Order created successfully!');
+            setSuccessMessage(t('cart.finishOrderModal.successMessage'));
             idempotencyKeyRef.current = createIdempotencyKey();
             clearCart();
             setOpen(false);
@@ -147,7 +149,7 @@ export const FinishOrderModal: React.FC<{
         } catch (err) {
             console.log('error message: ', errorMessage);
             console.log('Error creating order: ', err);
-            setErrorMessage(`Error creating order, ${err}`);
+            setErrorMessage(`${t('cart.finishOrderModal.errorMessage')}, ${err}`);
         } finally {
             setLoading(false);
         }
@@ -158,7 +160,7 @@ export const FinishOrderModal: React.FC<{
             {trigger ? (
                 <span onClick={handleOpen}>{trigger}</span>
             ) : (
-                <Button variant="dark" onClick={handleOpen}>Finish order</Button>
+                <Button variant="dark" onClick={handleOpen}>{t('cart.finishOrder')}</Button>
             )
             }
             <div>
@@ -174,51 +176,51 @@ export const FinishOrderModal: React.FC<{
                             {successMessage && <Alert severity="success">{successMessage}</Alert>}
                             <Form className="flex flex-col gap-2" onSubmit={handleFinishOrder}>
                                 <Form.Group controlId="formContactName">
-                                    <Form.Label>Name</Form.Label>
+                                    <Form.Label>{t('adminPage.name')}</Form.Label>
                                     <Form.Control
                                         type="text"
                                         name="clientName"
                                         value={formData.clientName}
                                         onChange={handleChange}
-                                        placeholder="Enter your name"
+                                        placeholder={t('cart.finishOrderModal.namePlaceholder')}
                                         required
                                     />
                                 </Form.Group>
                                 <Form.Group controlId="formEmail">
-                                    <Form.Label>Email</Form.Label>
+                                    <Form.Label>{t('loginPage.mail')}</Form.Label>
                                     <Form.Control
                                         type="email"
                                         name="clientEmail"
                                         value={formData.clientEmail}
                                         onChange={handleChange}
-                                        placeholder="name@example.com"
+                                        placeholder={t('cart.finishOrderModal.emailPlaceholder')}
                                         onBlur={() => handleBlur("email")}
                                         isInvalid={isEmailInvalid}
                                         required
                                     />
                                     <Form.Control.Feedback type="invalid">
-                                        Please provide a valid email address.
+                                        {t('cart.finishOrderModal.invalidEmail')}
                                     </Form.Control.Feedback>
                                 </Form.Group>
                                 <Form.Group controlId="formClientContact">
-                                    <Form.Label>Contact</Form.Label>
+                                    <Form.Label>{t('adminPage.contact')}</Form.Label>
                                     <Form.Control
                                         type="text"
                                         name="clientContact"
                                         value={formData.clientContact}
                                         onChange={handleChange}
                                         placeholder="+33612345678"
-                                        title="Enter a phone number in international format, such as +33612345678."
+                                        title={t('cart.finishOrderModal.contactTitle')}
                                         onBlur={() => handleBlur("contact")}
                                         isInvalid={isContactInvalid}
                                         required
                                     />
                                     <Form.Control.Feedback type="invalid">
-                                        Enter a valid phone number.
+                                        {t('cart.finishOrderModal.invalidContact')}
                                     </Form.Control.Feedback>
                                 </Form.Group>
                                 <Typography variant="body1" sx={{ marginTop: '10px' }}>
-                                    Total Price: $ {totalPrice.toFixed(2)}
+                                    {t('cart.finishOrderModal.totalPrice')} $ {totalPrice.toFixed(2)}
                                 </Typography>
                                 <div className="flex flex-col items-center justify-center gap-2">
                                     <Button
@@ -231,10 +233,10 @@ export const FinishOrderModal: React.FC<{
                                         {loading ? (
                                             <>
                                                 <Spinner animation="border" size="sm" className="me-2" />
-                                                Processing...
+                                                {t('cart.finishOrderModal.processing')}
                                             </>
                                         ) : (
-                                            "Complete Order"
+                                            t('cart.finishOrderModal.completeOrder')
                                         )
                                         }
                                     </Button>

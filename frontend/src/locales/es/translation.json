@@ -1,4 +1,113 @@
 {
+    "pagination": {
+        "showing": "Mostrando",
+        "entries": "entradas",
+        "to": "a",
+        "of": "de"
+    },
+    "adminPage": {
+        "title": "Administrador",
+        "users": "Usuarios",
+        "albums": "Álbumes",
+        "photos": "Fotos",
+        "photo": "Foto",
+        "name": "Nombre",
+        "orders": "Pedidos",
+        "statistics": "Estadísticas",
+        "addAlbum": "Agregar Álbum",
+        "addNewAlbum": "Agregar Nuevo Álbum",
+        "updateAlbum": "Actualizar Álbum",
+        "addPhoto": "Agregar Foto",
+        "addNewUser": "Agregar Nuevo Usuario",
+        "updateUser": "Actualizar Usuario",
+        "author": "Autor",
+        "album": "Album",
+        "event": "Evento",
+        "selectEvent": "Elegir Evento",
+        "url": "Url",
+        "selectAlbum": "Elegir Album",
+        "featured": "Destacado",
+        "role": "Rol",
+        "selectRole": "Elegir Rol",
+        "lastLogin": "Último acceso",
+        "order": "Pedido",
+        "client": "Cliente",
+        "contact": "Contacto",
+        "price": "Precio",
+        "status": "Estado",
+        "selectStatus": "Elegir Estado",
+        "invalidFormType": "Tipo de formulario inválido.",
+        "userForm": "Formulario de Usuario",
+        "albumForm": {
+            "createTitle": "Crear álbum de {{event}}",
+            "createDefaultTitle": "Crear álbum"
+        },
+        "save": "Guardar",
+        "update": "Actualizar",
+        "showPerPage": "Mostrar por página:",
+        "roles": {
+            "admin": "Administrador",
+            "editor": "Editor",
+            "user": "Usuario"
+        },
+        "statusOptions": {
+            "pending": "Pendiente",
+            "confirmed": "Confirmado",
+            "canceled": "Cancelado",
+            "cancelled": "Cancelado",
+            "completed": "Completado",
+            "delivered": "Entregado"
+        },
+        "placeholders": {
+            "albumName": "ej. Boda de Juan",
+            "author": "ej. Juan Pérez",
+            "username": "ej. juanperez",
+            "email": "ej. juan@ejemplo.com",
+            "keepPassword": "Dejar en blanco para mantener la actual",
+            "firstName": "ej. Juan",
+            "lastName": "ej. Pérez",
+            "enterName": "Ingresa el nombre",
+            "enterAuthor": "Ingresa el autor",
+            "enterAlbum": "Ingresa el álbum",
+            "enterUrl": "Ingresa la url"
+        },
+        "table": {
+            "name": "Nombre",
+            "author": "Autor",
+            "album": "Album",
+            "featured": "Destacado",
+            "yes": "Si",
+            "no": "No",
+            "noItems": "No se encontraron elementos. Agrega uno arriba!",
+            "noOrders": "No se encontraron pedidos.",
+            "noOrderPhotos": "No hay fotos en el pedido."
+        },
+        "action": {
+            "title": "Acciones",
+            "edit": "Editar",
+            "editTitle": "Editar elemento",
+            "delete": "Eliminar",
+            "deleteTitle": "Eliminar elemento",
+            "save": "Guardar",
+            "saving": "Guardando...",
+            "update": "Actualizar",
+            "updating": "Actualizando...",
+            "submit": "Enviar"
+        },
+        "filter": {
+            "name": "Filtrar por nombre",
+            "author": "Filtrar por autor",
+            "album": "Filtrar por album",
+            "event": "Filtrar por evento",
+            "username": "Filtrar por usuario",
+            "email": "Filtrar por email",
+            "firstName": "Filtrar por nombre",
+            "lastName": "Filtrar por apellido",
+            "orderNumber": "Filtrar por Pedido # (ej. ORD-...)",
+            "clientName": "Filtrar por cliente...",
+            "clearFilters": "Limpiar filtros"
+        }
+    },
     "loginPage": {
         "email": "Email o nombre de usuario",
         "firstName": "Nombre",
@@ -14,8 +123,10 @@
         "signUp": "Registrarse",
         "signUpSuccesful": "Registro exitoso!",
         "loginSuccessful": "Acceso exitoso!",
+        "loginStatus": "Iniciando sesión...",
         "createAccount": "Crear Cuenta",
-        "createAccountStatus": "Creando cuenta..."
+        "createAccountStatus": "Creando cuenta...",
+        "loginStatus": "Iniciando sesión..."
     },
     "header": {
         "home": "Inicio",
@@ -47,11 +158,29 @@
     "cart": {
         "title": "Bolsa de compras",
         "myCart": "Mi carrito",
+        "cartItems": "Carrito de compra",
         "empty": "El carrito está vacío",
-        "total": "TOTAL",
+        "total": "Total",
         "finishOrder": "Finalizar pedido",
         "keepShopping": "Seguir comprando",
-        "checkout": "Pagar"
+        "checkout": "Pagar",
+        "addToCart": "Agregar al carrito",
+        "changeSize": "Cambiar tamaño",
+        "resume": "Resumen",
+        "subtotal": "Subtotal",
+        "discount": "Descuento",
+        "finishOrderModal": {
+            "namePlaceholder": "Ingresa tu nombre",
+            "emailPlaceholder": "nombre@ejemplo.com",
+            "invalidEmail": "Por favor ingresa un correo electrónico válido.",
+            "contactTitle": "Ingresa un número de teléfono en formato internacional, como +33612345678.",
+            "invalidContact": "Ingresa un número de teléfono válido.",
+            "totalPrice": "Precio Total:",
+            "processing": "Procesando...",
+            "completeOrder": "Completar Pedido",
+            "successMessage": "¡Pedido creado exitosamente!",
+            "errorMessage": "Error al crear el pedido"
+        }
     },
     "footer": {
         "allRightsReserved": "Todos los derechos reservados"
@@ -73,7 +202,9 @@
         "addAlbum": "Agregar Álbum",
         "noAlbumFound": "No se encontraron álbumes",
         "addPhoto": "Agregar foto",
-        "noPhotosFound": "No se encontraron fotos"
+        "noPhotosFound": "No se encontraron fotos",
+        "noPhotosAvailable": "No hay fotos disponibles",
+        "unknownError": "Ocurrió un error desconocido"
     },
     "events": {
         "title": "Eventos",
@@ -192,5 +323,56 @@
             "sending": "Enviando...",
             "submit": "Enviar Consulta"
         }
+    },
+    "statistics": {
+        "title": "Estadísticas",
+        "month": "Mes",
+        "year": "Año",
+        "selectMonth": "Elegir Mes",
+        "selectYear": "Elegir Año",
+        "noOrders": "No se encontraron pedidos",
+        "noOrdersPeriod": "No hay pedidos para este período.",
+        "noCompletedSales": "No hay ventas de fotos completadas para este período.",
+        "orders": "Pedidos",
+        "sales": "Ventas",
+        "total": "Total",
+        "cancelled": "Cancelados",
+        "pending": "Pendientes",
+        "customers": "Clientes",
+        "averageSales": "Venta Promedio",
+        "totalOrdersLabel": "Total de Pedidos",
+        "totalSalesLabel": "Ventas Totales",
+        "statusBreakdown": "Desglose por Estado",
+        "topPhotosSold": "Fotos Más Vendidas",
+        "months": {
+            "january": "Enero",
+            "february": "Febrero",
+            "march": "Marzo",
+            "april": "Abril",
+            "may": "Mayo",
+            "june": "Junio",
+            "july": "Julio",
+            "august": "Agosto",
+            "september": "Septiembre",
+            "october": "Octubre",
+            "november": "Noviembre",
+            "december": "Diciembre"
+        }
+    },
+    "resetPassword": {
+        "title": "Restablece tu contraseña",
+        "subtitle": "Ingresa el correo electrónico asociado a tu cuenta.",
+        "sentMessage": "Si existe una cuenta para ese correo, se enviará un enlace de restablecimiento.",
+        "sendLink": "Enviar enlace",
+        "sending": "Enviando...",
+        "backToLogin": "Volver al inicio de sesión",
+        "invalidEmail": "Por favor ingresa un correo electrónico válido.",
+        "requestError": "No se pudo enviar tu solicitud. Por favor, inténtalo de nuevo.",
+        "changingPassword": "Cambiando contraseña...",
+        "submit": "Enviar",
+        "passwordMismatch": "Las contraseñas no coinciden.",
+        "resetFailed": "No se pudo restablecer la contraseña.",
+        "updateFailed": "No se pudo actualizar la contraseña.",
+        "unexpectedError": "No se pudo actualizar la contraseña, ocurrió un error inesperado."
     }
 }

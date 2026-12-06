@@ -1,4 +1,111 @@
 {
+    "pagination": {
+        "showing": "Showing",
+        "entries": "entries",
+        "to": "to",
+        "of": "of"
+    },
+    "adminPage": {
+        "title": "Admin",
+        "users": "Users",
+        "albums": "Albums",
+        "photos": "Photos",
+        "photo": "Photo",
+        "name": "Name",
+        "orders": "Orders",
+        "statistics": "Statistics",
+        "addAlbum": "Add Album",
+        "addNewAlbum": "Add New Album",
+        "updateAlbum": "Update Album",
+        "addPhoto": "Add Photo",
+        "addNewUser": "Add New User",
+        "updateUser": "Update User",
+        "author": "Author",
+        "album": "Album",
+        "event": "Event",
+        "selectEvent": "Select Event",
+        "url": "Url",
+        "selectAlbum": "Select Album",
+        "featured": "Featured",
+        "role": "Role",
+        "selectRole": "Select Role",
+        "lastLogin": "Last Login",
+        "order": "Order",
+        "client": "Client",
+        "contact": "Contact",
+        "price": "Price",
+        "status": "Status",
+        "selectStatus": "Select Status",
+        "invalidFormType": "Invalid form type.",
+        "userForm": "User Form",
+        "albumForm": {
+            "createTitle": "Create {{event}} album",
+            "createDefaultTitle": "Create album"
+        },
+        "showPerPage": "Show per page:",
+        "roles": {
+            "admin": "Admin",
+            "editor": "Editor",
+            "user": "User"
+        },
+        "statusOptions": {
+            "pending": "Pending",
+            "confirmed": "Confirmed",
+            "canceled": "Canceled",
+            "cancelled": "Cancelled",
+            "completed": "Completed",
+            "delivered": "Delivered"
+        },
+        "placeholders": {
+            "albumName": "e.g. John's Wedding",
+            "author": "e.g. John Doe",
+            "username": "e.g. johndoe",
+            "email": "e.g. john@example.com",
+            "keepPassword": "Leave blank to keep current",
+            "firstName": "e.g. John",
+            "lastName": "e.g. Doe",
+            "enterName": "Enter name",
+            "enterAuthor": "Enter author",
+            "enterAlbum": "Enter album",
+            "enterUrl": "Enter url"
+        },
+        "table": {
+            "name": "Name",
+            "author": "Author",
+            "album": "Album",
+            "featured": "Featured",
+            "yes": "Yes",
+            "no": "No",
+            "noItems": "No items in table. Add one above!",
+            "noOrders": "No orders found.",
+            "noOrderPhotos": "No photos in order."
+        },
+        "action": {
+            "title": "Actions",
+            "edit": "Edit",
+            "editTitle": "Edit Item",
+            "delete": "Delete",
+            "deleteTitle": "Delete Item",
+            "save": "Save",
+            "saving": "Saving...",
+            "update": "Update",
+            "updating": "Updating...",
+            "submit": "Submit"
+        },
+        "filter": {
+            "name": "Filter by name",
+            "author": "Filter by author",
+            "album": "Filter by album",
+            "event": "Filter by event",
+            "username": "Filter by username",
+            "email": "Filter by email",
+            "firstName": "Filter by first name",
+            "lastName": "Filter by last name",
+            "orderNumber": "Filter by Order # (e.g. ORD-...)",
+            "clientName": "Filter by Client name...",
+            "clearFilters": "Clear Filters"
+        }
+    },
     "loginPage": {
         "email": "Email or Username",
         "firstName": "First Name",
@@ -48,11 +155,29 @@
     "cart": {
         "title": "Shopping Bag",
         "myCart": "My Cart",
+        "cartItems": "Cart Items",
         "empty": "Cart is empty",
-        "total": "TOTAL",
+        "total": "Total",
         "finishOrder": "Finish Order",
         "keepShopping": "Keep Shopping",
-        "checkout": "Checkout"
+        "checkout": "Checkout",
+        "addToCart": "Add to cart",
+        "changeSize": "Change size",
+        "resume": "Summary",
+        "subtotal": "Subtotal",
+        "discount": "Discount",
+        "finishOrderModal": {
+            "namePlaceholder": "Enter your name",
+            "emailPlaceholder": "name@example.com",
+            "invalidEmail": "Please provide a valid email address.",
+            "contactTitle": "Enter a phone number in international format, such as +33612345678.",
+            "invalidContact": "Enter a valid phone number.",
+            "totalPrice": "Total Price:",
+            "processing": "Processing...",
+            "completeOrder": "Complete Order",
+            "successMessage": "Order created successfully!",
+            "errorMessage": "Error creating order"
+        }
     },
     "footer": {
         "allRightsReserved": "All Rights Reserved"
@@ -74,7 +199,9 @@
         "addAlbum": "Add Album",
         "noAlbumFound": "No albums found",
         "addPhoto": "Add Photo",
-        "noPhotosFound": "No photos found"
+        "noPhotosFound": "No photos found",
+        "noPhotosAvailable": "No photos available",
+        "unknownError": "An unknown error occurred"
     },
     "events": {
         "title": "Events",
@@ -193,5 +320,56 @@
             "sending": "Sending...",
             "submit": "Send Inquiry"
         }
+    },
+    "statistics": {
+        "title": "Statistics",
+        "month": "Month",
+        "year": "Year",
+        "selectMonth": "Select Month",
+        "selectYear": "Select Year",
+        "noOrders": "No orders found",
+        "noOrdersPeriod": "No orders for this period.",
+        "noCompletedSales": "No completed photo sales for this period.",
+        "orders": "Orders",
+        "sales": "Sales",
+        "total": "Total",
+        "cancelled": "Cancelled",
+        "pending": "Pending",
+        "customers": "Customers",
+        "averageSales": "Average Sales",
+        "totalOrdersLabel": "Total Orders",
+        "totalSalesLabel": "Total Sales",
+        "statusBreakdown": "Status Breakdown",
+        "topPhotosSold": "Top Photos Sold",
+        "months": {
+            "january": "January",
+            "february": "February",
+            "march": "March",
+            "april": "April",
+            "may": "May",
+            "june": "June",
+            "july": "July",
+            "august": "August",
+            "september": "September",
+            "october": "October",
+            "november": "November",
+            "december": "December"
+        }
+    },
+    "resetPassword": {
+        "title": "Reset your password",
+        "subtitle": "Enter the email address associated with your account.",
+        "sentMessage": "If an account exists for that email, a reset link will be sent.",
+        "sendLink": "Send reset link",
+        "sending": "Sending...",
+        "backToLogin": "Back to login",
+        "invalidEmail": "Please enter a valid email address.",
+        "requestError": "Unable to submit your request. Please try again.",
+        "changingPassword": "Changing password...",
+        "submit": "Submit",
+        "passwordMismatch": "Passwords do not match.",
+        "resetFailed": "Failed to reset password.",
+        "updateFailed": "Failed to update password.",
+        "unexpectedError": "Failed to update password, an unexpected error occurred."
     }
 }

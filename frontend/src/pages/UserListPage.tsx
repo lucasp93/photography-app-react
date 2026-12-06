@@ -7,8 +7,10 @@ import { createUser, updateUser, deleteUser } from '../services/userService';
 import { formatDate } from '../services/utils';
 import { PaginationBar } from '../components/PaginationBar';
 import Alert from '@mui/material/Alert';
+import { useTranslation } from 'react-i18next';
 
 export const UserListPage: React.FC = () => {
+    const { t } = useTranslation();
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
     const [error, setError] = useState<string | null>(null);
     const [items, setItems] = useState<User[]>([]);
@@ -172,7 +174,7 @@ export const UserListPage: React.FC = () => {
         setCurrentPage(1); // Reset to page 1 on limit change
     };
 
-    if (status === 'loading') return <p>Loading items...</p>;
+    if (status === 'loading') return <p>{t('items.loadingItems')}</p>;
     { error && <Alert severity="error">{error}</Alert> }
 
     return (
@@ -180,7 +182,7 @@ export const UserListPage: React.FC = () => {
             <Card className="shadow-sm mb-4">
                 <Card.Body>
                     <Card.Title className="mb-4">
-                        {action === 'create' ? 'Add New User' : 'Update User'}
+                        {action === 'create' ? t('adminPage.addNewUser') : t('adminPage.updateUser')}
                     </Card.Title>
                     {errorMessage && <Alert severity="error" className="mb-3">{errorMessage}</Alert>}
                     {/* Add Item Form */}
@@ -188,10 +190,10 @@ export const UserListPage: React.FC = () => {
                         <Row className="g-3 align-items-end">
                             <Col md={4}>
                                 <Form.Group controlId="itemUsername">
-                                    <Form.Label>Username</Form.Label>
+                                    <Form.Label>{t('loginPage.username')}</Form.Label>
                                     <Form.Control
                                         type="text"
-                                        placeholder="e.g. johndoe"
+                                        placeholder={t('adminPage.placeholders.username')}
                                         value={newItemUsername}
                                         onChange={(e) => setNewItemUsername(e.target.value)}
                                         required
@@ -200,10 +202,10 @@ export const UserListPage: React.FC = () => {
                             </Col>
                             <Col md={4}>
                                 <Form.Group controlId="itemEmail">
-                                    <Form.Label>Email</Form.Label>
+                                    <Form.Label>{t('loginPage.mail')}</Form.Label>
                                     <Form.Control
                                         type="text"
-                                        placeholder="e.g. john@example.com"
+                                        placeholder={t('adminPage.placeholders.email')}
                                         value={newItemEmail}
                                         onChange={(e) => setNewItemEmail(e.target.value)}
                                         required
@@ -212,10 +214,10 @@ export const UserListPage: React.FC = () => {
                             </Col>
                             <Col md={4}>
                                 <Form.Group controlId="itemPassword">
-                                    <Form.Label>Password</Form.Label>
+                                    <Form.Label>{t('loginPage.password')}</Form.Label>
                                     <Form.Control
                                         type="password"
-                                        placeholder={action === 'create' ? 'Password' : 'Leave blank to keep current'}
+                                        placeholder={action === 'create' ? t('loginPage.password') : t('adminPage.placeholders.keepPassword')}
                                         value={newItemPassword}
                                         onChange={(e) => setNewItemPassword(e.target.value)}
                                         required={action === 'create'}
@@ -224,10 +226,10 @@ export const UserListPage: React.FC = () => {
                             </Col>
                             <Col md={4}>
                                 <Form.Group controlId="itemFirstName">
-                                    <Form.Label>First Name</Form.Label>
+                                    <Form.Label>{t('loginPage.firstName')}</Form.Label>
                                     <Form.Control
                                         type="text"
-                                        placeholder="e.g. John"
+                                        placeholder={t('adminPage.placeholders.firstName')}
                                         value={newItemFirstName}
                                         onChange={(e) => setNewItemFirstName(e.target.value)}
                                         required
@@ -236,10 +238,10 @@ export const UserListPage: React.FC = () => {
                             </Col>
                             <Col md={4}>
                                 <Form.Group controlId="itemLastName">
-                                    <Form.Label>Last Name</Form.Label>
+                                    <Form.Label>{t('loginPage.lastName')}</Form.Label>
                                     <Form.Control
                                         type="text"
-                                        placeholder="e.g. Doe"
+                                        placeholder={t('adminPage.placeholders.lastName')}
                                         value={newItemLastName}
                                         onChange={(e) => setNewItemLastName(e.target.value)}
                                         required
@@ -248,17 +250,17 @@ export const UserListPage: React.FC = () => {
                             </Col>
                             <Col md={2}>
                                 <Form.Group controlId="itemRole">
-                                    <Form.Label>Role</Form.Label>
+                                    <Form.Label>{t('adminPage.role')}</Form.Label>
                                     <Form.Select
                                         name="role"
                                         value={newItemRole}
                                         onChange={(e) => setNewItemRole(e.target.value)}
                                         required
                                     >
-                                        <option value="">Select Role</option>
-                                        <option value="admin">Admin</option>
-                                        <option value="editor">Editor</option>
-                                        <option value="user">User</option>
+                                        <option value="">{t('adminPage.selectRole')}</option>
+                                        <option value="admin">{t('adminPage.roles.admin')}</option>
+                                        <option value="editor">{t('adminPage.roles.editor')}</option>
+                                        <option value="user">{t('adminPage.roles.user')}</option>
                                     </Form.Select>
                                 </Form.Group>
                             </Col>
@@ -267,10 +269,10 @@ export const UserListPage: React.FC = () => {
                                     {loading ? (
                                         <>
                                             <Spinner animation="border" size="sm" className="me-2" />
-                                            {action === 'create' ? 'Saving...' : 'Updating...'}
+                                            {action === 'create' ? t('adminPage.action.saving') : t('adminPage.action.updating')}
                                         </>
                                     ) : (
-                                        action === 'create' ? 'Save' : 'Update'
+                                        action === 'create' ? t('adminPage.action.save') : t('adminPage.action.update')
                                     )}
                                 </Button>
                             </Col>
@@ -285,11 +287,11 @@ export const UserListPage: React.FC = () => {
                 <Card.Header className="bg-white py-3">
                     <Row className="align-items-center mb-3">
                         <Col>
-                            <h5 className="mb-0">Users</h5>
+                            <h5 className="mb-0">{t('adminPage.users')}</h5>
                         </Col>
                         {/* Items per page limit selector */}
                         <Col xs="auto" className="d-flex align-items-center gap-2">
-                            <Form.Label className="mb-0 text-muted small">Show per page:</Form.Label>
+                            <Form.Label className="mb-0 text-muted small">{t('adminPage.showPerPage')}</Form.Label>
                             <Form.Select
                                 size="sm"
                                 value={itemsPerPage}
@@ -308,7 +310,7 @@ export const UserListPage: React.FC = () => {
                             <Form.Control
                                 size="sm"
                                 type="text"
-                                placeholder="Filter by username"
+                                placeholder={t('adminPage.filter.username')}
                                 value={filterUsername}
                                 onChange={(e) => {
                                     setFilterUsername(e.target.value)
@@ -320,7 +322,7 @@ export const UserListPage: React.FC = () => {
                             <Form.Control
                                 size="sm"
                                 type="text"
-                                placeholder="Filter by email"
+                                placeholder={t('adminPage.filter.email')}
                                 value={filterEmail}
                                 onChange={(e) => {
                                     setFilterEmail(e.target.value)
@@ -332,7 +334,7 @@ export const UserListPage: React.FC = () => {
                             <Form.Control
                                 size="sm"
                                 type="text"
-                                placeholder="Filter by first name"
+                                placeholder={t('adminPage.filter.firstName')}
                                 value={filterFirstName}
                                 onChange={(e) => {
                                     setFilterFirstName(e.target.value)
@@ -344,7 +346,7 @@ export const UserListPage: React.FC = () => {
                             <Form.Control
                                 size="sm"
                                 type="text"
-                                placeholder="Filter by last name"
+                                placeholder={t('adminPage.filter.lastName')}
                                 value={filterLastname}
                                 onChange={(e) => {
                                     setFilterLastName(e.target.value)
@@ -360,7 +362,7 @@ export const UserListPage: React.FC = () => {
                                 onClick={handleClearFilters}
                                 disabled={!filterEmail && !filterUsername && !filterFirstName && !filterLastname}
                             >
-                                Clear filters
+                                {t('adminPage.filter.clearFilters')}
                             </Button>
                         </Col>
                     </Row>
@@ -371,14 +373,14 @@ export const UserListPage: React.FC = () => {
                         <thead className="table-dark">
                             <tr>
                                 <th>#</th>
-                                <th>Username</th>
-                                <th>Email</th>
-                                <th>First Name</th>
-                                <th>Last Name</th>
-                                <th>Role</th>
-                                <th>Last Login</th>
+                                <th>{t('loginPage.username')}</th>
+                                <th>{t('loginPage.mail')}</th>
+                                <th>{t('loginPage.firstName')}</th>
+                                <th>{t('loginPage.lastName')}</th>
+                                <th>{t('adminPage.role')}</th>
+                                <th>{t('adminPage.lastLogin')}</th>
                                 <th className="text-center" style={{ width: '160px' }}>
-                                    Actions
+                                    {t('adminPage.action.title')}
                                 </th>
                             </tr>
                         </thead>
@@ -386,7 +388,7 @@ export const UserListPage: React.FC = () => {
                             {filteredItems.length === 0 ? (
                                 <tr>
                                     <td colSpan={5} className="text-center text-muted py-4">
-                                        No items in table. Add one above!
+                                        {t('adminPage.table.noItems')}
                                     </td>
                                 </tr>
                             ) : (
@@ -397,7 +399,7 @@ export const UserListPage: React.FC = () => {
                                         <td>{item.email}</td>
                                         <td>{item.first_name ? item.first_name : '—'}</td>
                                         <td>{item.last_name ? item.last_name : '—'}</td>
-                                        <td>{item.role}</td>
+                                        <td>{item.role ? t(`adminPage.roles.${item.role}`, { defaultValue: item.role }) : item.role}</td>
                                         <td>{item.last_login ? formatDate(item.last_login) : '—'}</td>
                                         <td className="text-center">
                                             <div className="d-flex justify-content-center gap-2">
@@ -405,17 +407,17 @@ export const UserListPage: React.FC = () => {
                                                     variant="outline-primary"
                                                     size="sm"
                                                     onClick={() => handleEditItem(item)}
-                                                    title="Edit Item"
+                                                    title={t('adminPage.action.editTitle')}
                                                 >
-                                                    Edit
+                                                    {t('adminPage.action.edit')}
                                                 </Button>
                                                 <Button
                                                     variant="outline-danger"
                                                     size="sm"
                                                     onClick={() => handleDeleteItem(Number(item.id))}
-                                                    title="Delete Item"
+                                                    title={t('adminPage.action.deleteTitle')}
                                                 >
-                                                    Delete
+                                                    {t('adminPage.action.delete')}
                                                 </Button>
                                             </div>
                                         </td>

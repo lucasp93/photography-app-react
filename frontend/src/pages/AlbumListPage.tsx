@@ -6,8 +6,10 @@ import api from '../services/api';
 import { createAlbum, updateAlbum, deleteAlbum } from '../services/albumService';
 import { PaginationBar } from '../components/PaginationBar';
 import Alert from '@mui/material/Alert';
+import { useTranslation } from 'react-i18next';
 
 export const AlbumListPage: React.FC = () => {
+    const { t } = useTranslation();
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
     const [error, setError] = useState<string | null>(null);
     const [items, setItems] = useState<Album[]>([]);
@@ -154,7 +156,7 @@ export const AlbumListPage: React.FC = () => {
         setCurrentPage(1); // Reset to page 1 on limit change
     };
 
-    if (status === 'loading') return <p>Loading items...</p>;
+    if (status === 'loading') return <p>{t('items.loadingItems')}</p>;
     { error && <Alert severity="error">{error}</Alert> }
 
     return (
@@ -162,7 +164,7 @@ export const AlbumListPage: React.FC = () => {
             <Card className="shadow-sm mb-4">
                 <Card.Body>
                     <Card.Title className="mb-3">
-                        {action === 'create' ? 'Add New Album' : 'Update Album'}
+                        {action === 'create' ? t('adminPage.addNewAlbum') : t('adminPage.updateAlbum')}
                     </Card.Title>
                     {errorMessage && <Alert severity="error" className="mb-3">{errorMessage}</Alert>}
                     {/* Add Item Form */}
@@ -170,10 +172,10 @@ export const AlbumListPage: React.FC = () => {
                         <Row className="g-3 align-items-end">
                             <Col md={3}>
                                 <Form.Group controlId="itemName">
-                                    <Form.Label>Name</Form.Label>
+                                    <Form.Label>{t('adminPage.name')}</Form.Label>
                                     <Form.Control
                                         type="text"
-                                        placeholder="e.g. John's Wedding"
+                                        placeholder={t('adminPage.placeholders.albumName')}
                                         value={newItemName}
                                         onChange={(e) => setNewItemName(e.target.value)}
                                         required
@@ -182,29 +184,29 @@ export const AlbumListPage: React.FC = () => {
                             </Col>
                             <Col md={3}>
                                 <Form.Group controlId="itemEvent">
-                                    <Form.Label>Event</Form.Label>
+                                    <Form.Label>{t('adminPage.event')}</Form.Label>
                                     <Form.Select
                                         name="event"
                                         value={newItemEvent}
                                         onChange={(e) => setNewItemEvent(e.target.value)}
                                         required
                                     >
-                                        <option value="">Select Event</option>
-                                        <option value="weddings">Weddings</option>
-                                        <option value="birthday">Birthday</option>
-                                        <option value="family">Family</option>
-                                        <option value="business">Business</option>
-                                        <option value="maternity">Maternity</option>
-                                        <option value="newborn">Newborn</option>
+                                        <option value="">{t('adminPage.selectEvent')}</option>
+                                        <option value="weddings">{t('events.weddings')}</option>
+                                        <option value="birthday">{t('events.birthday')}</option>
+                                        <option value="family">{t('events.family')}</option>
+                                        <option value="business">{t('events.business')}</option>
+                                        <option value="maternity">{t('events.maternity')}</option>
+                                        <option value="newborn">{t('events.newborn')}</option>
                                     </Form.Select>
                                 </Form.Group>
                             </Col>
                             <Col md={3}>
                                 <Form.Group controlId="itemAuthor">
-                                    <Form.Label>Author</Form.Label>
+                                    <Form.Label>{t('adminPage.author')}</Form.Label>
                                     <Form.Control
                                         type="text"
-                                        placeholder="e.g. John Doe"
+                                        placeholder={t('adminPage.placeholders.author')}
                                         value={newItemAuthor}
                                         onChange={(e) => setNewItemAuthor(e.target.value)}
                                         required
@@ -216,10 +218,10 @@ export const AlbumListPage: React.FC = () => {
                                     {loading ? (
                                         <>
                                             <Spinner animation="border" size="sm" className="me-2" />
-                                            {action === 'create' ? 'Saving...' : 'Updating...'}
+                                            {action === 'create' ? t('adminPage.action.saving') : t('adminPage.action.updating')}
                                         </>
                                     ) : (
-                                        action === 'create' ? 'Save' : 'Update'
+                                        action === 'create' ? t('adminPage.action.save') : t('adminPage.action.update')
                                     )}
                                 </Button>
                             </Col>
@@ -233,11 +235,11 @@ export const AlbumListPage: React.FC = () => {
                 <Card.Header className="bg-white py-3">
                     <Row className="align-items-center mb-3">
                         <Col>
-                            <h5 className="mb-0">Albums</h5>
+                            <h5 className="mb-0">{t('adminPage.albums')}</h5>
                         </Col>
                         {/* Items per page limit selector */}
                         <Col xs="auto" className="d-flex align-items-center gap-2">
-                            <Form.Label className="mb-0 text-muted small">Show per page:</Form.Label>
+                            <Form.Label className="mb-0 text-muted small">{t('adminPage.showPerPage')}</Form.Label>
                             <Form.Select
                                 size="sm"
                                 value={itemsPerPage}
@@ -256,7 +258,7 @@ export const AlbumListPage: React.FC = () => {
                             <Form.Control
                                 size="sm"
                                 type="text"
-                                placeholder="Filter by name"
+                                placeholder={t('adminPage.filter.name')}
                                 value={filterTitle}
                                 onChange={(e) => {
                                     setFilterTitle(e.target.value)
@@ -268,7 +270,7 @@ export const AlbumListPage: React.FC = () => {
                             <Form.Control
                                 size="sm"
                                 type="text"
-                                placeholder="Filter by author"
+                                placeholder={t('adminPage.filter.author')}
                                 value={filterAuthor}
                                 onChange={(e) => {
                                     setFilterAuthor(e.target.value)
@@ -280,7 +282,7 @@ export const AlbumListPage: React.FC = () => {
                             <Form.Control
                                 size="sm"
                                 type="text"
-                                placeholder="Filter by event"
+                                placeholder={t('adminPage.filter.event')}
                                 value={filterEvent}
                                 onChange={(e) => {
                                     setFilterEvent(e.target.value)
@@ -296,7 +298,7 @@ export const AlbumListPage: React.FC = () => {
                                 onClick={handleClearFilters}
                                 disabled={!filterAuthor && !filterEvent && !filterTitle}
                             >
-                                Clear filters
+                                {t('adminPage.filter.clearFilters')}
                             </Button>
                         </Col>
                     </Row>
@@ -307,11 +309,11 @@ export const AlbumListPage: React.FC = () => {
                         <thead className="table-dark">
                             <tr>
                                 <th>#</th>
-                                <th>Name</th>
-                                <th>Author</th>
-                                <th>Event</th>
+                                <th>{t('adminPage.name')}</th>
+                                <th>{t('adminPage.author')}</th>
+                                <th>{t('adminPage.event')}</th>
                                 <th className="text-center" style={{ width: '160px' }}>
-                                    Actions
+                                    {t('adminPage.action.title')}
                                 </th>
                             </tr>
                         </thead>
@@ -319,7 +321,7 @@ export const AlbumListPage: React.FC = () => {
                             {filteredItems.length === 0 ? (
                                 <tr>
                                     <td colSpan={5} className="text-center text-muted py-4">
-                                        No items in table. Add one above!
+                                        {t('adminPage.table.noItems')}
                                     </td>
                                 </tr>
                             ) : (
@@ -328,24 +330,24 @@ export const AlbumListPage: React.FC = () => {
                                         <td>{indexOfFirstItem + index + 1}</td>
                                         <td>{item.name}</td>
                                         <td>{item.author}</td>
-                                        <td>{item.event}</td>
+                                        <td>{item.event ? t(`events.${item.event}`, { defaultValue: item.event }) : item.event}</td>
                                         <td className="text-center">
                                             <div className="d-flex justify-content-center gap-2">
                                                 <Button
                                                     variant="outline-primary"
                                                     size="sm"
                                                     onClick={() => handleEditItem(item)}
-                                                    title="Edit Item"
+                                                    title={t('adminPage.action.editTitle')}
                                                 >
-                                                    Edit
+                                                    {t('adminPage.action.edit')}
                                                 </Button>
                                                 <Button
                                                     variant="outline-danger"
                                                     size="sm"
                                                     onClick={() => handleDeleteItem(Number(item.id))}
-                                                    title="Delete Item"
+                                                    title={t('adminPage.action.deleteTitle')}
                                                 >
-                                                    Delete
+                                                    {t('adminPage.action.delete')}
                                                 </Button>
                                             </div>
                                         </td>

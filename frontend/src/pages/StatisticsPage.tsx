@@ -14,6 +14,7 @@ import { Typography } from '@mui/material';
 
 import { getOrders } from '../services/orderService';
 import { OrderStatusArray } from '../constants/app.constant';
+import { useTranslation } from 'react-i18next';
 
 // Pie chart settings and styling
 const STATUS_COLORS: Record<string, string> = {
@@ -42,6 +43,7 @@ interface PieCenterLabelProps {
 }
 
 function PieCenterLabel({ total }: PieCenterLabelProps): React.ReactElement {
+    const { t } = useTranslation();
     const { width, height, left, top } = useDrawingArea();
     const centerX = left + width / 2;
     const centerY = top + height / 2;
@@ -51,13 +53,14 @@ function PieCenterLabel({ total }: PieCenterLabelProps): React.ReactElement {
                 {total}
             </tspan>
             <tspan x={centerX} dy="1.3em" fontSize={13} fill="#6b7280">
-                Orders
+                {t('statistics.orders')}
             </tspan>
         </StyledText>
     );
 }
 
 export const StatisticsPage: React.FC = () => {
+    const { t } = useTranslation();
     const [orders, setOrders] = useState<Order[]>([]);
     const [errorMessage, setErrorMessage] = useState<string>('');
     const [loading, setLoading] = useState<boolean>(false);
@@ -161,7 +164,7 @@ export const StatisticsPage: React.FC = () => {
         (targetOrders: Order[], aggregate: (bucketOrders: Order[]) => number) => {
             if (month) {
                 const monthIndex = monthsArray.indexOf(month);
-                const shortMonth = month.slice(0, 3);
+                const shortMonth = t(`statistics.months.${month.toLowerCase()}`, { defaultValue: month }).slice(0, 3);
                 const targetYear = year ? Number(year) : currentYear;
                 const daysInMonth =
                     monthIndex >= 0 ? new Date(targetYear, monthIndex + 1, 0).getDate() : 31;
@@ -187,12 +190,12 @@ export const StatisticsPage: React.FC = () => {
                     );
                 });
                 return {
-                    label: m.slice(0, 3),
+                    label: t(`statistics.months.${m.toLowerCase()}`, { defaultValue: m }).slice(0, 3),
                     total: aggregate(monthOrders),
                 };
             });
         },
-        [month, year, currentYear]
+        [month, year, currentYear, t]
     );
 
     // Total orders chart dataset
@@ -246,12 +249,14 @@ export const StatisticsPage: React.FC = () => {
                 const count = filteredOrders.filter((order) => order.status === status).length;
                 return {
                     id: status,
-                    label: status.charAt(0).toUpperCase() + status.slice(1),
+                    label: t(`adminPage.statusOptions.${status}`, {
+                        defaultValue: status.charAt(0).toUpperCase() + status.slice(1),
+                    }),
                     value: count,
                     color: STATUS_COLORS[status] ?? '#9CA3AF',
                 };
             }).filter((item) => item.value > 0),
-        [filteredOrders]
+        [filteredOrders, t]
     );
 
     if (loading) return (
@@ -262,13 +267,13 @@ export const StatisticsPage: React.FC = () => {
     console.log(topPhotosDataset)
     return (
         <div className="container-fluid py-4">
-            <Typography variant="h4" className="mb-4">Statistics</Typography>
+            <Typography variant="h4" className="mb-4">{t('statistics.title')}</Typography>
             {errorMessage && <Alert severity="error" className="mb-3">{errorMessage}</Alert>}
             <div className='mb-4 border rounded-sm'>
                 <Card className='shadow-sm'>
                     <Card.Header className="bg-white py-3 d-flex flex-wrap align-items-center justify-content-center gap-3 gap-sm-4">
                         <div className="d-flex align-items-center gap-2">
-                            <h5 className="mb-0">Month</h5>
+                            <h5 className="mb-0">{t('statistics.month')}</h5>
                             <Form.Select
                                 size="sm"
                                 value={month}
@@ -276,14 +281,16 @@ export const StatisticsPage: React.FC = () => {
                                 className="w-auto"
                                 style={{ minWidth: '140px' }}
                             >
-                                <option value="">Select Month</option>
+                                <option value="">{t('statistics.selectMonth')}</option>
                                 {monthsArray.map((m) => (
-                                    <option key={m} value={m}>{m}</option>
+                                    <option key={m} value={m}>
+                                        {t(`statistics.months.${m.toLowerCase()}`, { defaultValue: m })}
+                                    </option>
                                 ))}
                             </Form.Select>
                         </div>
                         <div className="d-flex align-items-center gap-2">
-                            <h5 className="mb-0">Year</h5>
+                            <h5 className="mb-0">{t('statistics.year')}</h5>
                             <Form.Select
                                 size="sm"
                                 value={year}
@@ -291,7 +298,7 @@ export const StatisticsPage: React.FC = () => {
                                 className="w-auto"
                                 style={{ minWidth: '130px' }}
                             >
-                                <option value="">Select Year</option>
+                                <option value="">{t('statistics.selectYear')}</option>
                                 {yearsArray.map((y) => (
                                     <option key={y} value={y}>{y}</option>
                                 ))}
@@ -302,29 +309,29 @@ export const StatisticsPage: React.FC = () => {
             </div>
             {filteredOrders.length === 0 ? (
                 <div className="flex items-center justify-center w-full mx-auto">
-                    <Alert severity='info'>No orders found</Alert>
+                    <Alert severity='info'>{t('statistics.noOrders')}</Alert>
                 </div>
             ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 py-2">
                     {/* Left Column */}
                     <div className="min-w-0 flex flex-col gap-4 shadow-sm border solid rounded-lg p-3 bg-gray-200">
-                        <Typography variant='subtitle1' className='mb-2 mt-3 font-bold!'>Orders</Typography>
+                        <Typography variant='subtitle1' className='mb-2 mt-3 font-bold!'>{t('statistics.orders')}</Typography>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <Card>
                                 <Card.Body>
-                                    <Card.Title>Total</Card.Title>
+                                    <Card.Title>{t('statistics.total')}</Card.Title>
                                     <Card.Text>{totalOrders}</Card.Text>
                                 </Card.Body>
                             </Card>
                             <Card>
                                 <Card.Body>
-                                    <Card.Title>Cancelled</Card.Title>
+                                    <Card.Title>{t('statistics.cancelled')}</Card.Title>
                                     <Card.Text>{totalCancelled}</Card.Text>
                                 </Card.Body>
                             </Card>
                             <Card>
                                 <Card.Body>
-                                    <Card.Title>Pending</Card.Title>
+                                    <Card.Title>{t('statistics.pending')}</Card.Title>
                                     <Card.Text>{totalPending}</Card.Text>
                                 </Card.Body>
                             </Card>
@@ -344,14 +351,14 @@ export const StatisticsPage: React.FC = () => {
                                         tickMinStep: 1,
                                     },
                                 ]}
-                                series={[{ dataKey: 'total', label: `Total Orders: ${totalOrders}` }]}
+                                series={[{ dataKey: 'total', label: `${t('statistics.totalOrdersLabel')}: ${totalOrders}` }]}
                                 height={300}
                             />
                         </Card>
                         <Card className="p-3 overflow-hidden">
                             <Stack>
                                 <Typography variant="subtitle1" className="mb-2 font-semibold">
-                                    Status Breakdown
+                                    {t('statistics.statusBreakdown')}
                                 </Typography>
                                 {statusPieDataset.length > 0 ? (
                                     <PieChart
@@ -372,7 +379,7 @@ export const StatisticsPage: React.FC = () => {
                                     </PieChart>
                                 ) : (
                                     <Typography variant="body2" className="py-8 text-center text-gray-500">
-                                        No orders for this period.
+                                        {t('statistics.noOrdersPeriod')}
                                     </Typography>
                                 )}
                             </Stack>
@@ -380,23 +387,23 @@ export const StatisticsPage: React.FC = () => {
                     </div>
                     {/* Right Column */}
                     <div className="min-w-0 flex flex-col gap-4 shadow-sm border solid rounded-lg p-3 bg-gray-200">
-                        <Typography variant='subtitle1' className='mb-2 mt-3 font-bold!'>Sales</Typography>
+                        <Typography variant='subtitle1' className='mb-2 mt-3 font-bold!'>{t('statistics.sales')}</Typography>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <Card>
                                 <Card.Body>
-                                    <Card.Title>Total</Card.Title>
+                                    <Card.Title>{t('statistics.total')}</Card.Title>
                                     <Card.Text>{formatMoneyValue(totalSales)}</Card.Text>
                                 </Card.Body>
                             </Card>
                             <Card>
                                 <Card.Body>
-                                    <Card.Title>Customers</Card.Title>
+                                    <Card.Title>{t('statistics.customers')}</Card.Title>
                                     <Card.Text>{totalCustomers}</Card.Text>
                                 </Card.Body>
                             </Card>
                             <Card>
                                 <Card.Body>
-                                    <Card.Title>Average Sales</Card.Title>
+                                    <Card.Title>{t('statistics.averageSales')}</Card.Title>
                                     <Card.Text>{formatMoneyValue(totalAverageSales)}</Card.Text>
                                 </Card.Body>
                             </Card>
@@ -420,7 +427,7 @@ export const StatisticsPage: React.FC = () => {
                                 series={[
                                     {
                                         dataKey: 'total',
-                                        label: `Total Sales: ${formatMoneyValue(totalSales)}`,
+                                        label: `${t('statistics.totalSalesLabel')}: ${formatMoneyValue(totalSales)}`,
                                         valueFormatter: (value: number | null) =>
                                             value !== null ? formatMoneyValue(value) : '',
                                     },
@@ -430,7 +437,7 @@ export const StatisticsPage: React.FC = () => {
                         </Card>
                         <Card className="p-3 overflow-hidden">
                             <Typography variant="subtitle1" className="mb-2 font-semibold">
-                                Top Photos Sold
+                                {t('statistics.topPhotosSold')}
                             </Typography>
                             {topPhotosDataset.length > 0 ? (
                                 <div className="space-y-4 py-2">
@@ -461,7 +468,7 @@ export const StatisticsPage: React.FC = () => {
                                 </div>
                             ) : (
                                 <Typography variant="body2" className="py-8 text-center text-gray-500">
-                                    No completed photo sales for this period.
+                                    {t('statistics.noCompletedSales')}
                                 </Typography>
                             )}
                         </Card>

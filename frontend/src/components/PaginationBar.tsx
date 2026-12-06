@@ -1,5 +1,6 @@
 import React from 'react';
 import { Pagination } from 'react-bootstrap';
+import { useTranslation } from 'react-i18next';
 
 export interface PaginationProps {
     totalItems: number;
@@ -18,6 +19,7 @@ export const PaginationBar: React.FC<PaginationProps> = ({
     const totalPages = Math.ceil(totalItems / itemsPerPage);
     const indexOfLastItem = currentPage * itemsPerPage;
     const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+    const { t } = useTranslation();
 
     // Helper function to generate pagination items with ellipsis (...)
     const renderPaginationItems = () => {
@@ -93,9 +95,9 @@ export const PaginationBar: React.FC<PaginationProps> = ({
     return (
         <>
             <div className="text-muted small">
-                Showing <strong>{indexOfFirstItem + 1}</strong> to{' '}
-                <strong>{Math.min(indexOfLastItem, totalItems)}</strong> of{' '}
-                <strong>{totalItems}</strong> entries
+                {t('pagination.showing')} <strong>{indexOfFirstItem + 1}</strong> {t('pagination.to')}{' '}
+                <strong>{Math.min(indexOfLastItem, totalItems)}</strong> {t('pagination.of')}{' '}
+                <strong>{totalItems}</strong> {t('pagination.entries')}
             </div>
 
             <Pagination className="mb-0">

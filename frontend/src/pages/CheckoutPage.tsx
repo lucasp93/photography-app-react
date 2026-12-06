@@ -10,9 +10,11 @@ import { ListItem, ListSubheader } from '@mui/material';
 import { ListGroup, ListGroupItem } from 'react-bootstrap';
 import { useCart } from '../context/CartContext';
 import { FinishOrderModal } from '../components/FinishOrderModal';
+import { useTranslation } from 'react-i18next';
 
 export const CheckoutPage: React.FC = () => {
     const { items, totalPrice } = useCart();
+    const { t } = useTranslation();
 
     return (
         <>
@@ -21,7 +23,7 @@ export const CheckoutPage: React.FC = () => {
                     <Box component="section" className="w-full md:w-2/3">
                         <List>
                             <ListSubheader sx={{ fontColor: 'darkGrey', fontSize: '1.5rem', marginBottom: '4px' }}>
-                                Cart Items ({items?.length} {items.length > 1 ? 'photos' : 'photo'})
+                                {t('cart.cartItems')} ({items?.length} {items.length > 1 ? 'photos' : 'photo'})
                             </ListSubheader>
                             <ListGroup>
                                 {items.map((item) => (
@@ -34,32 +36,32 @@ export const CheckoutPage: React.FC = () => {
                     </Box>
                     <Box component="section" className="w-full md:w-1/3">
                         <List>
-                            <ListSubheader sx={{ fontColor: 'darkGrey', fontSize: '1.5rem', marginBottom: '4px' }}>Resume</ListSubheader>
+                            <ListSubheader sx={{ fontColor: 'darkGrey', fontSize: '1.5rem', marginBottom: '4px' }}>{t('cart.resume')}</ListSubheader>
                             <Divider />
                             <div className="border border-neutral-400 rounded-xl p-2 bg-white">
                                 <ListGroupItem>
                                     <ListItem className="flex flex-row px-4" sx={{ justifyContent: 'space-between' }}>
-                                        <p>Subtotal</p>
+                                        <p>{t('cart.subtotal')}</p>
                                         <span>$ {totalPrice.toFixed(2)}</span>
                                     </ListItem>
                                     <ListItem className="flex flex-row px-4" sx={{ justifyContent: 'space-between' }}>
-                                        <p>Discount</p>
+                                        <p>{t('cart.discount')}</p>
                                         <span>$ 0.00</span>
                                     </ListItem>
                                     <ListItem className="flex flex-row px-4" sx={{ justifyContent: 'space-between' }}>
-                                        <p>Total</p>
+                                        <p>{t('cart.total')}</p>
                                         <span>$ {totalPrice.toFixed(2)}</span>
                                     </ListItem>
                                     <ListItem className="flex flex-col">
                                         <FinishOrderModal
                                             trigger={
-                                                <Button variant="dark" className="w-full border rounded-full">Finish order</Button>
+                                                <Button variant="dark" className="w-full border rounded-full">{t('cart.finishOrder')}</Button>
                                             }
                                         />
                                     </ListItem>
                                     <ListItem className="flex flex-col">
                                         <Link href="/" sx={{ fontSize: '15px', color: 'grey', textDecoration: 'none', '&:hover': { color: 'lightgrey', textDecoration: 'none' } }}>
-                                            Keep shopping &gt;
+                                            {t('cart.keepShopping')} &gt;
                                         </Link>
                                     </ListItem>
                                 </ListGroupItem>

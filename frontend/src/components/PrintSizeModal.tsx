@@ -13,6 +13,7 @@ import { Button } from 'react-bootstrap';
 import { useCart } from '../context/CartContext';
 import { PhotoPriceArray } from '../constants/app.constant';
 import { ApiUrls } from '../utils/ApiUrls';
+import { useTranslation } from 'react-i18next';
 
 interface PrintPriceItem {
     size: string;
@@ -73,6 +74,7 @@ export const PrintSizeModal: React.FC<{
         () => cachedPrintPrices ?? PhotoPriceArray
     );
     const { addItem, updateSize } = useCart();
+    const { t } = useTranslation();
 
     useEffect(() => {
         let isMounted = true;
@@ -166,12 +168,12 @@ export const PrintSizeModal: React.FC<{
                         {showAddToCartButton ?
                             (
                                 <div className="flex flex-col items-center justify-end gap-2">
-                                    <Button onClick={handleAddToCart}>Add to cart</Button>
+                                    <Button onClick={handleAddToCart}>{t('cart.addToCart')}</Button>
                                 </div>
                             ) :
                             (
                                 <div className="flex flex-col items-center justify-end gap-2 mt-2">
-                                    <Button onClick={handleChangeSize}>Change size</Button>
+                                    <Button onClick={handleChangeSize}>{t('cart.changeSize')}</Button>
                                 </div>
                             )
                         }

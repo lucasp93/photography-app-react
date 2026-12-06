@@ -8,6 +8,7 @@ import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import { ApiUrls } from '../utils/ApiUrls';
 import api from '../services/api';
 import Alert from '@mui/material/Alert';
+import { useTranslation } from 'react-i18next';
 
 export interface AlbumCardProps {
     album: Album | null;
@@ -25,6 +26,7 @@ export const AlbumCard: React.FC<AlbumCardProps> = ({
     showLinks = true,
     fetchFeaturedPhotos: fetchPhotosFn = defaultFetchFeaturedPhotos,
 }) => {
+    const { t } = useTranslation();
     const [featured, setFeatured] = useState<Photo[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
@@ -39,12 +41,12 @@ export const AlbumCard: React.FC<AlbumCardProps> = ({
             if (err instanceof Error) {
                 setError(err.message);
             } else {
-                setError('An unknown error occurred');
+                setError(t('items.unknownError'));
             }
         } finally {
             setLoading(false);
         }
-    }, [album?.id, fetchPhotosFn]);
+    }, [album?.id, fetchPhotosFn, t]);
 
     const handleAlbumClick = () => {
         navigate(`/albums/${album?.id}/`);
@@ -54,7 +56,7 @@ export const AlbumCard: React.FC<AlbumCardProps> = ({
         fetchFeaturedPhotos();
     }, [fetchFeaturedPhotos]);
 
-    if (loading) return <p>Loading items...</p>
+    if (loading) return <p>{t('items.loadingItems')}</p>
     { error && <Alert severity="error">{error}</Alert> }
     return (
         <Card border="secondary" bg="light" className="w-full max-w-72 hover:shadow-lg transition-shadow cursor-pointer" onClick={handleAlbumClick}>

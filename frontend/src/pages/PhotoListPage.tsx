@@ -7,6 +7,7 @@ import { createPhoto, deletePhoto, updatePhoto } from '../services/photoService'
 import { PaginationBar } from '../components/PaginationBar';
 import Alert from '@mui/material/Alert';
 import Spinner from 'react-bootstrap/Spinner';
+import { useTranslation } from 'react-i18next'
 
 export const PhotoListPage: React.FC = () => {
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -34,6 +35,9 @@ export const PhotoListPage: React.FC = () => {
     const [filterName, setFilterName] = useState<string>('');
     const [filterAuthor, setFilterAuthor] = useState<string>('');
     const [filterEvent, setFilterEvent] = useState<string>('');
+
+    // Translation
+    const { t } = useTranslation();
 
     const handleClearFilters = () => {
         setFilterName('');
@@ -189,19 +193,19 @@ export const PhotoListPage: React.FC = () => {
     };
 
 
-    (status === 'loading') && <Alert severity="info">Loading items...</Alert>;
+    (status === 'loading') && <Alert severity="info">{t('items.loadingItems')}</Alert>;
     { errorMessage && <Alert severity="error">{errorMessage}</Alert> }
     return (
         <div className="container py-4">
             <Card className="shadow-sm mb-4">
                 <Card.Body>
-                    <Card.Title className="mb-3">Add New Photo</Card.Title>
+                    <Card.Title className="mb-3">{t('items.addPhoto')}</Card.Title>
                     {/* Add Item Form */}
                     <Form onSubmit={handleAddItem}>
                         <Row className="g-3 align-items-end">
                             <Col md={4}>
                                 <Form.Group controlId="itemName">
-                                    <Form.Label>Name</Form.Label>
+                                    <Form.Label>{t('loginPage.username')}</Form.Label>
                                     <Form.Control
                                         type="text"
                                         placeholder="e.g. John's Wedding"
@@ -213,7 +217,7 @@ export const PhotoListPage: React.FC = () => {
                             </Col>
                             <Col md={4}>
                                 <Form.Group controlId="itemAuthor">
-                                    <Form.Label>Author</Form.Label>
+                                    <Form.Label>{t('adminPage.author')}</Form.Label>
                                     <Form.Control
                                         type="text"
                                         placeholder="e.g. John Doe"
@@ -225,7 +229,7 @@ export const PhotoListPage: React.FC = () => {
                             </Col>
                             <Col md={4}>
                                 <Form.Group controlId="itemUrl">
-                                    <Form.Label>Url</Form.Label>
+                                    <Form.Label>{t('adminPage.url')}</Form.Label>
                                     <Form.Control
                                         type="text"
                                         placeholder="e.g. www.example.com"
@@ -237,12 +241,12 @@ export const PhotoListPage: React.FC = () => {
                             </Col>
                             <Col md={4}>
                                 <Form.Group controlId="itemAlbum">
-                                    <Form.Label>Album</Form.Label>
+                                    <Form.Label>{t('adminPage.album')}</Form.Label>
                                     <Form.Select
                                         value={newItemAlbumId}
                                         onChange={(e) => setNewItemAlbumId(e.target.value)}
                                     >
-                                        <option value="">Select Album</option>
+                                        <option value="">{t('adminPage.selectAlbum')}</option>
                                         {albums.map((album) => (
                                             <option key={album.id} value={album.id}>
                                                 {album.name}
@@ -257,7 +261,7 @@ export const PhotoListPage: React.FC = () => {
                                         type="checkbox"
                                         id="itemFeatured"
                                         name="featured"
-                                        label="Featured"
+                                        label={t('adminPage.featured')}
                                         checked={newItemFeatured}
                                         onChange={(e) => setNewItemFeatured(e.target.checked)}
                                     />
@@ -268,9 +272,9 @@ export const PhotoListPage: React.FC = () => {
                                     {loading ? (
                                         <>
                                             <Spinner animation="border" size="sm" className="me-2" />
-                                            {`${action === 'create' ? 'Saving...' : 'Updating...'}`}
+                                            {`${action === 'create' ? t('adminPage.action.saving') : t('adminPage.action.updating')}`}
                                         </>
-                                    ) : (`${action === 'create' ? 'Save' : 'Update'}`)}
+                                    ) : (`${action === 'create' ? t('adminPage.action.save') : t('adminPage.action.update')}`)}
                                 </Button>
                             </Col>
                         </Row>
@@ -283,10 +287,10 @@ export const PhotoListPage: React.FC = () => {
                 <Card.Header className="bg-white py-3">
                     <Row className="align-items-center mb-3">
                         <Col>
-                            <h5 className="mb-0">Photos</h5>
+                            <h5 className="mb-0">{t('adminPage.photos')}</h5>
                         </Col>
                         <Col xs="auto" className="d-flex align-items-center gap-2">
-                            <Form.Label className="mb-0 text-muted small">Show per page:</Form.Label>
+                            <Form.Label className="mb-0 text-muted small">{t('adminPage.showPerPage')}</Form.Label>
                             <Form.Select
                                 size="sm"
                                 value={itemsPerPage}
@@ -305,7 +309,7 @@ export const PhotoListPage: React.FC = () => {
                             <Form.Control
                                 size="sm"
                                 type="text"
-                                placeholder="Filter by name"
+                                placeholder={`${t('adminPage.filter.name')}`}
                                 value={filterName}
                                 onChange={(e) => {
                                     setFilterName(e.target.value)
@@ -317,7 +321,7 @@ export const PhotoListPage: React.FC = () => {
                             <Form.Control
                                 size="sm"
                                 type="text"
-                                placeholder="Filter by author"
+                                placeholder={t('adminPage.filter.author')}
                                 value={filterAuthor}
                                 onChange={(e) => {
                                     setFilterAuthor(e.target.value)
@@ -329,7 +333,7 @@ export const PhotoListPage: React.FC = () => {
                             <Form.Control
                                 size="sm"
                                 type="text"
-                                placeholder="Filter by album"
+                                placeholder={t('adminPage.filter.album')}
                                 value={filterEvent}
                                 onChange={(e) => {
                                     setFilterEvent(e.target.value)
@@ -345,7 +349,7 @@ export const PhotoListPage: React.FC = () => {
                                 onClick={handleClearFilters}
                                 disabled={!filterAuthor && !filterEvent && !filterName}
                             >
-                                Clear filters
+                                {t('adminPage.filter.clearFilters')}
                             </Button>
                         </Col>
                     </Row>
@@ -356,12 +360,12 @@ export const PhotoListPage: React.FC = () => {
                         <thead className="table-dark">
                             <tr>
                                 <th>#</th>
-                                <th>Name</th>
-                                <th>Author</th>
-                                <th>Album</th>
-                                <th>Featured</th>
+                                <th>{t('adminPage.name')}</th>
+                                <th>{t('adminPage.author')}</th>
+                                <th>{t('adminPage.album')}</th>
+                                <th>{t('adminPage.featured')}</th>
                                 <th className="text-center" style={{ width: '120px' }}>
-                                    Actions
+                                    {t('adminPage.action.title')}
                                 </th>
                             </tr>
                         </thead>
@@ -369,7 +373,7 @@ export const PhotoListPage: React.FC = () => {
                             {filteredItems.length === 0 ? (
                                 <tr>
                                     <td colSpan={5} className="text-center text-muted py-4">
-                                        No items in table. Add one above!
+                                        {t('adminPage.table.noItems')}
                                     </td>
                                 </tr>
                             ) : (
@@ -383,7 +387,7 @@ export const PhotoListPage: React.FC = () => {
                                                 albums.find((album) => String(album.id) === String(item.album))?.name ?? '—'
                                             }
                                         </td>
-                                        <td className="w-20 text-center">{item.featured ? 'Yes' : 'No'}</td>
+                                        <td className="w-20 text-center">{item.featured ? t('adminPage.table.yes') : t('adminPage.table.no')}</td>
                                         <td className="d-flex gap-2 justify-content-center">
                                             <Button
                                                 variant="outline-primary"
@@ -391,7 +395,7 @@ export const PhotoListPage: React.FC = () => {
                                                 onClick={() => handleEditItem(item)}
                                                 title="Edit Item"
                                             >
-                                                Edit
+                                                {t('adminPage.action.edit')}
                                             </Button>
                                             <Button
                                                 variant="outline-danger"
@@ -399,7 +403,7 @@ export const PhotoListPage: React.FC = () => {
                                                 onClick={() => handleDeleteItem(Number(item.id))}
                                                 title="Delete Item"
                                             >
-                                                Delete
+                                                {t('adminPage.action.delete')}
                                             </Button>
                                         </td>
                                     </tr>

@@ -7,8 +7,10 @@ import { deleteOrder } from '../services/orderService';
 import { PhotoListModal } from '../components/PhotoListModal';
 import { PaginationBar } from '../components/PaginationBar';
 import Alert from '@mui/material/Alert';
+import { useTranslation } from 'react-i18next';
 
 export const OrderListPage: React.FC = () => {
+    const { t } = useTranslation();
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
     const [error, setError] = useState<string | null>(null);
     const [items, setItems] = useState<Order[]>([]);
@@ -101,7 +103,7 @@ export const OrderListPage: React.FC = () => {
         setCurrentPage(1); // Reset to page 1 on limit change
     };
 
-    if (status === 'loading') return <p>Loading items...</p>;
+    if (status === 'loading') return <p>{t('items.loadingItems')}</p>;
     { error && <Alert severity="error">{error}</Alert> }
 
     return (
@@ -111,11 +113,11 @@ export const OrderListPage: React.FC = () => {
                 <Card.Header className="bg-white py-3">
                     <Row className="align-items-center mb-3">
                         <Col>
-                            <h5 className="mb-0">Orders</h5>
+                            <h5 className="mb-0">{t('adminPage.orders')}</h5>
                         </Col>
                         {/* Items per page limit selector */}
                         <Col xs="auto" className="d-flex align-items-center gap-2">
-                            <Form.Label className="mb-0 text-muted small">Show per page:</Form.Label>
+                            <Form.Label className="mb-0 text-muted small">{t('adminPage.showPerPage')}</Form.Label>
                             <Form.Select
                                 size="sm"
                                 value={itemsPerPage}
@@ -135,7 +137,7 @@ export const OrderListPage: React.FC = () => {
                             <Form.Control
                                 size="sm"
                                 type="text"
-                                placeholder="Filter by Order # (e.g. ORD-...)"
+                                placeholder={t('adminPage.filter.orderNumber')}
                                 value={filterOrderNumber}
                                 onChange={(e) => {
                                     setFilterOrderNumber(e.target.value);
@@ -147,7 +149,7 @@ export const OrderListPage: React.FC = () => {
                             <Form.Control
                                 size="sm"
                                 type="text"
-                                placeholder="Filter by Client name..."
+                                placeholder={t('adminPage.filter.clientName')}
                                 value={filterClientName}
                                 onChange={(e) => {
                                     setFilterClientName(e.target.value);
@@ -166,19 +168,19 @@ export const OrderListPage: React.FC = () => {
                                     setCurrentPage(1);
                                 }}
                             >
-                                <option value="">Select Status</option>
-                                <option value="pending">pending</option>
-                                <option value="confirmed">confirmed</option>
-                                <option value="canceled">canceled</option>
-                                <option value="completed">completed</option>
-                                <option value="delivered">delivered</option>
+                                <option value="">{t('adminPage.selectStatus')}</option>
+                                <option value="pending">{t('adminPage.statusOptions.pending')}</option>
+                                <option value="confirmed">{t('adminPage.statusOptions.confirmed')}</option>
+                                <option value="canceled">{t('adminPage.statusOptions.canceled')}</option>
+                                <option value="completed">{t('adminPage.statusOptions.completed')}</option>
+                                <option value="delivered">{t('adminPage.statusOptions.delivered')}</option>
                             </Form.Select>
                         </Col>
                         <Col md={3}>
                             <Form.Control
                                 size="sm"
                                 type="text"
-                                placeholder="Filter by Email..."
+                                placeholder={t('adminPage.filter.email')}
                                 value={filterClientEmail}
                                 onChange={(e) => {
                                     setFilterClientEmail(e.target.value);
@@ -194,7 +196,7 @@ export const OrderListPage: React.FC = () => {
                                 onClick={handleClearFilters}
                                 disabled={!filterOrderNumber && !filterClientName && !filterClientEmail && !filterStatus}
                             >
-                                Clear Filters
+                                {t('adminPage.filter.clearFilters')}
                             </Button>
                         </Col>
                     </Row>
@@ -205,16 +207,16 @@ export const OrderListPage: React.FC = () => {
                         <thead className="table-dark">
                             <tr>
                                 <th>#</th>
-                                <th>Order</th>
-                                <th>Client</th>
-                                <th>Email</th>
-                                <th>Contact</th>
-                                <th>Price</th>
-                                <th>Status</th>
-                                <th>Photos</th>
+                                <th>{t('adminPage.order')}</th>
+                                <th>{t('adminPage.client')}</th>
+                                <th>{t('loginPage.mail')}</th>
+                                <th>{t('adminPage.contact')}</th>
+                                <th>{t('adminPage.price')}</th>
+                                <th>{t('adminPage.status')}</th>
+                                <th>{t('adminPage.photos')}</th>
                                 {currentItems.length > 0 ?
                                     <th className="text-center" style={{ width: '120px' }}>
-                                        Actions
+                                        {t('adminPage.action.title')}
                                     </th>
                                     : null
                                 }
@@ -224,7 +226,7 @@ export const OrderListPage: React.FC = () => {
                             {filteredItems.length === 0 ? (
                                 <tr key="noorders-1">
                                     <td colSpan={8} className="text-center text-muted py-4">
-                                        No orders found.
+                                        {t('adminPage.table.noOrders')}
                                     </td>
                                 </tr>
                             ) : (
@@ -236,7 +238,7 @@ export const OrderListPage: React.FC = () => {
                                         <td>{item.client_email ?? '—'}</td>
                                         <td>{item.client_contact ?? '—'}</td>
                                         <td>{item.price ?? '—'}</td>
-                                        <td>{item.status ?? '-'}</td>
+                                        <td>{item.status ? t(`adminPage.statusOptions.${item.status}`, { defaultValue: item.status }) : '-'}</td>
                                         <td className="align-items-center">
                                             <Row className="align-items-center justify-content-center">
                                                 <Col>
@@ -249,9 +251,9 @@ export const OrderListPage: React.FC = () => {
                                                 variant="outline-danger"
                                                 size="sm"
                                                 onClick={() => handleDeleteItem(Number(item.id))}
-                                                title="Delete Item"
+                                                title={t('adminPage.action.deleteTitle')}
                                             >
-                                                Delete
+                                                {t('adminPage.action.delete')}
                                             </Button>
                                         </td>
                                     </tr>
