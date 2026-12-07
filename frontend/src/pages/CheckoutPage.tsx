@@ -22,7 +22,7 @@ export const CheckoutPage: React.FC = () => {
                 <Stack spacing={3} direction={{ xs: 'column', md: 'row' }} className="justify-between">
                     <Box component="section" className="w-full md:w-2/3">
                         <List>
-                            <ListSubheader sx={{ fontColor: 'darkGrey', fontSize: '1.5rem', marginBottom: '4px' }}>
+                            <ListSubheader sx={{ fontColor: 'darkGrey', fontSize: '1.5rem', marginBottom: '4px', borderRadius: '12px' }}>
                                 {t('cart.cartItems')} ({items?.length} {items.length > 1 ? 'photos' : 'photo'})
                             </ListSubheader>
                             <ListGroup>
@@ -36,7 +36,7 @@ export const CheckoutPage: React.FC = () => {
                     </Box>
                     <Box component="section" className="w-full md:w-1/3">
                         <List>
-                            <ListSubheader sx={{ fontColor: 'darkGrey', fontSize: '1.5rem', marginBottom: '4px' }}>{t('cart.resume')}</ListSubheader>
+                            <ListSubheader sx={{ fontColor: 'darkGrey', fontSize: '1.5rem', marginBottom: '4px', borderRadius: '12px' }}>{t('cart.resume')}</ListSubheader>
                             <Divider />
                             <div className="border border-neutral-400 rounded-xl p-2 bg-white">
                                 <ListGroupItem>

@@ -120,8 +120,14 @@ export const MainHeader: React.FC = () => {
         <AppBar position="static">
             <Container maxWidth="xl">
                 <Toolbar disableGutters sx={{ justifyContent: 'space-between' }}>
-                    <IconButton size="medium" onClick={() => navigate('/')} color="inherit" title={t('header.home')}>
-                        <CameraIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }} />
+                    <IconButton
+                        sx={{ display: 'flex' }}
+                        size="medium"
+                        onClick={() => navigate('/')}
+                        color="inherit"
+                        title={t('header.home')}
+                    >
+                        <CameraIcon sx={{ mr: 1 }} />
                     </IconButton>
                     {!hideNavMenu && (
                         <>
