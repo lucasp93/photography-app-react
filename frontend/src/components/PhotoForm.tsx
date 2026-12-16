@@ -91,7 +91,12 @@ export const PhotoForm: React.FC<PhotoFormProps> = ({
                     <Form.Control type="text" placeholder={t('adminPage.placeholders.enterName')} name="name" required />
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="formBasicEvent">
-                    <Form.Control type="text" placeholder={t('adminPage.placeholders.enterAuthor')} name="author" required />
+                    <Form.Control
+                        type="text"
+                        placeholder={t('adminPage.placeholders.enterAuthor')}
+                        name="author"
+                        value={albumTarget?.author ?? ''}
+                        required />
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="formBasicEvent">
                     <Form.Control type="text" placeholder={t('adminPage.placeholders.enterUrl')} name="url" required />
