@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Camera, Mail, Phone, MapPin, Send, CheckCircle2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { sendEmail } from '../services/emailService';
+import Alert from '@mui/material/Alert';
 
 // Define the TypeScript interface for the form fields
 interface ContactFormData {
@@ -63,9 +64,9 @@ export const ContactPage: React.FC = () => {
     }
 
   };
-
+  (status === 'loading') && <Alert severity="info">{t('items.loadingItems')}</Alert>;
   return (
-    <div className="flex-1 bg-gray-100 text-neutral-800 py-8 px-4 sm:px-6 lg:px-8 font-sans">
+    <div className="flex-1 w-full text-neutral-800 py-8 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-6xl mx-auto">
 
         {/* Header Section */}
@@ -84,14 +85,14 @@ export const ContactPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
 
           {/* Contact Details & Info */}
-          <div className="lg:col-span-1 space-y-8 bg-neutral-200/50 p-8 rounded-2xl border border-neutral-800">
+          <div className="lg:col-span-1 space-y-8 bg-neutral-100/50 p-8 rounded-2xl border border-neutral-600">
             <div>
               <h2 className="text-xl font-medium tracking-wide uppercase text-neutral-200 mb-6">
                 {t('contact.info.title')}
               </h2>
 
               <div className="space-y-6">
-                <div className="flex items-start space-x-4">
+                <div className="flex items-start space-x-4 justify-center">
                   <Mail className="w-5 h-5 text-neutral-400 mt-1" />
                   <div>
                     <a href="mailto:hello@test.com" className="text-sm text-neutral-300 hover:text-neutral-500 transition">
@@ -100,7 +101,7 @@ export const ContactPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start space-x-4">
+                <div className="flex items-start space-x-4 justify-center">
                   <Phone className="w-5 h-5 text-neutral-400 mt-1" />
                   <div>
                     <a href="tel:+1234567890" className="text-sm text-neutral-300 hover:text-neutral-300 transition">
@@ -109,7 +110,7 @@ export const ContactPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start space-x-4">
+                <div className="flex items-start space-x-4 justify-center">
                   <MapPin className="w-5 h-5 text-neutral-400 mt-1" />
                   <div>
                     <p className="text-xs uppercase tracking-widest text-neutral-900">{t('contact.info.locationLabel')}</p>
@@ -136,7 +137,7 @@ export const ContactPage: React.FC = () => {
           </div>
 
           {/* Form Section */}
-          <div className="lg:col-span-2 bg-neutral-200/50 p-8 rounded-2xl border border-neutral-800">
+          <div className="lg:col-span-2 bg-neutral-100/50 p-8 rounded-2xl border border-neutral-800">
             {isSubmitted ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-12">
                 <CheckCircle2 className="w-16 h-16 text-emerald-500 mb-4 animate-bounce" />

@@ -11,6 +11,17 @@ jest.mock('../services/api', () => ({
     },
 }));
 
+jest.mock('react-router-dom', () => ({
+    ...jest.requireActual('react-router-dom'),
+    useNavigate: () => jest.fn(),
+}));
+
+jest.mock('../context/AuthContext', () => ({
+    useAuth: () => ({
+        isAuthenticated: true,
+    }),
+}));
+
 jest.mock('./PrintSizeModal', () => ({
     PrintSizeModal: ({ trigger }: { trigger?: React.ReactNode }) => (
         <div data-testid="print-size-modal">{trigger}</div>

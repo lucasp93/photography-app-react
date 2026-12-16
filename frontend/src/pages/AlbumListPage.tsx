@@ -4,9 +4,11 @@ import type { Album } from '../interfaces/interfaces';
 import { Table, Button, Form, Card, Row, Col, Spinner } from 'react-bootstrap';
 import api from '../services/api';
 import { createAlbum, updateAlbum, deleteAlbum } from '../services/albumService';
+import { downloadTableCsv } from '../services/utils';
 import { PaginationBar } from '../components/PaginationBar';
 import Alert from '@mui/material/Alert';
 import { useTranslation } from 'react-i18next';
+import { Download, Pencil, Trash2 } from 'lucide-react';
 
 export const AlbumListPage: React.FC = () => {
     const { t } = useTranslation();
@@ -239,6 +241,33 @@ export const AlbumListPage: React.FC = () => {
                         </Col>
                         {/* Items per page limit selector */}
                         <Col xs="auto" className="d-flex align-items-center gap-2">
+                            <Button
+                                variant="outline-secondary"
+                                size="sm"
+                                className="d-inline-flex align-items-center gap-1"
+                                disabled={filteredItems.length === 0}
+                                title={t('adminPage.action.downloadTitle')}
+                                onClick={() =>
+                                    downloadTableCsv(
+                                        'albums.csv',
+                                        [
+                                            '#',
+                                            t('adminPage.name'),
+                                            t('adminPage.author'),
+                                            t('adminPage.event'),
+                                        ],
+                                        filteredItems.map((item, idx) => [
+                                            idx + 1,
+                                            item.name ?? '',
+                                            item.author ?? '',
+                                            item.event ? t(`events.${item.event}`, { defaultValue: item.event }) : '',
+                                        ])
+                                    )
+                                }
+                            >
+                                <Download size={15} />
+                                <span>{t('adminPage.action.download')}</span>
+                            </Button>
                             <Form.Label className="mb-0 text-muted small">{t('adminPage.showPerPage')}</Form.Label>
                             <Form.Select
                                 size="sm"
@@ -312,7 +341,7 @@ export const AlbumListPage: React.FC = () => {
                                 <th>{t('adminPage.name')}</th>
                                 <th>{t('adminPage.author')}</th>
                                 <th>{t('adminPage.event')}</th>
-                                <th className="text-center" style={{ width: '160px' }}>
+                                <th className="text-center" style={{ width: '96px' }}>
                                     {t('adminPage.action.title')}
                                 </th>
                             </tr>
@@ -332,22 +361,26 @@ export const AlbumListPage: React.FC = () => {
                                         <td>{item.author}</td>
                                         <td>{item.event ? t(`events.${item.event}`, { defaultValue: item.event }) : item.event}</td>
                                         <td className="text-center">
-                                            <div className="d-flex justify-content-center gap-2">
+                                            <div className="d-flex justify-content-center gap-1">
                                                 <Button
                                                     variant="outline-primary"
                                                     size="sm"
+                                                    className="d-inline-flex align-items-center justify-content-center p-1"
                                                     onClick={() => handleEditItem(item)}
                                                     title={t('adminPage.action.editTitle')}
+                                                    aria-label={t('adminPage.action.edit')}
                                                 >
-                                                    {t('adminPage.action.edit')}
+                                                    <Pencil size={15} />
                                                 </Button>
                                                 <Button
                                                     variant="outline-danger"
                                                     size="sm"
+                                                    className="d-inline-flex align-items-center justify-content-center p-1"
                                                     onClick={() => handleDeleteItem(Number(item.id))}
                                                     title={t('adminPage.action.deleteTitle')}
+                                                    aria-label={t('adminPage.action.delete')}
                                                 >
-                                                    {t('adminPage.action.delete')}
+                                                    <Trash2 size={15} />
                                                 </Button>
                                             </div>
                                         </td>

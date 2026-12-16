@@ -25,7 +25,7 @@ export const TestimonialsPage: React.FC = () => {
     const slides = t('testimonials.slides', { returnObjects: true }) as TestimonialSlide[];
 
     return (
-        <div className="flex flex-col items-center justify-start md:justify-center flex-1 bg-gray-200 px-3 sm:px-4 py-4 sm:py-6">
+        <div className="flex flex-col items-center justify-start md:justify-center flex-1 w-full px-3 sm:px-4 py-4 sm:py-6">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-wide capitalize mb-2">
                 {t('testimonials.title')}
             </h1>

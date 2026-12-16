@@ -38,7 +38,7 @@ describe('AlbumForm Component', () => {
     test('renders form with event from URL params pre-selected', () => {
         render(<AlbumForm action="create" />);
 
-        expect(screen.getByText('Create weddings album')).toBeInTheDocument();
+        expect(screen.getByText('Create Weddings album')).toBeInTheDocument();
         expect(screen.getByPlaceholderText('Enter name')).toBeInTheDocument();
         expect(screen.getByPlaceholderText('Enter author')).toBeInTheDocument();
         expect(screen.getByRole('combobox')).toHaveValue('weddings');

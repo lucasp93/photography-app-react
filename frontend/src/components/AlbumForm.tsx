@@ -49,7 +49,7 @@ export const AlbumForm: React.FC<AlbumFormProps> = ({
     };
 
     return (
-        <div className="flex flex-col items-center justify-center flex-1 bg-neutral-100 px-4 py-6">
+        <div className="flex flex-col items-center justify-center flex-1 w-full px-4 py-6">
             <Form className="w-full max-w-3xl bg-gray-200 border-solid rounded-md p-8 shadow-md" onSubmit={handleSubmit}>
                 <p className="text-neutral-600 text-2xl font-bold mb-2">
                     {urlEvent

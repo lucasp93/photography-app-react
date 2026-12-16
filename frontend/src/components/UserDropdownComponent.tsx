@@ -64,6 +64,12 @@ export const UserDropdownComponent: React.FC = () => {
     return (
         <div>
             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Tooltip title={t('userMenu.shoppingBag')}>
+                    <DrawerContent />
+                </Tooltip>
+                <Tooltip title={t('userMenu.languageSelector')}>
+                    <LanguageSelector />
+                </Tooltip>
                 <Tooltip title={t('userMenu.settings')}>
                     <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
                         {isAuthenticated ?
@@ -75,12 +81,6 @@ export const UserDropdownComponent: React.FC = () => {
                             <AccountCircleIcon className="text-neutral-200" fontSize="medium" />
                         }
                     </IconButton>
-                </Tooltip>
-                <Tooltip title={t('userMenu.shoppingBag')}>
-                    <DrawerContent />
-                </Tooltip>
-                <Tooltip title={t('userMenu.languageSelector')}>
-                    <LanguageSelector />
                 </Tooltip>
             </Box>
             <Menu sx={{ mt: '45px' }} anchorEl={anchorElUser} open={Boolean(anchorElUser)} onClose={handleCloseUserMenu} anchorOrigin={{ vertical: 'top', horizontal: 'right' }} transformOrigin={{ vertical: 'top', horizontal: 'right' }}>

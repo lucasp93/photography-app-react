@@ -3,6 +3,7 @@ module.exports = {
   preset: 'ts-jest',
   testEnvironment: 'jsdom',
   setupFiles: ['<rootDir>/jest.setup.cjs'],
+  setupFilesAfterEnv: ['<rootDir>/src/i18n.ts'],
   transform: {
     '^.+\\.tsx?$': [
       'ts-jest',
@@ -10,8 +11,11 @@ module.exports = {
         tsconfig: {
           jsx: 'react-jsx',
           esModuleInterop: true,
+          resolveJsonModule: true,
           module: 'commonjs',
           moduleResolution: 'node',
+          lib: ['ES2022', 'DOM'],
+          types: ['jest', 'node'],
         },
       },
     ],

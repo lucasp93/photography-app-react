@@ -4,10 +4,12 @@ import type { Order } from '../interfaces/interfaces';
 import { Table, Button, Form, Card, Row, Col } from 'react-bootstrap';
 import api from '../services/api';
 import { deleteOrder } from '../services/orderService';
+import { downloadTableCsv } from '../services/utils';
 import { PhotoListModal } from '../components/PhotoListModal';
 import { PaginationBar } from '../components/PaginationBar';
 import Alert from '@mui/material/Alert';
 import { useTranslation } from 'react-i18next';
+import { Download, Trash2 } from 'lucide-react';
 
 export const OrderListPage: React.FC = () => {
     const { t } = useTranslation();
@@ -117,6 +119,41 @@ export const OrderListPage: React.FC = () => {
                         </Col>
                         {/* Items per page limit selector */}
                         <Col xs="auto" className="d-flex align-items-center gap-2">
+                            <Button
+                                variant="outline-secondary"
+                                size="sm"
+                                className="d-inline-flex align-items-center gap-1"
+                                disabled={filteredItems.length === 0}
+                                title={t('adminPage.action.downloadTitle')}
+                                onClick={() =>
+                                    downloadTableCsv(
+                                        'orders.csv',
+                                        [
+                                            '#',
+                                            t('adminPage.order'),
+                                            t('adminPage.client'),
+                                            t('loginPage.mail'),
+                                            t('adminPage.contact'),
+                                            t('adminPage.price'),
+                                            t('adminPage.status'),
+                                            t('adminPage.photos'),
+                                        ],
+                                        filteredItems.map((item, idx) => [
+                                            idx + 1,
+                                            item.order_number ?? '',
+                                            item.client_name ?? '',
+                                            item.client_email ?? '',
+                                            item.client_contact ?? '',
+                                            item.price ?? '',
+                                            item.status ? t(`adminPage.statusOptions.${item.status}`, { defaultValue: item.status }) : '',
+                                            item.photos?.map((p) => p.name).join('; ') ?? '',
+                                        ])
+                                    )
+                                }
+                            >
+                                <Download size={15} />
+                                <span>{t('adminPage.action.download')}</span>
+                            </Button>
                             <Form.Label className="mb-0 text-muted small">{t('adminPage.showPerPage')}</Form.Label>
                             <Form.Select
                                 size="sm"
@@ -215,7 +252,7 @@ export const OrderListPage: React.FC = () => {
                                 <th>{t('adminPage.status')}</th>
                                 <th>{t('adminPage.photos')}</th>
                                 {currentItems.length > 0 ?
-                                    <th className="text-center" style={{ width: '120px' }}>
+                                    <th className="text-center" style={{ width: '72px' }}>
                                         {t('adminPage.action.title')}
                                     </th>
                                     : null
@@ -250,10 +287,12 @@ export const OrderListPage: React.FC = () => {
                                             <Button
                                                 variant="outline-danger"
                                                 size="sm"
+                                                className="d-inline-flex align-items-center justify-content-center p-1"
                                                 onClick={() => handleDeleteItem(Number(item.id))}
                                                 title={t('adminPage.action.deleteTitle')}
+                                                aria-label={t('adminPage.action.delete')}
                                             >
-                                                {t('adminPage.action.delete')}
+                                                <Trash2 size={15} />
                                             </Button>
                                         </td>
                                     </tr>

@@ -68,7 +68,7 @@ describe('PhotoForm Component', () => {
             expect(mockedApiGet).toHaveBeenCalledWith(ApiUrls.getAlbum.replace(':id', '5'));
         });
 
-        expect(screen.getByText('Add photo')).toBeInTheDocument();
+        expect(screen.getByText('Add Photo')).toBeInTheDocument();
         expect(screen.getByPlaceholderText('Enter album')).toHaveValue('');
         expect(screen.getByPlaceholderText('Enter name')).toBeInTheDocument();
         expect(screen.getByPlaceholderText('Enter author')).toBeInTheDocument();

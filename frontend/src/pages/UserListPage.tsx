@@ -4,10 +4,11 @@ import type { User } from '../interfaces/interfaces';
 import { Table, Button, Form, Card, Row, Col, Spinner } from 'react-bootstrap';
 import api from '../services/api';
 import { createUser, updateUser, deleteUser } from '../services/userService';
-import { formatDate } from '../services/utils';
+import { formatDate, downloadTableCsv } from '../services/utils';
 import { PaginationBar } from '../components/PaginationBar';
 import Alert from '@mui/material/Alert';
 import { useTranslation } from 'react-i18next';
+import { Download, Pencil, Trash2 } from 'lucide-react';
 
 export const UserListPage: React.FC = () => {
     const { t } = useTranslation();
@@ -291,6 +292,39 @@ export const UserListPage: React.FC = () => {
                         </Col>
                         {/* Items per page limit selector */}
                         <Col xs="auto" className="d-flex align-items-center gap-2">
+                            <Button
+                                variant="outline-secondary"
+                                size="sm"
+                                className="d-inline-flex align-items-center gap-1"
+                                disabled={filteredItems.length === 0}
+                                title={t('adminPage.action.downloadTitle')}
+                                onClick={() =>
+                                    downloadTableCsv(
+                                        'users.csv',
+                                        [
+                                            '#',
+                                            t('loginPage.username'),
+                                            t('loginPage.mail'),
+                                            t('loginPage.firstName'),
+                                            t('loginPage.lastName'),
+                                            t('adminPage.role'),
+                                            t('adminPage.lastLogin'),
+                                        ],
+                                        filteredItems.map((item, idx) => [
+                                            idx + 1,
+                                            item.username ?? '',
+                                            item.email ?? '',
+                                            item.first_name ?? '',
+                                            item.last_name ?? '',
+                                            item.role ? t(`adminPage.roles.${item.role}`, { defaultValue: item.role }) : '',
+                                            item.last_login ? formatDate(item.last_login) : '',
+                                        ])
+                                    )
+                                }
+                            >
+                                <Download size={15} />
+                                <span>{t('adminPage.action.download')}</span>
+                            </Button>
                             <Form.Label className="mb-0 text-muted small">{t('adminPage.showPerPage')}</Form.Label>
                             <Form.Select
                                 size="sm"
@@ -379,7 +413,7 @@ export const UserListPage: React.FC = () => {
                                 <th>{t('loginPage.lastName')}</th>
                                 <th>{t('adminPage.role')}</th>
                                 <th>{t('adminPage.lastLogin')}</th>
-                                <th className="text-center" style={{ width: '160px' }}>
+                                <th className="text-center" style={{ width: '96px' }}>
                                     {t('adminPage.action.title')}
                                 </th>
                             </tr>
@@ -387,7 +421,7 @@ export const UserListPage: React.FC = () => {
                         <tbody>
                             {filteredItems.length === 0 ? (
                                 <tr>
-                                    <td colSpan={5} className="text-center text-muted py-4">
+                                    <td colSpan={8} className="text-center text-muted py-4">
                                         {t('adminPage.table.noItems')}
                                     </td>
                                 </tr>
@@ -402,22 +436,26 @@ export const UserListPage: React.FC = () => {
                                         <td>{item.role ? t(`adminPage.roles.${item.role}`, { defaultValue: item.role }) : item.role}</td>
                                         <td>{item.last_login ? formatDate(item.last_login) : '—'}</td>
                                         <td className="text-center">
-                                            <div className="d-flex justify-content-center gap-2">
+                                            <div className="d-flex justify-content-center gap-1">
                                                 <Button
                                                     variant="outline-primary"
                                                     size="sm"
+                                                    className="d-inline-flex align-items-center justify-content-center p-1"
                                                     onClick={() => handleEditItem(item)}
                                                     title={t('adminPage.action.editTitle')}
+                                                    aria-label={t('adminPage.action.edit')}
                                                 >
-                                                    {t('adminPage.action.edit')}
+                                                    <Pencil size={15} />
                                                 </Button>
                                                 <Button
                                                     variant="outline-danger"
                                                     size="sm"
+                                                    className="d-inline-flex align-items-center justify-content-center p-1"
                                                     onClick={() => handleDeleteItem(Number(item.id))}
                                                     title={t('adminPage.action.deleteTitle')}
+                                                    aria-label={t('adminPage.action.delete')}
                                                 >
-                                                    {t('adminPage.action.delete')}
+                                                    <Trash2 size={15} />
                                                 </Button>
                                             </div>
                                         </td>

@@ -15,8 +15,10 @@ export const App: React.FC = () => {
       <AuthProvider>
         <CartProvider>
           <MainHeader />
-          <main className="flex-1 flex flex-col bg-gray-100">
-            <AppRoutes />
+          <main className="flex w-full grow flex-col bg-gray-200">
+            <div className="mx-auto flex w-full max-w-384 grow flex-col px-3 py-6 sm:px-6">
+              <AppRoutes />
+            </div>
           </main>
           <MainFooter name="Photography App" />
           {enableChatbot ?

@@ -19,4 +19,5 @@ COPY . .
 
 EXPOSE 8000
 
-CMD ["uv", "run", "--no-sync", "uvicorn", "core.asgi:application", "--host", "0.0.0.0", "--port", "${PORT:-8000}"]
+CMD ["sh", "-c", "uv run --no-sync uvicorn core.asgi:application --host 0.0.0.0 --port ${PORT:-8000}"]
+#CMD ["uv", "run", "--no-sync", "uvicorn", "core.asgi:application", "--host", "0.0.0.0", "--port", "${PORT:-8000}"]

@@ -63,7 +63,7 @@ export const ChatbotWidget: React.FC = () => {
     }
 
     return (
-        <div className="fixed bottom-5 right-5 z-50">
+        <div className="fixed sm:bottom-5 bottom-10 right-5 z-50">
             {isChatOpen ? (
                 <div className="flex h-[28rem] w-60 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl sm:w-96">
                     {/* Header */}

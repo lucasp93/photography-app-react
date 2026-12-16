@@ -28,7 +28,7 @@ class OrderViewSet(viewsets.ModelViewSet):
         "created_at",
         "status",
     ]
-    search_fields = ["order_number", "client_name", "client_email", " status"]
+    search_fields = ["order_number", "client_name", "client_email", "status"]
     ordering_fields = ["created_at", "price"]
 
     def get_permissions(self):

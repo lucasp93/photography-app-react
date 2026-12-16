@@ -34,6 +34,8 @@ const mockedUseCart = useCart as jest.MockedFunction<typeof useCart>;
 const mockedUseAuth = useAuth as jest.MockedFunction<typeof useAuth>;
 const mockClearCart = jest.fn();
 
+const createdAt = new Date();
+
 const mockAlbum: Album = {
     id: 1,
     name: 'Summer Wedding',
@@ -64,6 +66,8 @@ const mockOrder: Order = {
     client_name: 'test',
     client_email: 'test@test.com',
     client_contact: '+33612345678',
+    created_at: createdAt,
+    status: 'Pending',
     price: 150
 };
 
@@ -77,7 +81,7 @@ const mockCartItems = [
 describe('FinishOrderModal Component', () => {
     beforeEach(() => {
         jest.clearAllMocks();
-        jest.spyOn(console, 'log').mockImplementation(() => {});
+        jest.spyOn(console, 'log').mockImplementation(() => { });
 
         mockedUseCart.mockReturnValue({
             items: mockCartItems,
@@ -97,7 +101,7 @@ describe('FinishOrderModal Component', () => {
     test('renders default trigger button and opens modal on click', () => {
         render(<FinishOrderModal />);
 
-        const triggerBtn = screen.getByRole('button', { name: 'Finish order' });
+        const triggerBtn = screen.getByRole('button', { name: 'Finish Order' });
         expect(triggerBtn).toBeInTheDocument();
 
         fireEvent.click(triggerBtn);
@@ -127,7 +131,7 @@ describe('FinishOrderModal Component', () => {
         } as unknown as ReturnType<typeof useAuth>);
 
         render(<FinishOrderModal />);
-        fireEvent.click(screen.getByRole('button', { name: 'Finish order' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Finish Order' }));
 
         expect(screen.getByLabelText('Name')).toHaveValue('Jane Doe');
         expect(screen.getByLabelText('Email')).toHaveValue('jane.doe@example.com');
@@ -141,14 +145,14 @@ describe('FinishOrderModal Component', () => {
         } as unknown as ReturnType<typeof useCart>);
 
         render(<FinishOrderModal />);
-        fireEvent.click(screen.getByRole('button', { name: 'Finish order' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Finish Order' }));
 
         expect(screen.getByRole('button', { name: 'Complete Order' })).toBeDisabled();
     });
 
     test('shows validation error for invalid email and blocks submission', () => {
         render(<FinishOrderModal />);
-        fireEvent.click(screen.getByRole('button', { name: 'Finish order' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Finish Order' }));
 
         fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'test' } });
         fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'invalid-email' } });
@@ -163,7 +167,7 @@ describe('FinishOrderModal Component', () => {
 
     test('shows validation error for invalid phone number and blocks submission', () => {
         render(<FinishOrderModal />);
-        fireEvent.click(screen.getByRole('button', { name: 'Finish order' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Finish Order' }));
 
         fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'test' } });
         fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'test@test.com' } });
@@ -180,7 +184,7 @@ describe('FinishOrderModal Component', () => {
         mockedApiPost.mockResolvedValueOnce(mockOrder);
 
         render(<FinishOrderModal />);
-        fireEvent.click(screen.getByRole('button', { name: 'Finish order' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Finish Order' }));
 
         fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'test' } });
         fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'test@test.com' } });
@@ -189,13 +193,17 @@ describe('FinishOrderModal Component', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Complete Order' }));
 
         await waitFor(() => {
-            expect(mockedApiPost).toHaveBeenCalledWith(ApiUrls.createOrder, {
-                client_name: 'test',
-                client_email: 'test@test.com',
-                client_contact: '+33612345678',
-                photo_ids: [101],
-                price: 150,
-            });
+            expect(mockedApiPost).toHaveBeenCalledWith(
+                ApiUrls.createOrder,
+                {
+                    client_name: 'test',
+                    client_email: 'test@test.com',
+                    client_contact: '+33612345678',
+                    photo_ids: [101],
+                    price: 150,
+                },
+                { 'Idempotency-Key': expect.any(String) }
+            );
         });
 
         await waitFor(() => {
@@ -206,10 +214,10 @@ describe('FinishOrderModal Component', () => {
     });
 
     test('shows loading spinner while order request is pending', async () => {
-        mockedApiPost.mockReturnValueOnce(new Promise(() => {}));
+        mockedApiPost.mockReturnValueOnce(new Promise(() => { }));
 
         render(<FinishOrderModal />);
-        fireEvent.click(screen.getByRole('button', { name: 'Finish order' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Finish Order' }));
 
         fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'test' } });
         fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'test@test.com' } });
@@ -225,7 +233,7 @@ describe('FinishOrderModal Component', () => {
         mockedApiPost.mockRejectedValueOnce(new Error('Network error'));
 
         render(<FinishOrderModal />);
-        fireEvent.click(screen.getByRole('button', { name: 'Finish order' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Finish Order' }));
 
         fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'test' } });
         fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'test@test.com' } });

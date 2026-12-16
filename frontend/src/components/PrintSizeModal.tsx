@@ -167,7 +167,7 @@ export const PrintSizeModal: React.FC<{
                         </div>
                         {showAddToCartButton ?
                             (
-                                <div className="flex flex-col items-center justify-end gap-2">
+                                <div className="flex flex-col items-center justify-end gap-2 mt-2">
                                     <Button onClick={handleAddToCart}>{t('cart.addToCart')}</Button>
                                 </div>
                             ) :

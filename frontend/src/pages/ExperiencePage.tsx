@@ -17,7 +17,7 @@ export const ExperiencePage: React.FC = () => {
     const cards = t('experience.cards', { returnObjects: true }) as ExperienceCard[];
 
     return (
-        <div className="flex flex-col items-center flex-1 bg-gray-100 py-6">
+        <div className="flex flex-col items-center flex-1 w-full py-6">
             <h1 className="text-4xl md:text-5xl font-light tracking-wide capitalize">
                 {t('experience.title')}
             </h1>

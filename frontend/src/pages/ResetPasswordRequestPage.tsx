@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Mail } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { getUserByEmail } from '../services/userService';
 
 export const ResetPasswordRequestPage = () => {
     const { t } = useTranslation();
@@ -43,7 +42,7 @@ export const ResetPasswordRequestPage = () => {
     };
 
     return (
-        <main className="flex-1 bg-gray-100 text-neutral-800 px-4 py-8 flex items-center justify-center">
+        <div className="flex-1 w-full text-neutral-800 px-4 py-8 flex items-center justify-center">
             <section className="w-full max-w-md border border-neutral-800 rounded-2xl bg-neutral-200/50 p-8">
                 <Mail className="w-8 h-8 text-neutral-500 mb-6" />
                 <h1 className="text-2xl font-normal mb-2">{t('resetPassword.title')}</h1>
@@ -86,6 +85,6 @@ export const ResetPasswordRequestPage = () => {
                     {t('resetPassword.backToLogin')}
                 </Link>
             </section>
-        </main>
+        </div>
     );
 };

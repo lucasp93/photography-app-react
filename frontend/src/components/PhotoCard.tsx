@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import type { Photo } from '../interfaces/interfaces';
-import Card from 'react-bootstrap/Card';
 import IconButton from '@mui/material/IconButton';
 import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
@@ -71,29 +70,36 @@ export const PhotoCard: React.FC<PhotoCardProps> = ({
     setFavorited(isFavorited);
   }, [isFavorited]);
 
+  const iconButtonSx = {
+    bgcolor: 'rgba(0, 0, 0, 0.45)',
+    color: '#fff',
+    backdropFilter: 'blur(4px)',
+    '&:hover': {
+      bgcolor: 'rgba(0, 0, 0, 0.7)',
+    },
+  };
+
   return (
-    <Card className="w-full max-w-72 border border-[#1565c0]/40 shadow-sm shadow-[#0d47a1]/25 hover:shadow-lg hover:shadow-[#0d47a1]/40 transition-shadow">
-      <Card.Img variant="top" src={photo?.url} />
-      <Card.Body>
-        <Card.Title>{photo?.name}</Card.Title>
-        <Card.Text>
-          {photo?.author}
-        </Card.Text>
-        {showAlbum ?
-          <Card.Text>
-            {photo?.album_name}
-          </Card.Text>
-          : null
-        }
-      </Card.Body>
-      {showLinks ?
-        <Card.Body className="flex flex-row justify-center items-center">
-          <IconButton size="medium" color="inherit" aria-label="Favourite" onClick={handleFavoriteToggle}>
-            {favorited ?
-              <FavoriteIcon />
-              :
-              <FavoriteBorderIcon />
-            }
+    <div className="group relative w-full max-w-72 h-80 sm:h-88 overflow-hidden rounded-xl bg-gray-300 shadow-md transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-neutral-900/35">
+      <img
+        src={photo?.url}
+        alt={photo?.name ?? 'Photo'}
+        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+      />
+
+      {showLinks ? (
+        <div className="absolute top-2.5 right-2.5 z-10 flex flex-row items-center gap-1.5">
+          <IconButton
+            size="small"
+            aria-label="Favourite"
+            onClick={handleFavoriteToggle}
+            sx={iconButtonSx}
+          >
+            {favorited ? (
+              <FavoriteIcon fontSize="small" className="text-rose-400" />
+            ) : (
+              <FavoriteBorderIcon fontSize="small" />
+            )}
           </IconButton>
           {photo ? (
             <PrintSizeModal
@@ -101,15 +107,29 @@ export const PhotoCard: React.FC<PhotoCardProps> = ({
               photo={photo}
               showAddToCartButton={true}
               trigger={
-                <IconButton size="medium" color="inherit" aria-label="Cart">
-                  <ShoppingBagIcon />
+                <IconButton size="small" aria-label="Cart" sx={iconButtonSx}>
+                  <ShoppingBagIcon fontSize="small" />
                 </IconButton>
               }
             />
           ) : null}
-        </Card.Body> : null
-      }
-    </Card>
+        </div>
+      ) : null}
+
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col justify-end bg-gradient-to-t from-black/80 via-black/35 to-transparent p-4 text-center text-white opacity-100 transition-all duration-300 ease-out md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100">
+        <span className="truncate text-base font-semibold drop-shadow-sm">
+          {photo?.name}
+        </span>
+        <p className="m-0 truncate text-xs text-neutral-200 drop-shadow-sm">
+          {photo?.author}
+        </p>
+        {showAlbum && photo?.album_name ? (
+          <p className="m-0 mt-0.5 truncate text-xs text-neutral-300 drop-shadow-sm">
+            {photo.album_name}
+          </p>
+        ) : null}
+      </div>
+    </div>
   )
 }
 

@@ -18,6 +18,7 @@ import { ResetPasswordRequestPage } from '../pages/ResetPasswordRequestPage';
 import { FavouritesPage } from '../pages/FavoritesPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
 import { StatisticsPage } from '../pages/StatisticsPage';
+import { AboutMe } from '../pages/AboutMe';
 
 function AppRoutes() {
     return (
@@ -34,6 +35,7 @@ function AppRoutes() {
             <Route path='/login' element={<LoginPage />} />
             <Route path='/signup' element={<SignUpPage />} />
             <Route path='/checkout/cart' element={<CheckoutPage />} />
+            <Route path='/about-me' element={<AboutMe />} />
             {/* Protected Routes Group */}
             {/* Unauthenticated users attempting to access any child route will be redirected to "/" */}
             <Route element={<ProtectedRoute redirectTo="/" />}>

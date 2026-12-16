@@ -1,7 +1,7 @@
 import React, { useState, useCallback, useEffect, useMemo } from 'react';
 import { Card, Form, Spinner } from 'react-bootstrap';
 import { LineChart } from '@mui/x-charts/LineChart';
-import { pieClasses, PieChart } from '@mui/x-charts/PieChart';
+import { PieChart } from '@mui/x-charts/PieChart';
 import { useDrawingArea } from '@mui/x-charts/hooks';
 import { styled } from '@mui/material/styles';
 import type { Theme } from '@mui/material/styles';
@@ -70,9 +70,6 @@ export const StatisticsPage: React.FC = () => {
     const [totalCustomers, setTotalCustomers] = useState<number>(0);
     const [totalAverageSales, setTotalAverageSales] = useState<number>(0);
     const [totalPending, setTotalPending] = useState<number>(0);
-    // Pie chart 
-    const [key, rerender] = React.useReducer((x) => x + 1, 0);
-
     const currentYear = new Date().getFullYear();
     const monthsArray = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     const yearsArray = useMemo(() => {
@@ -314,7 +311,7 @@ export const StatisticsPage: React.FC = () => {
             ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 py-2">
                     {/* Left Column */}
-                    <div className="min-w-0 flex flex-col gap-4 shadow-sm border solid rounded-lg p-3 bg-gray-200">
+                    <div className="min-w-0 flex flex-col gap-4 shadow-sm border solid rounded-lg p-3 bg-gray-100">
                         <Typography variant='subtitle1' className='mb-2 mt-3 font-bold!'>{t('statistics.orders')}</Typography>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <Card>
@@ -386,7 +383,7 @@ export const StatisticsPage: React.FC = () => {
                         </Card>
                     </div>
                     {/* Right Column */}
-                    <div className="min-w-0 flex flex-col gap-4 shadow-sm border solid rounded-lg p-3 bg-gray-200">
+                    <div className="min-w-0 flex flex-col gap-4 shadow-sm border solid rounded-lg p-3 bg-gray-100">
                         <Typography variant='subtitle1' className='mb-2 mt-3 font-bold!'>{t('statistics.sales')}</Typography>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <Card>

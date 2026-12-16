@@ -55,10 +55,11 @@ export const LoginPage: React.FC = () => {
         }
     }
 
-
+    (status === 'loading') && <Alert severity="info">Loading...</Alert>
+    (status === 'error') && <Alert severity="error">Error: {errorMessage}</Alert>
     return (
         <div className="flex-1 flex flex-col">
-            <div className="flex-1 bg-gray-100 text-neutral-800 py-8 px-4 sm:px-6 lg:px-8 font-sans">
+            <div className="flex-1 text-neutral-800 py-8 px-4 sm:px-6 lg:px-8 font-sans">
                 <div className="max-w-6xl mx-auto flex flex-col items-center justify-center">
 
                     {/* Header Section */}

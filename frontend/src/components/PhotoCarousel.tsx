@@ -26,13 +26,15 @@ export const PhotoCarousel: React.FC<PhotoCarouselProps> = ({
     pagination = true,
     interval = 4000,
     loopEnabled = true,
-    className = "",
 }) => {
     const { t } = useTranslation();
     const navigate = useNavigate();
 
+    const getAlbumId = (photo: Photo) =>
+        photo.album_id ?? (typeof photo.album === 'object' ? photo.album?.id : photo.album);
+
     const handlePhotoClick = (photo: Photo) => {
-        const albumId = photo.album;
+        const albumId = getAlbumId(photo);
         if (albumId) {
             navigate(`/albums/${albumId}`);
         }
@@ -49,15 +51,16 @@ export const PhotoCarousel: React.FC<PhotoCarouselProps> = ({
     return (
         <Swiper
             modules={[Navigation, Pagination, Autoplay]}
-            spaceBetween={15}
+            slidesPerView={1}
+            spaceBetween={16}
             centeredSlides={false}
-            grabCursor={false}
+            grabCursor={true}
             navigation={arrowNav}
             keyboard={true}
             breakpoints={{
-                320: { slidesPerView: 1 }, // Mobile
-                640: { slidesPerView: 2 }, // Tablet
-                1024: { slidesPerView: 4 }, // Desktop
+                640: { slidesPerView: 2, spaceBetween: 20 },
+                1024: { slidesPerView: 3, spaceBetween: 24 },
+                1280: { slidesPerView: 4, spaceBetween: 24 },
             }}
             autoplay={{
                 enabled: autoPlay,
@@ -65,18 +68,14 @@ export const PhotoCarousel: React.FC<PhotoCarouselProps> = ({
                 disableOnInteraction: false,
                 pauseOnMouseEnter: true,
             }}
-            pagination={{
-                enabled: pagination,
-                clickable: true,
-                type: 'bullets',
-            }}
-            loop={loopEnabled}
-            className="pb-5"
+            loop={loopEnabled && photos.length > 4}
+            rewind={loopEnabled && photos.length <= 4}
+            className="w-full max-w-full py-3"
         >
             {photos.map((photo) => {
-                const albumId = photo.album_id ?? photo.album?.id;
+                const albumId = getAlbumId(photo);
                 return (
-                    <SwiperSlide key={photo.id}>
+                    <SwiperSlide key={photo.id} className="h-auto">
                         <div
                             role={albumId ? 'button' : undefined}
                             tabIndex={albumId ? 0 : undefined}
@@ -87,17 +86,24 @@ export const PhotoCarousel: React.FC<PhotoCarouselProps> = ({
                                     handlePhotoClick(photo);
                                 }
                             }}
-                            className={`flex flex-col items-center w-full h-100 ${albumId ? 'cursor-pointer hover:opacity-90 transition' : ''
+                            className={`group relative mx-auto w-full h-80 sm:h-88 lg:h-96 overflow-hidden rounded-xl bg-gray-300 shadow-md transition-all duration-300 ease-out ${albumId
+                                ? 'cursor-pointer hover:-translate-y-1 hover:shadow-xl hover:shadow-neutral-900/35 active:translate-y-0 active:scale-[0.98] active:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-600'
+                                : ''
                                 }`}
                         >
                             <img
-                                key={photo.id}
                                 src={photo.url}
                                 alt={photo.name}
-                                className="w-full h-80 object-cover rounded-lg"
+                                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                             />
-                            <span className="mt-2 font-bold">{photo.name}</span>
-                            <p className="text-sm text-gray-500">{photo.author}</p>
+                            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col justify-end bg-gradient-to-t from-black/80 via-black/35 to-transparent p-4 text-center text-white opacity-100 transition-all duration-300 ease-out md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-visible:translate-y-0 md:group-focus-visible:opacity-100">
+                                <span className="truncate text-base font-semibold drop-shadow-sm">
+                                    {photo.name}
+                                </span>
+                                <p className="m-0 truncate text-xs text-neutral-200 drop-shadow-sm">
+                                    {photo.author}
+                                </p>
+                            </div>
                         </div>
                     </SwiperSlide>
                 );

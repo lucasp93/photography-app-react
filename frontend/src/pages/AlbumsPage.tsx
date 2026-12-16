@@ -52,7 +52,7 @@ export const AlbumPage: React.FC = () => {
     { error && <Alert severity="error">{error}</Alert> }
     return (
         <div className="flex-1 flex flex-col">
-            <div className="flex flex-col items-center justify-center flex-1 bg-gray-100 px-4 py-6">
+            <div className="flex flex-col items-center justify-center flex-1 px-4 py-6">
                 <h1 className="mb-4 font-serif text-3xl sm:text-4xl font-bold text-center bg-transparent capitalize">
                     {event_name ? t(`events.${event_name}`) : ''}
                 </h1>

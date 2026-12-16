@@ -57,7 +57,7 @@ export const AlbumCard: React.FC<AlbumCardProps> = ({
     }, [fetchFeaturedPhotos]);
 
     if (loading) return <p>{t('items.loadingItems')}</p>
-    { error && <Alert severity="error">{error}</Alert> }
+    if (error) return <Alert severity="error">Error: {error}</Alert>
     return (
         <Card border="secondary" bg="light" className="w-full max-w-72 hover:shadow-lg transition-shadow cursor-pointer" onClick={handleAlbumClick}>
             <Card.Img variant="top" src={featured[0]?.url || 'https://picsum.photos/id/237/1200/800.jpg'} />

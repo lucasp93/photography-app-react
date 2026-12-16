@@ -4,10 +4,12 @@ import type { Photo, PhotoFormPayload, Album } from '../interfaces/interfaces';
 import { Table, Button, Form, Card, Row, Col } from 'react-bootstrap';
 import api from '../services/api';
 import { createPhoto, deletePhoto, updatePhoto } from '../services/photoService';
+import { downloadTableCsv } from '../services/utils';
 import { PaginationBar } from '../components/PaginationBar';
 import Alert from '@mui/material/Alert';
 import Spinner from 'react-bootstrap/Spinner';
 import { useTranslation } from 'react-i18next'
+import { Download, Pencil, Trash2 } from 'lucide-react';
 
 export const PhotoListPage: React.FC = () => {
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -290,6 +292,35 @@ export const PhotoListPage: React.FC = () => {
                             <h5 className="mb-0">{t('adminPage.photos')}</h5>
                         </Col>
                         <Col xs="auto" className="d-flex align-items-center gap-2">
+                            <Button
+                                variant="outline-secondary"
+                                size="sm"
+                                className="d-inline-flex align-items-center gap-1"
+                                disabled={filteredItems.length === 0}
+                                title={t('adminPage.action.downloadTitle')}
+                                onClick={() =>
+                                    downloadTableCsv(
+                                        'photos.csv',
+                                        [
+                                            '#',
+                                            t('adminPage.name'),
+                                            t('adminPage.author'),
+                                            t('adminPage.album'),
+                                            t('adminPage.featured'),
+                                        ],
+                                        filteredItems.map((item, idx) => [
+                                            idx + 1,
+                                            item.name ?? '',
+                                            item.author ?? '',
+                                            albums.find((album) => String(album.id) === String(item.album))?.name ?? '',
+                                            item.featured ? t('adminPage.table.yes') : t('adminPage.table.no'),
+                                        ])
+                                    )
+                                }
+                            >
+                                <Download size={15} />
+                                <span>{t('adminPage.action.download')}</span>
+                            </Button>
                             <Form.Label className="mb-0 text-muted small">{t('adminPage.showPerPage')}</Form.Label>
                             <Form.Select
                                 size="sm"
@@ -364,7 +395,7 @@ export const PhotoListPage: React.FC = () => {
                                 <th>{t('adminPage.author')}</th>
                                 <th>{t('adminPage.album')}</th>
                                 <th>{t('adminPage.featured')}</th>
-                                <th className="text-center" style={{ width: '120px' }}>
+                                <th className="text-center" style={{ width: '96px' }}>
                                     {t('adminPage.action.title')}
                                 </th>
                             </tr>
@@ -372,7 +403,7 @@ export const PhotoListPage: React.FC = () => {
                         <tbody>
                             {filteredItems.length === 0 ? (
                                 <tr>
-                                    <td colSpan={5} className="text-center text-muted py-4">
+                                    <td colSpan={6} className="text-center text-muted py-4">
                                         {t('adminPage.table.noItems')}
                                     </td>
                                 </tr>
@@ -388,23 +419,29 @@ export const PhotoListPage: React.FC = () => {
                                             }
                                         </td>
                                         <td className="w-20 text-center">{item.featured ? t('adminPage.table.yes') : t('adminPage.table.no')}</td>
-                                        <td className="d-flex gap-2 justify-content-center">
-                                            <Button
-                                                variant="outline-primary"
-                                                size="sm"
-                                                onClick={() => handleEditItem(item)}
-                                                title="Edit Item"
-                                            >
-                                                {t('adminPage.action.edit')}
-                                            </Button>
-                                            <Button
-                                                variant="outline-danger"
-                                                size="sm"
-                                                onClick={() => handleDeleteItem(Number(item.id))}
-                                                title="Delete Item"
-                                            >
-                                                {t('adminPage.action.delete')}
-                                            </Button>
+                                        <td className="text-center">
+                                            <div className="d-flex justify-content-center gap-1">
+                                                <Button
+                                                    variant="outline-primary"
+                                                    size="sm"
+                                                    className="d-inline-flex align-items-center justify-content-center p-1"
+                                                    onClick={() => handleEditItem(item)}
+                                                    title={t('adminPage.action.editTitle')}
+                                                    aria-label={t('adminPage.action.edit')}
+                                                >
+                                                    <Pencil size={15} />
+                                                </Button>
+                                                <Button
+                                                    variant="outline-danger"
+                                                    size="sm"
+                                                    className="d-inline-flex align-items-center justify-content-center p-1"
+                                                    onClick={() => handleDeleteItem(Number(item.id))}
+                                                    title={t('adminPage.action.deleteTitle')}
+                                                    aria-label={t('adminPage.action.delete')}
+                                                >
+                                                    <Trash2 size={15} />
+                                                </Button>
+                                            </div>
                                         </td>
                                     </tr>
                                 ))

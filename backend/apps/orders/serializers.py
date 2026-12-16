@@ -19,10 +19,10 @@ class OrderSerializer(serializers.ModelSerializer):
 
     status = serializers.ChoiceField(
         choices=Order.STATUS_CHOISES,
+        required=False,
+        default="pending",
         error_messages={
-            "invalid_choice": f"Invalid stastus. Must be one of: {list}".format(
-                list=Order.STATUS_CHOISES
-            )
+            "invalid_choice": f"Invalid status. Must be one of: {Order.STATUS_CHOISES}"
         },
     )
 

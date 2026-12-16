@@ -28,8 +28,9 @@ export async function apiFetch(url: string, options: RequestInit = {}) {
 
   // If token is expired (401), attempt to refresh and retry once
   if (response.status === 401 && auth.getRefreshToken()) {
-    const newToken = await refreshAccessToken();
-    if (newToken) {
+    const refreshed = await refreshAccessToken();
+    const newToken = auth.getAccessToken();
+    if (refreshed && newToken) {
       headers.set('Authorization', `Bearer ${newToken}`);
       options.headers = headers;
       response = await fetch(url, options);
@@ -53,7 +54,7 @@ async function doRefresh(): Promise<boolean> {
       refreshPromise = null;
       throw err;
     });
-  return true;
+  return refreshPromise;
 }
 
 async function getRefreshedToken(): Promise<string> {
@@ -85,7 +86,7 @@ export async function authFetch(input: RequestInfo, init: RequestInit = {}) {
     return h;
   };
 
-  const initialReq = input instanceof Request ? input.clone() : input;
+  const initialReq = typeof Request !== 'undefined' && input instanceof Request ? input.clone() : input;
   const response = await fetch(initialReq, { ...init, headers: createHeaders(access) });
   const isMutation = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method);
   if (response.status !== 401 || !auth.getRefreshToken() || isMutation) {
@@ -94,7 +95,7 @@ export async function authFetch(input: RequestInfo, init: RequestInit = {}) {
 
   try {
     const newAccess = await getRefreshedToken();
-    const retryReq = input instanceof Request ? input.clone() : input;
+    const retryReq = typeof Request !== 'undefined' && input instanceof Request ? input.clone() : input;
     return await fetch(retryReq, { ...init, headers: createHeaders(newAccess) });
   } catch (err) {
     console.error('Token refresh failed:', err);

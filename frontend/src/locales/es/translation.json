@@ -5,6 +5,10 @@
         "to": "a",
         "of": "de"
     },
+    "aboutMe": {
+        "title": "Sobre mí",
+        "content": "¡Hola, bienvenidos! Soy un fotógrafo y me apasiona contar las historias de personas reales: esa risa nerviosa antes de la ceremonia, las velas en el pastel, un abrazo que nadie tenía planeado.\nMi interés por la fotografía comenzó con una vieja cámara familiar y muchos rollos de película desperdiciados. Con el tiempo, esa afición se convirtió en mi profesión; hoy en día, fotografío bodas, cumpleaños y sesiones familiares.\nMe gusta trabajar de forma tranquila y natural, dando indicaciones sencillas y dejando espacio suficiente para que sean ustedes mismos. Mi objetivo es que disfruten del día y que, cada vez que vean las fotos, puedan volver a revivirlo.\nSi tienen alguna idea en mente, o simplemente quieren saber más, envíenme un mensaje a través de la página de contacto. ¡Me encantaría saber de ustedes!"
+    },
     "adminPage": {
         "title": "Administrador",
         "users": "Usuarios",
@@ -18,7 +22,7 @@
         "addNewAlbum": "Agregar Nuevo Álbum",
         "updateAlbum": "Actualizar Álbum",
         "addPhoto": "Agregar Foto",
-        "addNewUser": "Agregar Nuevo Usuario",
+        "addNewUser": "Agregar Usuario",
         "updateUser": "Actualizar Usuario",
         "author": "Autor",
         "album": "Album",
@@ -92,7 +96,9 @@
             "saving": "Guardando...",
             "update": "Actualizar",
             "updating": "Actualizando...",
-            "submit": "Enviar"
+            "submit": "Enviar",
+            "download": "Descargar",
+            "downloadTitle": "Descargar datos de la tabla (CSV)"
         },
         "filter": {
             "name": "Filtrar por nombre",
@@ -125,8 +131,7 @@
         "loginSuccessful": "Acceso exitoso!",
         "loginStatus": "Iniciando sesión...",
         "createAccount": "Crear Cuenta",
-        "createAccountStatus": "Creando cuenta...",
-        "loginStatus": "Iniciando sesión..."
+        "createAccountStatus": "Creando cuenta..."
     },
     "header": {
         "home": "Inicio",
@@ -140,7 +145,8 @@
         "info": "Información",
         "experience": "Experiencia",
         "testimonials": "Testimonios",
-        "contact": "Contacto"
+        "contact": "Contacto",
+        "aboutMe": "Sobre mi"
     },
     "userMenu": {
         "settings": "Configuración",
