@@ -43,8 +43,8 @@
         "invalidFormType": "Invalid form type.",
         "userForm": "User Form",
         "albumForm": {
-            "createTitle": "Create {{event}} album",
-            "createDefaultTitle": "Create album"
+            "createTitle": "Create {{event}} Album",
+            "createDefaultTitle": "Create Album"
         },
         "showPerPage": "Show per page:",
         "roles": {
