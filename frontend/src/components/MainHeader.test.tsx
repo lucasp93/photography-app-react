@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { MainHeader } from './MainHeader';
 
@@ -63,5 +63,30 @@ describe('MainHeader Component', () => {
 
         fireEvent.click(experienceItem);
         expect(mockNavigate).toHaveBeenCalledWith('/info/experience');
+    });
+
+    test('closes previous dropdown when hovering another dropdown and closes on mouseLeave', async () => {
+        render(<MainHeader />);
+
+        const infoBtn = screen.getByRole('button', { name: 'Info' });
+        const portfolioBtn = screen.getByRole('button', { name: 'Portfolio' });
+
+        // Hover Info -> opens Info menu
+        fireEvent.mouseEnter(infoBtn);
+        expect(screen.getByText('Experience')).toBeInTheDocument();
+
+        // Move from Info to Portfolio -> closes Info and opens Portfolio
+        fireEvent.mouseLeave(infoBtn);
+        fireEvent.mouseEnter(portfolioBtn);
+        expect(screen.getByText('Weddings')).toBeInTheDocument();
+        await waitFor(() => {
+            expect(screen.queryByText('Experience')).not.toBeInTheDocument();
+        });
+
+        // Stop hovering Portfolio -> closes Portfolio automatically
+        fireEvent.mouseLeave(portfolioBtn);
+        await waitFor(() => {
+            expect(screen.queryByText('Weddings')).not.toBeInTheDocument();
+        });
     });
 });

@@ -41,16 +41,60 @@ const pages = [
     { labelKey: 'header.contact', path: '/contact' }
 ];
 
-export const NavMenu: React.FC<{ page: typeof pages[0] }> = ({ page }) => {
+export interface NavMenuProps {
+    page: typeof pages[0];
+    activeMenuKey?: string | null;
+    onActiveMenuChange?: React.Dispatch<React.SetStateAction<string | null>>;
+}
+
+export const NavMenu: React.FC<NavMenuProps> = ({
+    page,
+    activeMenuKey,
+    onActiveMenuChange,
+}) => {
     const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+    const closeTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
     const navigate = useNavigate(); // Hook enabled
     const { t } = useTranslation();
 
-    const handleOpen = (event: React.MouseEvent<HTMLElement>) => {
-        if (page.items) setAnchorEl(event.currentTarget);
+    const clearCloseTimeout = () => {
+        if (closeTimeoutRef.current) {
+            clearTimeout(closeTimeoutRef.current);
+            closeTimeoutRef.current = null;
+        }
     };
 
-    const handleClose = () => setAnchorEl(null);
+    React.useEffect(() => {
+        return () => clearCloseTimeout();
+    }, []);
+
+    const isOpen =
+        Boolean(anchorEl) &&
+        (activeMenuKey === undefined || activeMenuKey === page.labelKey);
+
+    const handleOpen = (event: React.MouseEvent<HTMLElement>) => {
+        clearCloseTimeout();
+        if (page.items) {
+            setAnchorEl(event.currentTarget);
+            onActiveMenuChange?.(page.labelKey);
+        } else {
+            onActiveMenuChange?.(null);
+        }
+    };
+
+    const handleClose = () => {
+        clearCloseTimeout();
+        setAnchorEl(null);
+        onActiveMenuChange?.((prev) => (prev === page.labelKey ? null : prev));
+    };
+
+    const scheduleClose = () => {
+        clearCloseTimeout();
+        closeTimeoutRef.current = setTimeout(() => {
+            setAnchorEl(null);
+            onActiveMenuChange?.((prev) => (prev === page.labelKey ? null : prev));
+        }, 120);
+    };
 
     const handleNavigate = (targetPath: string) => {
         handleClose();
@@ -61,6 +105,7 @@ export const NavMenu: React.FC<{ page: typeof pages[0] }> = ({ page }) => {
         <Box sx={{ display: 'inline-block' }}>
             <Button
                 onMouseEnter={handleOpen}
+                onMouseLeave={page.items ? scheduleClose : undefined}
                 onClick={(event) => {
                     if (page.items) {
                         handleOpen(event);
@@ -76,8 +121,18 @@ export const NavMenu: React.FC<{ page: typeof pages[0] }> = ({ page }) => {
             {page.items && (
                 <Menu
                     anchorEl={anchorEl}
-                    open={Boolean(anchorEl)}
+                    open={isOpen}
                     onClose={handleClose}
+                    disableAutoFocusItem
+                    disableRestoreFocus
+                    sx={{ pointerEvents: 'none' }}
+                    slotProps={{
+                        paper: {
+                            sx: { pointerEvents: 'auto' },
+                            onMouseEnter: clearCloseTimeout,
+                            onMouseLeave: scheduleClose,
+                        },
+                    }}
                     anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
                     transformOrigin={{ vertical: 'top', horizontal: 'left' }}
                 >
@@ -97,6 +152,7 @@ export const NavMenu: React.FC<{ page: typeof pages[0] }> = ({ page }) => {
 
 export const MainHeader: React.FC = () => {
     const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
+    const [activeDesktopMenu, setActiveDesktopMenu] = React.useState<string | null>(null);
     const navigate = useNavigate(); // Hook enabled
     const { t } = useTranslation();
 
@@ -173,7 +229,12 @@ export const MainHeader: React.FC = () => {
 
                                 <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
                                     {pages.map((page) => (
-                                        <NavMenu key={page.labelKey} page={page} />
+                                        <NavMenu
+                                            key={page.labelKey}
+                                            page={page}
+                                            activeMenuKey={activeDesktopMenu}
+                                            onActiveMenuChange={setActiveDesktopMenu}
+                                        />
                                     ))}
                                 </Box>
                             </>
