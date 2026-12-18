@@ -252,6 +252,7 @@
         "cards": [
             {
                 "header": "El recorrido desde el inicio hasta la galería",
+                "icon": "WavingHandIcon",
                 "items": [
                     {
                         "title": "Consulta y Visión",
@@ -269,6 +270,7 @@
             },
             {
                 "header": "Cómo es trabajar juntos",
+                "icon": "PhotoCameraIcon",
                 "items": [
                     {
                         "title": "Planificando tu historia",
@@ -286,6 +288,7 @@
             },
             {
                 "header": "Nuestro Proceso de Producción",
+                "icon": "PhotoLibraryIcon",
                 "items": [
                     {
                         "title": "Estrategia y Lista de Tomas",
