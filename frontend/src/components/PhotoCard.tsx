@@ -14,6 +14,7 @@ export interface PhotoCardProps {
   isFavorited?: boolean;
   showAlbum?: boolean;
   showLinks?: boolean;
+  onPhotoClick?: (photo: Photo) => void;
   onFavoriteChange?: (photoId: number, newStatus: boolean) => void;
   toggleFavorite?: (photoId: string | number) => Promise<{ is_favorited: boolean }>;
 }
@@ -26,6 +27,7 @@ export const PhotoCard: React.FC<PhotoCardProps> = ({
   isFavorited = false,
   showAlbum = false,
   showLinks = true,
+  onPhotoClick,
   onFavoriteChange,
   toggleFavorite = defaultToggleFavorite,
 }) => {
@@ -79,16 +81,49 @@ export const PhotoCard: React.FC<PhotoCardProps> = ({
     },
   };
 
+  const isClickable = Boolean(onPhotoClick && photo);
+
+  const handleCardClick = () => {
+    if (photo && onPhotoClick) {
+      onPhotoClick(photo);
+    }
+  };
+
   return (
-    <div className="group relative w-full max-w-72 h-80 sm:h-88 overflow-hidden rounded-xl bg-gray-300 shadow-md transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-neutral-900/35">
+    <div
+      role={isClickable ? 'button' : undefined}
+      tabIndex={isClickable ? 0 : undefined}
+      onClick={isClickable ? handleCardClick : undefined}
+      onKeyDown={
+        isClickable
+          ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleCardClick();
+              }
+            }
+          : undefined
+      }
+      className={`group relative w-full max-w-72 h-80 sm:h-88 overflow-hidden rounded-xl bg-gray-300 shadow-md transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-neutral-900/35 ${
+        isClickable
+          ? 'cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-600'
+          : ''
+      }`}
+    >
       <img
         src={photo?.url}
         alt={photo?.name ?? 'Photo'}
-        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+        onContextMenu={(e) => e.preventDefault()}
+        draggable={false}
+        className="w-full h-full object-cover select-none transition-transform duration-500 ease-out group-hover:scale-110"
       />
 
       {showLinks ? (
-        <div className="absolute top-2.5 right-2.5 z-10 flex flex-row items-center gap-1.5">
+        <div
+          className="absolute top-2.5 right-2.5 z-10 flex flex-row items-center gap-1.5"
+          onClick={(e) => e.stopPropagation()}
+          onKeyDown={(e) => e.stopPropagation()}
+        >
           <IconButton
             size="small"
             aria-label="Favourite"

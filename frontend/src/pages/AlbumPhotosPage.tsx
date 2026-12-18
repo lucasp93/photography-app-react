@@ -4,6 +4,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import type { Photo, Album } from '../interfaces/interfaces';
 import { ApiUrls } from '../utils/ApiUrls';
 import { PhotoCard } from '../components/PhotoCard';
+import { PhotoLightboxModal } from '../components/PhotoLightboxModal';
 import api from '../services/api';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
@@ -20,6 +21,7 @@ export const AlbumPhotosPage: React.FC = () => {
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const [favoritePhotos, setFavoritePhotos] = useState<number[]>([]); // Store favorite photo IDs
+    const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
     const { t } = useTranslation();
 
     const { isAuthenticated, user } = useAuth();
@@ -102,12 +104,13 @@ export const AlbumPhotosPage: React.FC = () => {
                 }
                 {photos.length > 0 ?
                     <Row xs={1} sm={2} lg={3} xl={4} className="g-4 justify-content-center w-100">
-                        {photos.map((photo) => (
+                        {photos.map((photo, index) => (
                             <Col key={photo.id} className="flex justify-center">
                                 <PhotoCard
                                     photo={photo}
                                     isFavorited={Boolean(favoritePhotos.includes(Number(photo.id)))}
                                     showLinks={true}
+                                    onPhotoClick={() => setSelectedPhotoIndex(index)}
                                     onFavoriteChange={handleFavoriteChange} />
                             </Col>
                         ))}
@@ -116,6 +119,13 @@ export const AlbumPhotosPage: React.FC = () => {
                         <span>{t('items.noPhotosFound')}</span>
                     </Alert>}
             </div>
+
+            <PhotoLightboxModal
+                photos={photos}
+                selectedIndex={selectedPhotoIndex}
+                onClose={() => setSelectedPhotoIndex(null)}
+                onIndexChange={setSelectedPhotoIndex}
+            />
         </div>
     )
 };

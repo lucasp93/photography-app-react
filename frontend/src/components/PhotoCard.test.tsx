@@ -122,4 +122,20 @@ describe('PhotoCard Component', () => {
         expect(mockedApiPost).not.toHaveBeenCalled();
         expect(screen.queryByTestId('print-size-modal')).not.toBeInTheDocument();
     });
+
+    test('calls onPhotoClick when card is clicked without triggering on action buttons', () => {
+        const mockOnPhotoClick = jest.fn();
+        mockedApiPost.mockResolvedValueOnce({ is_favorited: true });
+
+        render(<PhotoCard photo={mockPhoto} onPhotoClick={mockOnPhotoClick} />);
+
+        // Clicking Favourite should NOT bubble up to onPhotoClick
+        fireEvent.click(screen.getByLabelText('Favourite'));
+        expect(mockOnPhotoClick).not.toHaveBeenCalled();
+
+        // Clicking the photo image itself SHOULD maximize/open the photo
+        fireEvent.click(screen.getByRole('img'));
+        expect(mockOnPhotoClick).toHaveBeenCalledTimes(1);
+        expect(mockOnPhotoClick).toHaveBeenCalledWith(mockPhoto);
+    });
 });

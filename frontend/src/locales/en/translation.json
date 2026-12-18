@@ -155,6 +155,7 @@
         "photos": "Photos",
         "orders": "Orders",
         "statistics": "Statistics",
+        "myorders": "My Orders",
         "favourites": "Favourites",
         "login": "Login",
         "logout": "Logout"

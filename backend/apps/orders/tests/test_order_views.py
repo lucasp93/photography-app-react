@@ -88,18 +88,30 @@ def test_create_order_idempotency_key_prevents_duplicates(api_client):
     assert Order.objects.filter(idempotency_key="idem-key-123").count() == 1
 
 
-def test_guest_checkout_with_photos_and_admin_only_order_management(
-    regular_user, admin_user
-):
+def test_guest_checkout_with_photos_and_order_permissions(user_factory):
     from rest_framework.test import APIClient
     from apps.albums.models import Album
     from apps.photos.models import Photo
 
+    logged_user = user_factory(
+        username="logged_buyer",
+        email="buyer@example.com",
+        role="user",
+    )
+    # Role-based admin even if is_staff was previously False in DB
+    role_admin = user_factory(
+        username="role_only_admin",
+        email="roleadmin@example.com",
+        role="admin",
+    )
+    type(role_admin).objects.filter(pk=role_admin.pk).update(is_staff=False)
+    role_admin.refresh_from_db()
+
     anon_client = APIClient()
     user_client = APIClient()
-    user_client.force_authenticate(user=regular_user)
+    user_client.force_authenticate(user=logged_user)
     adm_client = APIClient()
-    adm_client.force_authenticate(user=admin_user)
+    adm_client.force_authenticate(user=role_admin)
 
     album = Album.objects.create(name="Order Album", event="weddings", author="Jane")
     photo = Photo.objects.create(
@@ -110,21 +122,65 @@ def test_guest_checkout_with_photos_and_admin_only_order_management(
     )
 
     list_url = reverse("order-list")
-    payload = {
+    mine_url = reverse("order-mine")
+    guest_payload = {
         "client_name": "Guest Buyer",
         "client_email": "guest@example.com",
         "client_contact": "+33612345678",
         "price": 44,
         "photo_ids": [photo.id],
     }
+    user_payload = {
+        "client_name": "Logged User",
+        "client_email": "custom-delivery@example.com",
+        "client_contact": "+33612345678",
+        "price": 88,
+        "photo_ids": [photo.id],
+    }
 
-    create_resp = anon_client.post(list_url, payload, format="json")
-    assert create_resp.status_code == status.HTTP_201_CREATED
-    order = Order.objects.get(pk=create_resp.data["id"])
-    assert list(order.photos.values_list("id", flat=True)) == [photo.id]
+    # Guest, logged-in user, and admin can all create orders
+    guest_create = anon_client.post(list_url, guest_payload, format="json")
+    assert guest_create.status_code == status.HTTP_201_CREATED
+    guest_order = Order.objects.get(pk=guest_create.data["id"])
+    assert guest_order.user_id is None
+    assert list(guest_order.photos.values_list("id", flat=True)) == [photo.id]
 
-    detail_url = reverse("order-detail", kwargs={"pk": order.id})
+    user_create = user_client.post(list_url, user_payload, format="json")
+    assert user_create.status_code == status.HTTP_201_CREATED
+    user_order = Order.objects.get(pk=user_create.data["id"])
+    assert user_order.user_id == logged_user.id
+
+    # Non-logged user cannot list orders or call /mine/
     assert anon_client.get(list_url).status_code == status.HTTP_401_UNAUTHORIZED
-    assert user_client.get(list_url).status_code == status.HTTP_403_FORBIDDEN
-    assert user_client.delete(detail_url).status_code == status.HTTP_403_FORBIDDEN
-    assert adm_client.delete(detail_url).status_code == status.HTTP_204_NO_CONTENT
+    assert anon_client.get(mine_url).status_code == status.HTTP_401_UNAUTHORIZED
+
+    # Logged-in regular user lists ONLY their own orders (matched by user_id, even with different email)
+    user_list = user_client.get(list_url)
+    assert user_list.status_code == status.HTTP_200_OK
+    assert [o["id"] for o in user_list.data] == [user_order.id]
+
+    user_mine = user_client.get(mine_url)
+    assert user_mine.status_code == status.HTTP_200_OK
+    assert [o["id"] for o in user_mine.data] == [user_order.id]
+
+    # Logged-in regular user cannot edit or delete orders (even their own)
+    user_detail_url = reverse("order-detail", kwargs={"pk": user_order.id})
+    assert (
+        user_client.patch(user_detail_url, {"status": "confirmed"}, format="json").status_code
+        == status.HTTP_403_FORBIDDEN
+    )
+    assert user_client.delete(user_detail_url).status_code == status.HTTP_403_FORBIDDEN
+
+    # Admin user (role='admin') can list ALL orders, edit, and delete
+    admin_list = adm_client.get(list_url)
+    assert admin_list.status_code == status.HTTP_200_OK
+    assert {o["id"] for o in admin_list.data} == {guest_order.id, user_order.id}
+
+    admin_patch = adm_client.patch(
+        user_detail_url, {"status": "confirmed"}, format="json"
+    )
+    assert admin_patch.status_code == status.HTTP_200_OK
+    assert admin_patch.data["status"] == "confirmed"
+
+    guest_detail_url = reverse("order-detail", kwargs={"pk": guest_order.id})
+    assert adm_client.delete(guest_detail_url).status_code == status.HTTP_204_NO_CONTENT

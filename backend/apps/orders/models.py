@@ -1,5 +1,6 @@
 import uuid
 
+from django.conf import settings
 from django.core.validators import RegexValidator  # type:ignore
 from django.db import models  # type:ignore
 from phonenumber_field.modelfields import PhoneNumberField  # type:ignore
@@ -14,6 +15,13 @@ class Order(models.Model):
         ("delivered", "Delivered"),
     )
 
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="orders",
+    )
     order_number = models.CharField(
         max_length=200,
         unique=True,

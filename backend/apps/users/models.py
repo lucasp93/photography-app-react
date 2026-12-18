@@ -18,6 +18,11 @@ class User(AbstractUser):
     def __str__(self):
         return f"{self.username} ({self.role})"
 
+    def save(self, *args, **kwargs):
+        if self.role == "admin":
+            self.is_staff = True
+        super().save(*args, **kwargs)
+
     def to_dict(self):
         return {
             "id": self.id,

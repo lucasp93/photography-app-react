@@ -402,7 +402,7 @@ export const UserListPage: React.FC = () => {
                     </Row>
                 </Card.Header>
 
-                <Card.Body className="p-0">
+                <Card.Body className="p-0 px-2 py-2">
                     <Table responsive striped bordered hover className="mb-0 align-middle">
                         <thead className="table-dark">
                             <tr>

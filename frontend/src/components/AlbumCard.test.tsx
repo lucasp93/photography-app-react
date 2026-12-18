@@ -61,7 +61,7 @@ describe('AlbumCard Component', () => {
         expect(screen.getByText('Loading items...')).toBeInTheDocument();
     });
 
-    test('fetches featured photos for the album and renders album details', async () => {
+    test('fetches album photos when cover_photo_url is omitted and renders album details', async () => {
         mockedApiGet.mockResolvedValueOnce(mockFeaturedPhotos);
 
         render(<AlbumCard album={mockAlbum} />);
@@ -71,7 +71,7 @@ describe('AlbumCard Component', () => {
         });
 
         expect(mockedApiGet).toHaveBeenCalledWith(
-            `${ApiUrls.getPhotos}?album_id=${mockAlbum.id}&featured=true`
+            `${ApiUrls.getPhotos}?album_id=${mockAlbum.id}`
         );
         expect(screen.getByText('John Doe')).toBeInTheDocument();
 
@@ -79,7 +79,47 @@ describe('AlbumCard Component', () => {
         expect(img).toHaveAttribute('src', 'https://example.com/photo1.jpg');
     });
 
-    test('uses fallback image when no featured photos are returned', async () => {
+    test('renders cover_photo_url directly from album without extra API request', () => {
+        render(
+            <AlbumCard
+                album={{ ...mockAlbum, cover_photo_url: 'https://example.com/direct-cover.jpg' }}
+            />
+        );
+
+        expect(mockedApiGet).not.toHaveBeenCalled();
+        expect(screen.getByRole('img')).toHaveAttribute(
+            'src',
+            'https://example.com/direct-cover.jpg'
+        );
+    });
+
+    test('falls back to first photo in album when none is featured', async () => {
+        mockedApiGet.mockResolvedValueOnce([
+            {
+                ...mockFeaturedPhotos[0],
+                id: 201,
+                featured: false,
+                url: 'https://example.com/first-non-featured.jpg',
+            },
+            {
+                ...mockFeaturedPhotos[0],
+                id: 202,
+                featured: false,
+                url: 'https://example.com/second-non-featured.jpg',
+            },
+        ]);
+
+        render(<AlbumCard album={mockAlbum} />);
+
+        await waitFor(() => {
+            expect(screen.getByRole('img')).toHaveAttribute(
+                'src',
+                'https://example.com/first-non-featured.jpg'
+            );
+        });
+    });
+
+    test('uses fallback image when no photos are returned', async () => {
         mockedApiGet.mockResolvedValueOnce([]);
 
         render(<AlbumCard album={mockAlbum} />);

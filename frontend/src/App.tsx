@@ -16,7 +16,7 @@ export const App: React.FC = () => {
         <CartProvider>
           <MainHeader />
           <main className="flex w-full grow flex-col bg-gray-200">
-            <div className="mx-auto flex w-full max-w-384 grow flex-col px-3 py-6 sm:px-6">
+            <div className="mx-auto flex w-full max-w-7xl grow flex-col px-0 py-6 sm:px-6">
               <AppRoutes />
             </div>
           </main>

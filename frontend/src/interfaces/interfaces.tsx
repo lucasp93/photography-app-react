@@ -4,6 +4,7 @@ export interface Album {
     name: string;
     event: string;
     author: string;
+    cover_photo_url?: string | null;
 }
 
 export interface PhotoSummary {
@@ -41,6 +42,7 @@ export interface Photo extends PhotoSummary {
 
 export interface Order {
     id: string | number;
+    user?: number | string | null;
     order_number: string;
     client_name: string;
     client_contact: string;

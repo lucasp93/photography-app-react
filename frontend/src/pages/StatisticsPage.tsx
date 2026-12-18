@@ -261,7 +261,6 @@ export const StatisticsPage: React.FC = () => {
             <Spinner animation="border" />
         </div>
     );
-    console.log(topPhotosDataset)
     return (
         <div className="container-fluid py-4">
             <Typography variant="h4" className="mb-4">{t('statistics.title')}</Typography>

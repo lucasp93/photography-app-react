@@ -29,3 +29,47 @@ export const languageOptions = [
     { label: 'English', value: 'en' },
     { label: 'Spanish', value: 'es' }
 ]
+
+// navigation menu
+export const NavPages = [
+    {
+        labelKey: 'header.portfolio',
+        path: '/portfolio',
+        items: [
+            { labelKey: 'header.weddings', path: '/portfolio/weddings' },
+            { labelKey: 'header.birthday', path: '/portfolio/birthday' },
+            { labelKey: 'header.family', path: '/portfolio/family' },
+            { labelKey: 'header.business', path: '/portfolio/business' },
+            { labelKey: 'header.maternity', path: '/portfolio/maternity' },
+            { labelKey: 'header.newborn', path: '/portfolio/newborn' },
+        ]
+    },
+    {
+        labelKey: 'header.info',
+        path: '/info',
+        items: [
+            { labelKey: 'header.experience', path: '/info/experience' },
+            { labelKey: 'header.testimonials', path: '/info/testimonials' }
+        ]
+    },
+    { labelKey: 'header.aboutMe', path: '/about-me' },
+    { labelKey: 'header.contact', path: '/contact' }
+];
+
+// user hide nav menu
+export const HideNavMenu = [
+    '/login',
+    '/register',
+    '/forgot-password',
+    '/users',
+    '/orders',
+    //'/photos/create',
+    '/albums/edit',
+    //'/albums/create',
+    '/reset-password',
+    '/checkout',
+];
+
+export const AdminSettings = ['Users', 'Albums', 'Photos', 'Orders', 'Statistics', 'Login', 'Logout'];
+
+export const UserSettings = ['MyOrders', 'Favourites', 'Logout'];

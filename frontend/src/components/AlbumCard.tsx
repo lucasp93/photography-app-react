@@ -16,28 +16,36 @@ export interface AlbumCardProps {
     fetchFeaturedPhotos?: (albumId?: string | number) => Promise<Photo[]>;
 }
 
-const defaultFetchFeaturedPhotos = (albumId?: string | number): Promise<Photo[]> => {
-    const url = albumId ? `${ApiUrls.getPhotos}?album_id=${albumId}&featured=true` : ApiUrls.getPhotos;
+const FALLBACK_COVER_URL = 'https://picsum.photos/id/237/1200/800.jpg';
+
+const defaultFetchAlbumPhotos = (albumId?: string | number): Promise<Photo[]> => {
+    const url = albumId ? `${ApiUrls.getPhotos}?album_id=${albumId}` : ApiUrls.getPhotos;
     return api.apiGet<Photo[]>(url);
 };
 
 export const AlbumCard: React.FC<AlbumCardProps> = ({
     album = null,
     showLinks = true,
-    fetchFeaturedPhotos: fetchPhotosFn = defaultFetchFeaturedPhotos,
+    fetchFeaturedPhotos: fetchPhotosFn = defaultFetchAlbumPhotos,
 }) => {
     const { t } = useTranslation();
-    const [featured, setFeatured] = useState<Photo[]>([]);
-    const [loading, setLoading] = useState<boolean>(true);
+    const hasPrefetchedCover = Boolean(album && album.cover_photo_url !== undefined);
+    const [photos, setPhotos] = useState<Photo[]>([]);
+    const [loading, setLoading] = useState<boolean>(!hasPrefetchedCover);
     const [error, setError] = useState<string | null>(null);
     const navigate = useNavigate();
-    const fetchFeaturedPhotos = useCallback(async () => {
+
+    const fetchAlbumPhotos = useCallback(async () => {
+        if (hasPrefetchedCover) {
+            setLoading(false);
+            return;
+        }
         try {
             const data = await fetchPhotosFn(album?.id);
-            setFeatured(data);
+            setPhotos(data);
         } catch (err) {
             console.error(`Failed to fetch photos for album ${album?.id}`, err);
-            setFeatured([]);
+            setPhotos([]);
             if (err instanceof Error) {
                 setError(err.message);
             } else {
@@ -46,21 +54,27 @@ export const AlbumCard: React.FC<AlbumCardProps> = ({
         } finally {
             setLoading(false);
         }
-    }, [album?.id, fetchPhotosFn, t]);
+    }, [album?.id, fetchPhotosFn, hasPrefetchedCover, t]);
 
     const handleAlbumClick = () => {
         navigate(`/albums/${album?.id}/`);
     };
 
     useEffect(() => {
-        fetchFeaturedPhotos();
-    }, [fetchFeaturedPhotos]);
+        fetchAlbumPhotos();
+    }, [fetchAlbumPhotos]);
 
     if (loading) return <p>{t('items.loadingItems')}</p>
     if (error) return <Alert severity="error">Error: {error}</Alert>
+
+    const fallbackPhoto = photos.find((p) => p.featured) ?? photos[0];
+    const coverSrc =
+        (hasPrefetchedCover ? album?.cover_photo_url : fallbackPhoto?.url) ||
+        FALLBACK_COVER_URL;
+
     return (
         <Card border="secondary" bg="light" className="w-full max-w-72 hover:shadow-lg transition-shadow cursor-pointer" onClick={handleAlbumClick}>
-            <Card.Img variant="top" src={featured[0]?.url || 'https://picsum.photos/id/237/1200/800.jpg'} />
+            <Card.Img variant="top" src={coverSrc} />
             <Card.Body>
                 <Card.Title>{album?.name}</Card.Title>
                 <Card.Text>

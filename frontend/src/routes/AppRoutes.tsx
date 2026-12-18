@@ -13,12 +13,13 @@ import { AlbumListPage } from '../pages/AlbumListPage';
 import { UserListPage } from '../pages/UserListPage';
 import { PhotoListPage } from '../pages/PhotoListPage';
 import { ProtectedRoute } from '../routes/ProtectedRoute';
-import { OrderListPage } from '../pages/OrderListPage';
+import { OrderListPage } from '../pages/AdminOrderListPage';
 import { ResetPasswordRequestPage } from '../pages/ResetPasswordRequestPage';
 import { FavouritesPage } from '../pages/FavoritesPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
 import { StatisticsPage } from '../pages/StatisticsPage';
 import { AboutMe } from '../pages/AboutMe';
+import { UserOrderListPage } from '../pages/UserOrderListPage';
 
 function AppRoutes() {
     return (
@@ -39,15 +40,16 @@ function AppRoutes() {
             {/* Protected Routes Group */}
             {/* Unauthenticated users attempting to access any child route will be redirected to "/" */}
             <Route element={<ProtectedRoute redirectTo="/" />}>
-                <Route path='/albums' element={<AlbumListPage />} />
-                <Route path='/photos' element={<PhotoListPage />} />
-                <Route path='/users' element={<UserListPage />} />
-                <Route path='/orders' element={<OrderListPage />} />
+                <Route path='/my-orders' element={<UserOrderListPage />} />
+                <Route path='/admin/albums' element={<AlbumListPage />} />
+                <Route path='/admin/photos' element={<PhotoListPage />} />
+                <Route path='/admin/users' element={<UserListPage />} />
+                <Route path='/admin/orders' element={<OrderListPage />} />
                 <Route path='/albums/create/:event' element={<FormPage target={"album"} action={"create"} />} />
                 <Route path='/albums/edit/:id' element={<FormPage target={"album"} action={"update"} />} />
                 <Route path="/photos/create/:album_id" element={<FormPage target={"photo"} action={"create"} />} />
                 <Route path='/favourites' element={<FavouritesPage />} />
-                <Route path='/statistics' element={<StatisticsPage />} />
+                <Route path='/admin/statistics' element={<StatisticsPage />} />
             </Route>
         </Routes>
     )

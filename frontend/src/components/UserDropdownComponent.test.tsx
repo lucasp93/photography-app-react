@@ -75,11 +75,11 @@ describe('UserDropdownComponent', () => {
 
         fireEvent.click(screen.getByLabelText('Settings'));
         fireEvent.click(screen.getByText('Orders'));
-        expect(mockNavigate).toHaveBeenCalledWith('/orders');
+        expect(mockNavigate).toHaveBeenCalledWith('/admin/orders');
 
         fireEvent.click(screen.getByLabelText('Settings'));
         fireEvent.click(screen.getByText('Albums'));
-        expect(mockNavigate).toHaveBeenCalledWith('/albums');
+        expect(mockNavigate).toHaveBeenCalledWith('/admin/albums');
     });
 
     test('shows Favourites and Logout for regular user and navigates on click', () => {

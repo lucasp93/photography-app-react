@@ -14,35 +14,10 @@ import MenuItem from '@mui/material/MenuItem';
 import CameraIcon from '@mui/icons-material/Camera';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { UserDropdownComponent } from './UserDropdownComponent';
-
-// 1. FIXED DATA STRUCTURE: Items are now objects with labels and paths
-const pages = [
-    {
-        labelKey: 'header.portfolio',
-        path: '/portfolio',
-        items: [
-            { labelKey: 'header.weddings', path: '/portfolio/weddings' },
-            { labelKey: 'header.birthday', path: '/portfolio/birthday' },
-            { labelKey: 'header.family', path: '/portfolio/family' },
-            { labelKey: 'header.business', path: '/portfolio/business' },
-            { labelKey: 'header.maternity', path: '/portfolio/maternity' },
-            { labelKey: 'header.newborn', path: '/portfolio/newborn' },
-        ]
-    },
-    {
-        labelKey: 'header.info',
-        path: '/info',
-        items: [
-            { labelKey: 'header.experience', path: '/info/experience' },
-            { labelKey: 'header.testimonials', path: '/info/testimonials' }
-        ]
-    },
-    { labelKey: 'header.aboutMe', path: '/about-me' },
-    { labelKey: 'header.contact', path: '/contact' }
-];
+import { NavPages, HideNavMenu } from '../constants/app.constant';
 
 export interface NavMenuProps {
-    page: typeof pages[0];
+    page: typeof NavPages[0];
     activeMenuKey?: string | null;
     onActiveMenuChange?: React.Dispatch<React.SetStateAction<string | null>>;
 }
@@ -160,89 +135,77 @@ export const MainHeader: React.FC = () => {
     const handleCloseNavMenu = () => setAnchorElNav(null);
 
     const { pathname } = useLocation();
-
-    const hideNavMenu = [
-        '/login',
-        '/register',
-        '/forgot-password',
-        '/users',
-        '/orders',
-        '/photos/create',
-        '/albums/edit',
-        '/albums/create',
-        '/reset-password',
-        '/checkout',
-    ].some((prefix) => pathname.startsWith(prefix)) || pathname === '/albums' || pathname === '/photos';
+    const hideNavMenu = HideNavMenu.some((prefix) => pathname.startsWith(prefix)) || pathname === '/albums' || pathname === '/photos';
     return (
         <div className="w-full bg-gray-200 px-3 pt-2 sm:px-6 sm:pt-4">
             <div className="mx-auto max-w-7xl">
-                <AppBar position="static" sx={{ borderRadius: 2 }} className="rounded-lg! shadow-lg">
+                <AppBar position="static" sx={{ borderRadius: 2 }} className="rounded-lg!">
                     <Container maxWidth={false} sx={{ px: { xs: 1.5, sm: 3 } }}>
-                    <Toolbar disableGutters sx={{ justifyContent: 'space-between' }}>
-                        <IconButton
-                            sx={{ display: 'flex' }}
-                            size="medium"
-                            onClick={() => navigate('/')}
-                            color="inherit"
-                            title={t('header.home')}
-                        >
-                            <CameraIcon sx={{ mr: 1 }} />
-                        </IconButton>
-                        {!hideNavMenu && (
-                            <>
-                                <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
-                                    <IconButton size="large" onClick={handleOpenNavMenu} color="inherit"><MenuIcon /></IconButton>
-                                    <Menu anchorEl={anchorElNav} open={Boolean(anchorElNav)} onClose={handleCloseNavMenu} sx={{ display: { xs: 'block', md: 'none' } }}>
-                                        {pages.map((page) =>
-                                            page.items ? (
-                                                [
-                                                    <MenuItem key={page.labelKey} disabled>
-                                                        <Typography sx={{ fontWeight: 'bold' }}>{t(page.labelKey)}</Typography>
-                                                    </MenuItem>,
-                                                    ...page.items.map((item) => (
-                                                        <MenuItem
-                                                            key={item.labelKey}
-                                                            sx={{ pl: 4 }}
-                                                            onClick={() => {
-                                                                handleCloseNavMenu();
-                                                                navigate(item.path);
-                                                            }}
-                                                        >
-                                                            <Typography>{t(item.labelKey)}</Typography>
-                                                        </MenuItem>
-                                                    )),
-                                                ]
-                                            ) : (
-                                                <MenuItem
-                                                    key={page.labelKey}
-                                                    onClick={() => {
-                                                        handleCloseNavMenu();
-                                                        navigate(page.path);
-                                                    }}
-                                                >
-                                                    <Typography>{t(page.labelKey)}</Typography>
-                                                </MenuItem>
-                                            )
-                                        )}
-                                    </Menu>
-                                </Box>
+                        <Toolbar disableGutters sx={{ justifyContent: 'space-between' }}>
+                            <IconButton
+                                sx={{ display: 'flex' }}
+                                size="medium"
+                                onClick={() => navigate('/')}
+                                color="inherit"
+                                title={t('header.home')}
+                            >
+                                <CameraIcon sx={{ mr: 1 }} />
+                            </IconButton>
+                            {!hideNavMenu && (
+                                <>
+                                    <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
+                                        <IconButton size="large" onClick={handleOpenNavMenu} color="inherit"><MenuIcon /></IconButton>
+                                        <Menu anchorEl={anchorElNav} open={Boolean(anchorElNav)} onClose={handleCloseNavMenu} sx={{ display: { xs: 'block', md: 'none' } }}>
+                                            {NavPages.map((page) =>
+                                                page.items ? (
+                                                    [
+                                                        <MenuItem key={page.labelKey} disabled>
+                                                            <Typography sx={{ fontWeight: 'bold' }}>{t(page.labelKey)}</Typography>
+                                                        </MenuItem>,
+                                                        ...page.items.map((item) => (
+                                                            <MenuItem
+                                                                key={item.labelKey}
+                                                                sx={{ pl: 4 }}
+                                                                onClick={() => {
+                                                                    handleCloseNavMenu();
+                                                                    navigate(item.path);
+                                                                }}
+                                                            >
+                                                                <Typography>{t(item.labelKey)}</Typography>
+                                                            </MenuItem>
+                                                        )),
+                                                    ]
+                                                ) : (
+                                                    <MenuItem
+                                                        key={page.labelKey}
+                                                        onClick={() => {
+                                                            handleCloseNavMenu();
+                                                            navigate(page.path);
+                                                        }}
+                                                    >
+                                                        <Typography>{t(page.labelKey)}</Typography>
+                                                    </MenuItem>
+                                                )
+                                            )}
+                                        </Menu>
+                                    </Box>
 
-                                <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
-                                    {pages.map((page) => (
-                                        <NavMenu
-                                            key={page.labelKey}
-                                            page={page}
-                                            activeMenuKey={activeDesktopMenu}
-                                            onActiveMenuChange={setActiveDesktopMenu}
-                                        />
-                                    ))}
-                                </Box>
-                            </>
-                        )}
-                        <Box sx={{ flexGrow: 0 }}>
-                            <UserDropdownComponent />
-                        </Box>
-                    </Toolbar>
+                                    <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
+                                        {NavPages.map((page) => (
+                                            <NavMenu
+                                                key={page.labelKey}
+                                                page={page}
+                                                activeMenuKey={activeDesktopMenu}
+                                                onActiveMenuChange={setActiveDesktopMenu}
+                                            />
+                                        ))}
+                                    </Box>
+                                </>
+                            )}
+                            <Box sx={{ flexGrow: 0 }}>
+                                <UserDropdownComponent />
+                            </Box>
+                        </Toolbar>
                     </Container>
                 </AppBar>
             </div>

@@ -4,6 +4,7 @@ import type { Photo } from '../interfaces/interfaces';
 import { getUserFavoritePhotos } from '../services/photoService';
 //import { useAuth } from '../context/AuthContext';
 import { PhotoCard } from '../components/PhotoCard';
+import { PhotoLightboxModal } from '../components/PhotoLightboxModal';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Alert from '@mui/material/Alert';
@@ -14,6 +15,7 @@ export const FavouritesPage: React.FC = () => {
     const [error, setError] = useState<string | null>(null);
     //const [loading, setLoading] = useState<boolean>(false);
     const [favoritePhotos, setFavoritePhotos] = useState<Photo[]>([]);
+    const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
     //const { user } = useAuth();
     const { t } = useTranslation()
 
@@ -41,7 +43,10 @@ export const FavouritesPage: React.FC = () => {
     const handleFavoriteChange = (photoId: number, newStatus: boolean) => {
         if (!newStatus) {
             // If user unfavorited the photo, filter it out of the list
-            setFavoritePhotos((prevPhotos) => prevPhotos.filter((p) => p.id !== photoId));
+            setFavoritePhotos((prevPhotos) =>
+                prevPhotos.filter((p) => Number(p.id) !== Number(photoId))
+            );
+            setSelectedPhotoIndex(null);
         }
     }
 
@@ -53,7 +58,7 @@ export const FavouritesPage: React.FC = () => {
             <div className="flex flex-col items-center justify-center flex-1 px-4 pt-5 pb-5">
                 {favoritePhotos && favoritePhotos.length > 0 ?
                     <Row xs={1} sm={2} lg={3} xl={4} className="g-4 justify-content-center w-100">
-                        {favoritePhotos.map((photo) => (
+                        {favoritePhotos.map((photo, index) => (
                             <Col key={photo.id} className="flex justify-center">
                                 <PhotoCard
                                     key={photo.id}
@@ -61,6 +66,7 @@ export const FavouritesPage: React.FC = () => {
                                     isFavorited={photo.is_favorited ? true : false}
                                     showAlbum={true}
                                     showLinks={true}
+                                    onPhotoClick={() => setSelectedPhotoIndex(index)}
                                     onFavoriteChange={handleFavoriteChange} />
                             </Col>
                         ))}
@@ -69,6 +75,14 @@ export const FavouritesPage: React.FC = () => {
                         <span>{t('items.noPhotosFound')}</span>
                     </Alert>}
             </div>
+
+            <PhotoLightboxModal
+                photos={favoritePhotos}
+                selectedIndex={selectedPhotoIndex}
+                onClose={() => setSelectedPhotoIndex(null)}
+                onIndexChange={setSelectedPhotoIndex}
+                showAlbum={true}
+            />
         </div>
     )
 }

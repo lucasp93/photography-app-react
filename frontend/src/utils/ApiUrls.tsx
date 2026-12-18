@@ -16,6 +16,7 @@ export const ApiUrls = {
     // Order
     createOrder: '/api/orders/',
     getOrders: '/api/orders/',
+    getUserOrders: '/api/orders/mine/',
     getOrderById: '/api/orders/:id',
     updateOrder: '/api/orders/:id/',
     deleteOrder: '/api/orders',
