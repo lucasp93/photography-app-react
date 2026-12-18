@@ -1,6 +1,9 @@
 import React from 'react';
 import { Card, ListGroup } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
+import WavingHandIcon from '@mui/icons-material/WavingHand';
+import PhotoCameraIcon from '@mui/icons-material/PhotoCamera';
+import PhotoLibraryIcon from '@mui/icons-material/PhotoLibrary';
 
 interface ExperienceItem {
     title: string;
@@ -9,12 +12,19 @@ interface ExperienceItem {
 
 interface ExperienceCard {
     header: string;
+    icon: string;
     items: ExperienceItem[];
 }
 
 export const ExperiencePage: React.FC = () => {
     const { t } = useTranslation();
     const cards = t('experience.cards', { returnObjects: true }) as ExperienceCard[];
+
+    const iconMapping = {
+        "WavingHandIcon": <WavingHandIcon />,
+        "PhotoCameraIcon": <PhotoCameraIcon />,
+        "PhotoLibraryIcon": <PhotoLibraryIcon />
+    }
 
     return (
         <div className="flex flex-col items-center flex-1 w-full py-6">
@@ -24,7 +34,7 @@ export const ExperiencePage: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 mb-4 px-4 w-full max-w-7xl">
                 {cards.map((card, cardIndex) => (
                     <Card key={cardIndex} border="secondary">
-                        <Card.Header>{card.header}</Card.Header>
+                        <Card.Header>{iconMapping[card.icon]} {card.header}</Card.Header>
                         <Card.Body>
                             <ListGroup>
                                 {card.items.map((item, itemIndex) => (

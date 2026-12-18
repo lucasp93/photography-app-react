@@ -71,7 +71,7 @@ export const LoginPage: React.FC = () => {
 
                     <div className="w-full max-w-lg mx-auto">
                         {/* Form Section */}
-                        <div className="flex flex-col items-center justify-center bg-neutral-200/50 p-6 sm:p-8 rounded-2xl border border-neutral-800">
+                        <div className="flex flex-col items-center justify-center bg-neutral-300/50 p-6 sm:p-8 rounded-2xl border border-neutral-800">
                             {isSubmitted ? (
                                 <div className="h-full flex flex-col items-center justify-center text-center py-12">
                                     <CheckCircle2 className="w-16 h-16 text-emerald-500 mb-4 animate-bounce" />

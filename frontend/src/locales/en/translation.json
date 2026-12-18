@@ -250,6 +250,7 @@
         "cards": [
             {
                 "header": "The journey from start to gallery",
+                "icon": "WavingHandIcon",
                 "items": [
                     {
                         "title": "Consultation & Vision",
@@ -267,6 +268,7 @@
             },
             {
                 "header": "What Working Together Feels Like",
+                "icon": "PhotoCameraIcon",
                 "items": [
                     {
                         "title": "Planning Your Story",
@@ -284,6 +286,7 @@
             },
             {
                 "header": "Our Production Process",
+                "icon": "PhotoLibraryIcon",
                 "items": [
                     {
                         "title": "Strategy & Shot Lists",

@@ -25,7 +25,7 @@ export const HomePage = () => {
     }, [fetchPhotos]);
 
     return (
-        <div className="flex flex-1 flex-col items-center justify-center w-full px-3 sm:px-6 py-4 sm:py-6 bg-neutral-200 border rounded-lg shadow-lg">
+        <div className="flex flex-1 flex-col items-center justify-center w-full px-3 sm:px-6 py-4 sm:py-6">
             <div className="w-full max-w-7xl min-w-0 px-2 sm:px-4 py-4 sm:py-8 mx-auto">
                 <PhotoCarousel
                     photos={photos}
