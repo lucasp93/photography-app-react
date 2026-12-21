@@ -1,12 +1,12 @@
-from rest_framework.decorators import permission_classes
 from django.shortcuts import get_object_or_404
 from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework.response import Response
-from rest_framework.decorators import action
 from rest_framework import status, viewsets
-from rest_framework.filters import SearchFilter, OrderingFilter
-from rest_framework.permissions import IsAuthenticated, AllowAny
+from rest_framework.filters import OrderingFilter, SearchFilter
+from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
+from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.response import Response
 from rest_framework.views import APIView
+
 from ..photos.models import Photo
 from ..photos.serializers import PhotoSerializer
 
@@ -17,6 +17,7 @@ class PhotoViewSet(viewsets.ModelViewSet):
     """
 
     permission_classes = [IsAuthenticated]
+    parser_classes = [MultiPartParser, FormParser, JSONParser]
 
     queryset = (
         Photo.objects.select_related("album").prefetch_related("orders").order_by("id")
@@ -30,7 +31,7 @@ class PhotoViewSet(viewsets.ModelViewSet):
 
     def get_permissions(self):
         """
-        Instiated and returns the list of permissions that this view requires.
+        Instantiates and returns the list of permissions that this view requires.
         """
         # Actions list and retrieve are public
         if self.action in ["list", "retrieve"]:
@@ -65,8 +66,12 @@ class FeaturedPhotosView(APIView):
     permission_classes = [AllowAny]
 
     def get(self, request):
-        queryset = Photo.objects.all().order_by("id")
-        queryset = queryset.filter(featured=True)
+        queryset = (
+            Photo.objects.select_related("album")
+            .prefetch_related("orders")
+            .filter(featured=True)
+            .order_by("id")
+        )
         serializer = PhotoSerializer(queryset, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
 

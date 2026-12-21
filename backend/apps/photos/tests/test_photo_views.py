@@ -157,3 +157,79 @@ def test_user_favorite_photos_returns_only_current_user_favorites(
     assert resp.status_code == status.HTTP_200_OK
     assert [item["name"] for item in resp.data] == ["My Favorite"]
 
+
+def test_create_photo_by_uploading_image_file_to_gcs(jwt_auth_client, settings):
+    from io import BytesIO
+    from unittest.mock import MagicMock, patch
+    from django.core.files.uploadedfile import SimpleUploadedFile
+    from PIL import Image
+
+    settings.GCS_BUCKET_NAME = "photography-app-bucket"
+    album = Album.objects.create(
+        name="Upload Album",
+        event="weddings",
+        author="Jane Doe",
+    )
+
+    buffer = BytesIO()
+    # Create an oversized 3000x1800 PNG to verify automatic resize + WebP compression
+    Image.new("RGB", (3000, 1800), color=(120, 160, 200)).save(buffer, format="PNG")
+    uploaded = SimpleUploadedFile(
+        "sunset.png",
+        buffer.getvalue(),
+        content_type="image/png",
+    )
+
+    captured = {}
+
+    def fake_upload_from_file(file_obj, content_type=None):
+        captured["bytes"] = file_obj.read()
+        captured["content_type"] = content_type
+
+    with patch("apps.photos.storage.storage.Client") as mock_storage_cls:
+        mock_blob = MagicMock()
+        mock_blob.upload_from_file.side_effect = fake_upload_from_file
+        mock_bucket = MagicMock()
+        mock_bucket.blob.return_value = mock_blob
+        mock_storage_cls.return_value.bucket.return_value = mock_bucket
+
+        response = jwt_auth_client.post(
+            reverse("photo-list"),
+            {
+                "name": "Uploaded Sunset",
+                "author": "Jane Doe",
+                "featured": "true",
+                "album": album.id,
+                "image": uploaded,
+            },
+            format="multipart",
+        )
+
+    assert response.status_code == status.HTTP_201_CREATED, response.data
+    photo = Photo.objects.get(name="Uploaded Sunset")
+    assert photo.featured is True
+    assert photo.url.startswith(
+        f"https://storage.googleapis.com/photography-app-bucket/photos/album_{album.id}/"
+    )
+    assert photo.url.endswith(".webp")
+    assert captured["content_type"] == "image/webp"
+
+    with Image.open(BytesIO(captured["bytes"])) as saved_img:
+        assert saved_img.format == "WEBP"
+        assert saved_img.size == (2400, 1440)
+
+
+def test_create_photo_rejects_when_both_url_and_image_missing(jwt_auth_client):
+    album = Album.objects.create(
+        name="Missing Source Album",
+        event="family",
+        author="Jane Doe",
+    )
+    response = jwt_auth_client.post(
+        reverse("photo-list"),
+        {"name": "No Source", "author": "Jane Doe", "album": album.id},
+        format="json",
+    )
+    assert response.status_code == status.HTTP_400_BAD_REQUEST
+    assert "url" in response.data
+

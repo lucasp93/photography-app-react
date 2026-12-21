@@ -81,3 +81,17 @@ def test_chat_rate_limit_throttles_after_twenty_requests(mock_client_cls, api_cl
 
     throttled = api_client.post(url, {"message": "Ping 21"}, format="json")
     assert throttled.status_code == status.HTTP_429_TOO_MANY_REQUESTS
+
+
+def test_build_system_prompt_formats_albums_as_named_markdown_links():
+    from apps.albums.models import Album
+    from apps.chatbot.views import build_system_prompt
+
+    album = Album.objects.create(name="Golden Hour", event="weddings", author="Jane")
+    prompt = build_system_prompt()
+
+    assert f"[Golden Hour](/albums/{album.id})" in prompt
+    assert 'NEVER show raw paths like "/albums/18"' in prompt
+    assert "hello@test.com" in prompt
+    assert "+1 (555) 234-5678" in prompt
+    assert "123 Creative Studio Way, New York, NY 10001" in prompt

@@ -214,5 +214,54 @@ describe('PhotoForm Component', () => {
         });
 
         expect(mockNavigate).not.toHaveBeenCalled();
+        expect(screen.getByRole('alert')).toHaveTextContent('Photo creation failed');
+    });
+
+    test('switches between Image URL and Upload File and submits FormData when uploading a file', async () => {
+        mockedApiGet.mockResolvedValueOnce(mockAlbum);
+        mockedApiPost.mockResolvedValueOnce({ id: 99 });
+
+        const { container } = render(<PhotoForm action="create" />);
+
+        await waitFor(() => {
+            expect(screen.getByPlaceholderText('Enter album')).toHaveValue('Autumn Portraits');
+        });
+
+        // Switch toggle to Upload File
+        fireEvent.click(screen.getByRole('button', { name: 'Upload File' }));
+        expect(screen.queryByPlaceholderText('Enter url')).not.toBeInTheDocument();
+
+        // Verify toggling back to Image URL works cleanly
+        fireEvent.click(screen.getByRole('button', { name: 'Image URL' }));
+        expect(screen.getByPlaceholderText('Enter url')).toBeInTheDocument();
+
+        // Switch back to Upload File and attach a file
+        fireEvent.click(screen.getByRole('button', { name: 'Upload File' }));
+        const fileInput = container.querySelector('input[type="file"][name="image"]') as HTMLInputElement;
+        expect(fileInput).toBeInTheDocument();
+
+        const sampleFile = new File(['image-bytes'], 'portrait.jpg', { type: 'image/jpeg' });
+        fireEvent.change(fileInput, { target: { files: [sampleFile] } });
+
+        fireEvent.change(screen.getByPlaceholderText('Enter name'), {
+            target: { value: 'Device Upload Shot' },
+        });
+
+        fireEvent.submit(screen.getByRole('button', { name: 'Submit' }).closest('form')!);
+
+        await waitFor(() => {
+            expect(mockedApiPost).toHaveBeenCalledTimes(1);
+        });
+
+        const [calledUrl, calledBody] = mockedApiPost.mock.calls[0];
+        expect(calledUrl).toBe(ApiUrls.createPhoto);
+        expect(calledBody).toBeInstanceOf(FormData);
+        const fd = calledBody as FormData;
+        expect(fd.get('name')).toBe('Device Upload Shot');
+        expect(fd.get('author')).toBe('Jane Doe');
+        expect(fd.get('album')).toBe('5');
+        expect(fd.get('featured')).toBe('false');
+        expect(fd.get('image')).toBe(sampleFile);
+        expect(mockNavigate).toHaveBeenCalledWith('/albums/5');
     });
 });

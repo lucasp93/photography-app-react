@@ -73,7 +73,10 @@
             "enterName": "Ingresa el nombre",
             "enterAuthor": "Ingresa el autor",
             "enterAlbum": "Ingresa el álbum",
-            "enterUrl": "Ingresa la url"
+            "enterUrl": "Ingresa la url",
+            "imageSourceUrl": "URL de imagen",
+            "imageSourceFile": "Subir archivo",
+            "fileTooLarge": "La imagen debe pesar 20 MB o menos."
         },
         "table": {
             "name": "Nombre",

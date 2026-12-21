@@ -116,10 +116,13 @@ export async function apiPost<T = any>(
   body: any,
   extraHeaders?: Record<string, string>,
 ): Promise<T> {
+  const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
   const res = await authFetch(path, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...extraHeaders },
-    body: JSON.stringify(body),
+    headers: isFormData
+      ? { ...extraHeaders }
+      : { 'Content-Type': 'application/json', ...extraHeaders },
+    body: isFormData ? body : JSON.stringify(body),
   });
 
   if (!res.ok) throw new Error(`Request failed: ${res.status}`);
@@ -128,10 +131,11 @@ export async function apiPost<T = any>(
 }
 
 export async function apiPut<T = any>(path: string, body: any): Promise<T> {
+  const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
   const res = await authFetch(path, {
     method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
+    headers: isFormData ? undefined : { 'Content-Type': 'application/json' },
+    body: isFormData ? body : JSON.stringify(body),
   });
 
   if (!res.ok) throw new Error(`Request failed: ${res.status}`);
