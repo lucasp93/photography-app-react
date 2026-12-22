@@ -119,6 +119,22 @@ The API will be available at `http://127.0.0.1:8000`.
 
 ---
 
+## API Documentation (Swagger / OpenAPI)
+
+Interactive API documentation is generated with **`drf-spectacular`** and available while the backend is running:
+
+- **Swagger UI:** `http://127.0.0.1:8000/api/docs/`
+- **ReDoc:** `http://127.0.0.1:8000/api/redoc/`
+- **OpenAPI Schema (YAML/JSON):** `http://127.0.0.1:8000/api/schema/`
+
+To validate the schema from the command line:
+
+```bash
+uv run python manage.py spectacular --validate
+```
+
+---
+
 ## API Endpoints
 
 All endpoints are prefixed with `/api/`:

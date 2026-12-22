@@ -70,6 +70,6 @@ export const HideNavMenu = [
     '/checkout',
 ];
 
-export const AdminSettings = ['Users', 'Albums', 'Photos', 'Orders', 'Statistics', 'Login', 'Logout'];
+export const AdminSettings = ['Users', 'Albums', 'Photos', 'Orders', 'Discounts', 'Announcements', 'Statistics', 'Login', 'Logout'];
 
 export const UserSettings = ['MyOrders', 'Favourites', 'Logout'];

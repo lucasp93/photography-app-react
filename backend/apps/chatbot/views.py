@@ -1,6 +1,8 @@
 import os
+from drf_spectacular.utils import extend_schema, inline_serializer
 from google import genai
 from google.genai import errors, types
+from rest_framework import serializers as drf_serializers
 from rest_framework import status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
@@ -75,6 +77,31 @@ PRINT SIZES & PRICING:
 """
 
 
+@extend_schema(
+    tags=["Chatbot"],
+    summary="Send a message to the AI assistant",
+    description="Public rate-limited endpoint (20/minute) powered by Gemini.",
+    request=inline_serializer(
+        name="ChatRequest",
+        fields={
+            "message": drf_serializers.CharField(),
+            "history": drf_serializers.ListField(
+                child=drf_serializers.DictField(),
+                required=False,
+            ),
+        },
+    ),
+    responses={
+        200: inline_serializer(
+            name="ChatResponse",
+            fields={"reply": drf_serializers.CharField()},
+        ),
+        400: None,
+        429: None,
+        502: None,
+        503: None,
+    },
+)
 class ChatView(APIView):
     permission_classes = [AllowAny]
     throttle_classes = [ScopedRateThrottle]

@@ -28,6 +28,10 @@ const CartTestHarness = () => {
         items,
         itemCount,
         totalPrice,
+        discountAmount,
+        finalPrice,
+        applyDiscount,
+        removeDiscount,
         addItem,
         removeItem,
         updateQuantity,
@@ -39,6 +43,8 @@ const CartTestHarness = () => {
         <div>
             <span data-testid="count">{itemCount}</span>
             <span data-testid="total">{totalPrice}</span>
+            <span data-testid="discount">{discountAmount}</span>
+            <span data-testid="final">{finalPrice}</span>
             <span data-testid="items">{JSON.stringify(items)}</span>
             <button onClick={() => addItem(mockPhotoA, '15x20', 22)}>Add A 15x20</button>
             <button onClick={() => addItem(mockPhotoA, '20x30', 26)}>Add A 20x30</button>
@@ -47,6 +53,10 @@ const CartTestHarness = () => {
             <button onClick={() => updateQuantity(1, '15x20', 0)}>Set A Qty 0</button>
             <button onClick={() => updateSize(1, 'A4', 24)}>Resize A to A4</button>
             <button onClick={() => removeItem(2, '15x20')}>Remove B</button>
+            <button onClick={() => applyDiscount({ id: 1, code: 'SAVE30', percentage: 30 })}>
+                Apply 30%
+            </button>
+            <button onClick={() => removeDiscount()}>Remove Discount</button>
             <button onClick={() => clearCart()}>Clear</button>
         </div>
     );
@@ -117,5 +127,26 @@ describe('CartContext', () => {
         fireEvent.click(screen.getByText('Clear'));
         expect(screen.getByTestId('count')).toHaveTextContent('0');
         expect(screen.getByTestId('total')).toHaveTextContent('0');
+    });
+
+    test('applies percentage discount, calculates finalPrice, and clears discount', () => {
+        render(
+            <CartProvider>
+                <CartTestHarness />
+            </CartProvider>
+        );
+
+        fireEvent.click(screen.getByText('Add A 15x20'));
+        fireEvent.click(screen.getByText('Set A Qty 3'));
+        // Subtotal = 66, 30% discount = 19.8, finalPrice = 46.2
+        fireEvent.click(screen.getByText('Apply 30%'));
+
+        expect(screen.getByTestId('total')).toHaveTextContent('66');
+        expect(screen.getByTestId('discount')).toHaveTextContent('19.8');
+        expect(screen.getByTestId('final')).toHaveTextContent('46.2');
+
+        fireEvent.click(screen.getByText('Remove Discount'));
+        expect(screen.getByTestId('discount')).toHaveTextContent('0');
+        expect(screen.getByTestId('final')).toHaveTextContent('66');
     });
 });

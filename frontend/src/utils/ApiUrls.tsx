@@ -20,6 +20,16 @@ export const ApiUrls = {
     getOrderById: '/api/orders/:id',
     updateOrder: '/api/orders/:id/',
     deleteOrder: '/api/orders',
+    // Announcements
+    announcements: '/api/announcements/',
+    updateAnnouncement: '/api/announcements/:id/',
+    deleteAnnouncement: '/api/announcements',
+    // Discounts
+    discounts: '/api/discounts/',
+    updateDiscount: '/api/discounts/:id/',
+    deleteDiscount: '/api/discounts',
+    validateDiscount: '/api/discounts/validate/',
+    sendDiscountEmail: '/api/discounts/send-email/',
     // User
     createUser: '/api/users/',
     getUsers: '/api/users/',

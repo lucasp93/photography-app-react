@@ -1,5 +1,7 @@
 from django.shortcuts import get_object_or_404
 from django_filters.rest_framework import DjangoFilterBackend
+from drf_spectacular.utils import extend_schema, inline_serializer
+from rest_framework import serializers as drf_serializers
 from rest_framework import status, viewsets
 from rest_framework.filters import OrderingFilter, SearchFilter
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
@@ -11,6 +13,7 @@ from ..photos.models import Photo
 from ..photos.serializers import PhotoSerializer
 
 
+@extend_schema(tags=["Photos"])
 class PhotoViewSet(viewsets.ModelViewSet):
     """
     Standard CRUD actions for Photos
@@ -42,6 +45,22 @@ class PhotoViewSet(viewsets.ModelViewSet):
         return [permission() for permission in permission_classes]
 
 
+@extend_schema(
+    tags=["Photos"],
+    summary="Toggle favorite status for a photo",
+    description="Adds or removes the authenticated user from the photo's favorites.",
+    request=None,
+    responses={
+        200: inline_serializer(
+            name="ToggleFavoriteResponse",
+            fields={
+                "id": drf_serializers.IntegerField(),
+                "is_favorited": drf_serializers.BooleanField(),
+            },
+        ),
+        404: None,
+    },
+)
 class ToggleFavoriteView(APIView):
     permission_classes = [IsAuthenticated]
 
@@ -62,6 +81,12 @@ class ToggleFavoriteView(APIView):
         )
 
 
+@extend_schema(
+    tags=["Photos"],
+    summary="List featured photos",
+    description="Public endpoint returning all photos marked as featured.",
+    responses={200: PhotoSerializer(many=True)},
+)
 class FeaturedPhotosView(APIView):
     permission_classes = [AllowAny]
 
@@ -76,6 +101,12 @@ class FeaturedPhotosView(APIView):
         return Response(serializer.data, status=status.HTTP_200_OK)
 
 
+@extend_schema(
+    tags=["Photos"],
+    summary="List current user's favorite photos",
+    description="Returns all photos favorited by the authenticated user.",
+    responses={200: PhotoSerializer(many=True)},
+)
 class UserFavoritePhotosView(APIView):
     permission_classes = [IsAuthenticated]
 

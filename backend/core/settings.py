@@ -50,8 +50,11 @@ INSTALLED_APPS = [
     "rest_framework",
     "corsheaders",
     "rest_framework_simplejwt",
+    "drf_spectacular",
     "apps.users",
     "apps.albums",
+    "apps.announcements",
+    "apps.discounts",
     "apps.orders",
     "apps.photos",
     # 'anymail',
@@ -66,6 +69,14 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "chat": "20/minute",
     },
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Photography App API",
+    "DESCRIPTION": "API documentation for the Photography Portfolio & Print Shop.",
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
 }
 
 # SimpleJWT custom settings

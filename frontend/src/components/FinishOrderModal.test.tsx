@@ -248,5 +248,44 @@ describe('FinishOrderModal Component', () => {
         expect(mockClearCart).not.toHaveBeenCalled();
         expect(mockNavigate).not.toHaveBeenCalled();
     });
+
+    test('shows discount amount without code in summary and sends discount_code in payload', async () => {
+        mockedUseCart.mockReturnValue({
+            items: mockCartItems,
+            totalPrice: 200,
+            appliedDiscount: { id: 3, code: 'SECRET30', percentage: 30 },
+            discountAmount: 60,
+            finalPrice: 140,
+            clearCart: mockClearCart,
+        } as unknown as ReturnType<typeof useCart>);
+        mockedApiPost.mockResolvedValueOnce(mockOrder);
+
+        render(<FinishOrderModal />);
+        fireEvent.click(screen.getByRole('button', { name: 'Finish Order' }));
+
+        expect(screen.getByText('- $ 60.00')).toBeInTheDocument();
+        expect(screen.getByText('Total Price: $ 140.00')).toBeInTheDocument();
+        expect(screen.queryByText(/SECRET30/)).not.toBeInTheDocument();
+
+        fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'test' } });
+        fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'test@test.com' } });
+        fireEvent.change(screen.getByLabelText('Contact'), { target: { value: '+33612345678' } });
+        fireEvent.click(screen.getByRole('button', { name: 'Complete Order' }));
+
+        await waitFor(() => {
+            expect(mockedApiPost).toHaveBeenCalledWith(
+                ApiUrls.createOrder,
+                {
+                    client_name: 'test',
+                    client_email: 'test@test.com',
+                    client_contact: '+33612345678',
+                    photo_ids: [101],
+                    price: 140,
+                    discount_code: 'SECRET30',
+                },
+                { 'Idempotency-Key': expect.any(String) }
+            );
+        });
+    });
 });
 

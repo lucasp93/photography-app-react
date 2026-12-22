@@ -22,6 +22,13 @@ class Order(models.Model):
         blank=True,
         related_name="orders",
     )
+    discount = models.ForeignKey(
+        "discounts.Discount",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="orders",
+    )
     order_number = models.CharField(
         max_length=200,
         unique=True,

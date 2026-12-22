@@ -52,6 +52,7 @@ export interface CreateOrderPayload {
     client_contact: string;
     photo_ids: (string | number)[];
     price: number;
+    discount_code?: string;
 }
 
 const createIdempotencyKey = (): string =>
@@ -72,7 +73,15 @@ export const FinishOrderModal: React.FC<{
     const idempotencyKeyRef = useRef<string>(createIdempotencyKey());
     const handleOpen = () => { setOpen(true) };
     const handleClose = () => { setOpen(false) };
-    const { items, totalPrice, clearCart } = useCart();
+    const {
+        items,
+        totalPrice,
+        appliedDiscount = null,
+        discountAmount = 0,
+        finalPrice,
+        clearCart,
+    } = useCart();
+    const effectiveFinalPrice = finalPrice ?? totalPrice;
     const { t } = useTranslation();
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -129,13 +138,14 @@ export const FinishOrderModal: React.FC<{
             return; // Stop submission if invalid
         }
 
-        const newOrder = {
+        const newOrder: CreateOrderPayload = {
             client_name: formData.clientName,
             client_email: formData.clientEmail,
             client_contact: formData.clientContact,
-            photo_ids: items.map((items) => items.photo.id),
-            price: totalPrice,
-        }
+            photo_ids: items.map((item) => item.photo.id),
+            price: effectiveFinalPrice,
+            ...(appliedDiscount?.code ? { discount_code: appliedDiscount.code } : {}),
+        };
 
         try {
             // Create order
@@ -219,8 +229,20 @@ export const FinishOrderModal: React.FC<{
                                         {t('cart.finishOrderModal.invalidContact')}
                                     </Form.Control.Feedback>
                                 </Form.Group>
+                                {discountAmount > 0 ? (
+                                    <div className="mt-2 flex flex-col gap-0.5 text-sm">
+                                        <div className="flex justify-between text-neutral-600">
+                                            <span>{t('cart.subtotal')}</span>
+                                            <span>$ {totalPrice.toFixed(2)}</span>
+                                        </div>
+                                        <div className="flex justify-between text-emerald-700">
+                                            <span>{t('cart.discount')}</span>
+                                            <span>- $ {discountAmount.toFixed(2)}</span>
+                                        </div>
+                                    </div>
+                                ) : null}
                                 <Typography variant="body1" sx={{ marginTop: '10px' }}>
-                                    {t('cart.finishOrderModal.totalPrice')} $ {totalPrice.toFixed(2)}
+                                    {t('cart.finishOrderModal.totalPrice')} $ {effectiveFinalPrice.toFixed(2)}
                                 </Typography>
                                 <div className="flex flex-col items-center justify-center gap-2">
                                     <Button

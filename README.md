@@ -160,7 +160,7 @@ cd backend
 uv run celery -A core worker -l info
 ```
 
-The backend API will be available at `http://127.0.0.1:8000`.
+The backend API will be available at `http://127.0.0.1:8000` (Swagger UI at `http://127.0.0.1:8000/api/docs/`, ReDoc at `http://127.0.0.1:8000/api/redoc/`, OpenAPI schema at `http://127.0.0.1:8000/api/schema/`).
 
 ### 6) Configure & Start the Frontend
 

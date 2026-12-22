@@ -20,7 +20,7 @@ export const ExperiencePage: React.FC = () => {
     const { t } = useTranslation();
     const cards = t('experience.cards', { returnObjects: true }) as ExperienceCard[];
 
-    const iconMapping = {
+    const iconMapping: Record<string, React.ReactNode> = {
         "WavingHandIcon": <WavingHandIcon />,
         "PhotoCameraIcon": <PhotoCameraIcon />,
         "PhotoLibraryIcon": <PhotoLibraryIcon />

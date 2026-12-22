@@ -1,4 +1,5 @@
 from django.db.models import Prefetch
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import viewsets
 from rest_framework.filters import OrderingFilter, SearchFilter
 from ..albums.models import Album
@@ -7,6 +8,13 @@ from ..photos.models import Photo
 from rest_framework.permissions import IsAuthenticated, AllowAny
 
 
+@extend_schema(
+    tags=["Albums"],
+    parameters=[
+        OpenApiParameter("event", str, description="Filter albums by event category."),
+        OpenApiParameter("id", int, description="Filter albums by album ID."),
+    ],
+)
 class AlbumViewSet(viewsets.ModelViewSet):
     """
     Standard CRUD actions for Albums

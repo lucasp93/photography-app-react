@@ -112,6 +112,7 @@ export const UserOrderListPage: React.FC = () => {
                                             t('loginPage.mail'),
                                             t('adminPage.contact'),
                                             t('adminPage.price'),
+                                            t('adminPage.discount'),
                                             t('adminPage.status'),
                                             t('adminPage.photos'),
                                         ],
@@ -122,6 +123,7 @@ export const UserOrderListPage: React.FC = () => {
                                             item.client_email ?? '',
                                             item.client_contact ?? '',
                                             item.price ?? '',
+                                            item.discount_code ?? '',
                                             item.status ? t(`adminPage.statusOptions.${item.status}`, { defaultValue: item.status }) : '',
                                             item.photos?.map((p) => p.name).join('; ') ?? '',
                                         ])
@@ -226,6 +228,7 @@ export const UserOrderListPage: React.FC = () => {
                                 <th>{t('loginPage.mail')}</th>
                                 <th>{t('adminPage.contact')}</th>
                                 <th>{t('adminPage.price')}</th>
+                                <th>{t('adminPage.discount')}</th>
                                 <th>{t('adminPage.status')}</th>
                                 <th>{t('adminPage.photos')}</th>
                             </tr>
@@ -233,7 +236,7 @@ export const UserOrderListPage: React.FC = () => {
                         <tbody>
                             {filteredItems.length === 0 ? (
                                 <tr key="noorders-1">
-                                    <td colSpan={8} className="text-center text-muted py-4">
+                                    <td colSpan={9} className="text-center text-muted py-4">
                                         {t('adminPage.table.noOrders')}
                                     </td>
                                 </tr>
@@ -246,6 +249,7 @@ export const UserOrderListPage: React.FC = () => {
                                         <td>{item.client_email ?? '—'}</td>
                                         <td>{item.client_contact ?? '—'}</td>
                                         <td>{item.price ?? '—'}</td>
+                                        <td>{item.discount_code ?? '—'}</td>
                                         <td>{item.status ? t(`adminPage.statusOptions.${item.status}`, { defaultValue: item.status }) : '-'}</td>
                                         <td className="align-items-center">
                                             <Row className="align-items-center justify-content-center">

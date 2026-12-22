@@ -1,3 +1,5 @@
+from drf_spectacular.utils import extend_schema, inline_serializer
+from rest_framework import serializers as drf_serializers
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -27,6 +29,21 @@ PRINT_PRICES = [
 ]
 
 
+@extend_schema(
+    tags=["Pricing"],
+    summary="List print sizes and prices",
+    description="Public endpoint returning the canonical print sizes and unit prices.",
+    responses={
+        200: inline_serializer(
+            name="PrintPriceItem",
+            fields={
+                "size": drf_serializers.CharField(),
+                "price": drf_serializers.IntegerField(),
+            },
+            many=True,
+        )
+    },
+)
 class PrintPricesView(APIView):
     """Public endpoint returning the canonical print sizes and prices."""
 

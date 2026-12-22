@@ -23,7 +23,6 @@ export const PhotoCarousel: React.FC<PhotoCarouselProps> = ({
     photos = [],
     autoPlay = false,
     arrowNav = true,
-    pagination = true,
     interval = 4000,
     loopEnabled = true,
 }) => {

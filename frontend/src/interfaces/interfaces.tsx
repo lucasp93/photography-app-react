@@ -40,9 +40,43 @@ export interface Photo extends PhotoSummary {
     album_id?: string | number;
 }
 
+export type AnnouncementType = 'discount' | 'delivery' | 'promotion' | 'info';
+
+export interface Announcement {
+    id: string | number;
+    text_en: string;
+    text_es: string;
+    type: AnnouncementType;
+    enabled: boolean;
+    created_at?: string;
+    updated_at?: string;
+}
+
+export interface Discount {
+    id: string | number;
+    code: string;
+    percentage: number;
+    max_uses: number;
+    uses_left: number;
+    status: 'unused' | 'used';
+    expires_at?: string | null;
+    is_expired?: boolean;
+    created_at?: string;
+    updated_at?: string;
+}
+
+export interface AppliedDiscount {
+    id: string | number;
+    code: string;
+    percentage: number;
+}
+
 export interface Order {
     id: string | number;
     user?: number | string | null;
+    discount?: number | string | null;
+    discount_code?: string | null;
+    discount_percentage?: number | null;
     order_number: string;
     client_name: string;
     client_contact: string;

@@ -73,7 +73,7 @@ def send_password_reset_email_task(self, recipient_email: str, reset_url: str):
     )
 
     connection = get_connection()
-    connection.open()  # Ensure the connection is open before sending the email
+    connection.open()
     try:
         email = EmailMessage(
             subject=subject,
@@ -86,8 +86,41 @@ def send_password_reset_email_task(self, recipient_email: str, reset_url: str):
         email.send(fail_silently=False)
         connection.close()
     except User.DoesNotExist:
-        # Avoid retrying if the user doesnt exist
         pass
     except Exception as exc:
-        # Retry task after exponential backoff in case of SMTP errors
         raise self.retry(exc=exc, countdown=60)
+
+
+@shared_task(bind=True, max_retries=3, default_retry_delay=60)
+def send_discount_codes_email_task(
+    self,
+    recipient_emails: list[str],
+    subject: str,
+    message_body: str,
+):
+    """
+    Asynchronous (or ETA-scheduled) task to email discount codes to selected users.
+    """
+    if not recipient_emails:
+        return
+
+    connection = get_connection()
+    connection.open()
+    try:
+        messages = [
+            EmailMessage(
+                subject=subject,
+                body=message_body,
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                to=[email_addr],
+                connection=connection,
+            )
+            for email_addr in recipient_emails
+            if email_addr
+        ]
+        if messages:
+            connection.send_messages(messages)
+    except Exception as exc:
+        raise self.retry(exc=exc, countdown=60)
+    finally:
+        connection.close()

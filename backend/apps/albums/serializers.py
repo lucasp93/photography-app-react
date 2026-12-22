@@ -9,7 +9,7 @@ class AlbumSerializer(serializers.ModelSerializer):
     )
     cover_photo_url = serializers.SerializerMethodField()
 
-    def get_cover_photo_url(self, obj):
+    def get_cover_photo_url(self, obj) -> str | None:
         prefetched = getattr(obj, "_prefetched_objects_cache", {})
         if "photos" in prefetched:
             photos = list(prefetched["photos"])

@@ -1,6 +1,8 @@
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django_filters.rest_framework import DjangoFilterBackend
+from drf_spectacular.utils import extend_schema, inline_serializer
+from rest_framework import serializers as drf_serializers
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.filters import OrderingFilter, SearchFilter
@@ -18,6 +20,21 @@ from .services import (
 User = get_user_model()
 
 
+@extend_schema(
+    tags=["Users"],
+    summary="Request a password reset email",
+    description="Sends a password reset link if an account exists for the given email.",
+    request=inline_serializer(
+        name="RequestPasswordResetRequest",
+        fields={"email": drf_serializers.EmailField()},
+    ),
+    responses={
+        200: inline_serializer(
+            name="RequestPasswordResetResponse",
+            fields={"detail": drf_serializers.CharField()},
+        )
+    },
+)
 class RequestPasswordResetView(APIView):
     """
     View to request a password reset email.
@@ -36,6 +53,26 @@ class RequestPasswordResetView(APIView):
         )
 
 
+@extend_schema(
+    tags=["Users"],
+    summary="Confirm a password reset",
+    description="Validates uid/token and sets a new password for the user account.",
+    request=inline_serializer(
+        name="ConfirmPasswordResetRequest",
+        fields={
+            "uid": drf_serializers.CharField(),
+            "token": drf_serializers.CharField(),
+            "new_password": drf_serializers.CharField(),
+        },
+    ),
+    responses={
+        200: inline_serializer(
+            name="ConfirmPasswordResetResponse",
+            fields={"detail": drf_serializers.CharField()},
+        ),
+        400: None,
+    },
+)
 class ConfirmPasswordResetView(APIView):
     # Allow unauthenticated access
     permission_classes = [AllowAny]
@@ -63,6 +100,7 @@ class ConfirmPasswordResetView(APIView):
         return Response({"detail": "Password has been reset successfully."})
 
 
+@extend_schema(tags=["Users"])
 class UserViewSet(viewsets.ModelViewSet):
     """
     Standard CRUD actions for Users
@@ -89,6 +127,11 @@ class UserViewSet(viewsets.ModelViewSet):
 
         return [permission() for permission in permission_classes]
 
+    @extend_schema(
+        summary="Get current authenticated user",
+        description="Returns the profile of the currently authenticated user.",
+        responses={200: UserSerializer},
+    )
     @action(detail=False, methods=["get"], permission_classes=[IsAuthenticated])
     def me(self, request):
         """

@@ -42,6 +42,12 @@ export const UserDropdownComponent: React.FC = () => {
             case 'Orders':
                 navigate('/admin/orders');
                 break;
+            case 'Discounts':
+                navigate('/admin/discounts');
+                break;
+            case 'Announcements':
+                navigate('/admin/announcements');
+                break;
             case 'MyOrders':
                 navigate('/my-orders');
                 break;

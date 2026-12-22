@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import type { Photo } from '../interfaces/interfaces';
+import type { AppliedDiscount, Photo } from '../interfaces/interfaces';
 
 export interface CartItem {
     photo: Photo;
@@ -16,11 +16,17 @@ interface CartContextValue {
     updateSize: (photoId: string | number, size: string, price: number) => void;
     itemCount: number;
     totalPrice: number;
+    appliedDiscount: AppliedDiscount | null;
+    applyDiscount: (discount: AppliedDiscount) => void;
+    removeDiscount: () => void;
+    discountAmount: number;
+    finalPrice: number;
     clearCart: () => void;
 }
 
 const CartContext = createContext<CartContextValue | undefined>(undefined);
 const storageKey = 'photography-app-cart';
+const discountStorageKey = 'photography-app-discount';
 
 export const CartProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
     const [items, setItems] = useState<CartItem[]>(() => {
@@ -34,9 +40,28 @@ export const CartProvider: React.FC<React.PropsWithChildren> = ({ children }) =>
         }
     });
 
+    const [appliedDiscount, setAppliedDiscount] = useState<AppliedDiscount | null>(() => {
+        const stored = localStorage.getItem(discountStorageKey);
+        if (!stored) return null;
+
+        try {
+            return JSON.parse(stored) as AppliedDiscount;
+        } catch {
+            return null;
+        }
+    });
+
     useEffect(() => {
         localStorage.setItem(storageKey, JSON.stringify(items));
     }, [items]);
+
+    useEffect(() => {
+        if (appliedDiscount) {
+            localStorage.setItem(discountStorageKey, JSON.stringify(appliedDiscount));
+        } else {
+            localStorage.removeItem(discountStorageKey);
+        }
+    }, [appliedDiscount]);
 
     const addItem = (photo: Photo, size: string, price: number) => {
         setItems((currentItems) => {
@@ -52,7 +77,7 @@ export const CartProvider: React.FC<React.PropsWithChildren> = ({ children }) =>
                 );
             }
 
-            return [...currentItems, { photo, size, quantity: 1, price: price }]; // Assuming a fixed price of $20 for each photo
+            return [...currentItems, { photo, size, quantity: 1, price }];
         });
     };
 
@@ -80,7 +105,7 @@ export const CartProvider: React.FC<React.PropsWithChildren> = ({ children }) =>
     };
 
     const updateSize = (photoId: string | number, size: string, price: number) => {
-        setItems((currentItems) => 
+        setItems((currentItems) =>
             currentItems.map((item) =>
                 item.photo.id === photoId
                     ? { ...item, size, price }
@@ -89,25 +114,46 @@ export const CartProvider: React.FC<React.PropsWithChildren> = ({ children }) =>
         );
     };
 
+    const applyDiscount = (discount: AppliedDiscount) => {
+        setAppliedDiscount(discount);
+    };
+
+    const removeDiscount = () => {
+        setAppliedDiscount(null);
+        localStorage.removeItem(discountStorageKey);
+    };
+
     const clearCart = () => {
         setItems([]);
+        setAppliedDiscount(null);
         localStorage.removeItem(storageKey);
+        localStorage.removeItem(discountStorageKey);
     };
 
     const itemCount = items.reduce((total, item) => total + item.quantity, 0);
     const totalPrice = items.reduce((total, item) => total + item.price * item.quantity, 0);
+    const discountAmount = appliedDiscount
+        ? Number(((totalPrice * appliedDiscount.percentage) / 100).toFixed(2))
+        : 0;
+    const finalPrice = Number(Math.max(0, totalPrice - discountAmount).toFixed(2));
 
     return (
-        <CartContext.Provider value={{
-            items, 
-            addItem, 
-            removeItem, 
-            updateQuantity,
-            updateSize,
-            clearCart, 
-            itemCount,
-            totalPrice
-        }}
+        <CartContext.Provider
+            value={{
+                items,
+                addItem,
+                removeItem,
+                updateQuantity,
+                updateSize,
+                clearCart,
+                itemCount,
+                totalPrice,
+                appliedDiscount,
+                applyDiscount,
+                removeDiscount,
+                discountAmount,
+                finalPrice,
+            }}
         >
             {children}
         </CartContext.Provider>

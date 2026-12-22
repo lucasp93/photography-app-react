@@ -25,15 +25,15 @@ function makeFetchResponse(status: number, data: unknown): Response {
 }
 
 describe('api service (token refresh & extraHeaders)', () => {
-    const originalFetch = global.fetch;
+    const originalFetch = globalThis.fetch;
 
     beforeEach(() => {
         jest.clearAllMocks();
-        global.fetch = jest.fn();
+        globalThis.fetch = jest.fn();
     });
 
     afterAll(() => {
-        global.fetch = originalFetch;
+        globalThis.fetch = originalFetch;
     });
 
     test('apiGet refreshes token on 401 and retries GET once with the new access token', async () => {
@@ -42,7 +42,7 @@ describe('api service (token refresh & extraHeaders)', () => {
         mockedAuth.refreshToken.mockResolvedValueOnce('fresh-token' as never);
         mockedNamedGetAccessToken.mockReturnValueOnce('fresh-token');
 
-        (global.fetch as jest.Mock)
+        (globalThis.fetch as jest.Mock)
             .mockResolvedValueOnce(makeFetchResponse(401, { detail: 'Token expired' }))
             .mockResolvedValueOnce(makeFetchResponse(200, [{ id: 1, name: 'Album 1' }]));
 
@@ -50,15 +50,15 @@ describe('api service (token refresh & extraHeaders)', () => {
 
         expect(result).toEqual([{ id: 1, name: 'Album 1' }]);
         expect(mockedAuth.refreshToken).toHaveBeenCalledTimes(1);
-        expect(global.fetch).toHaveBeenCalledTimes(2);
+        expect(globalThis.fetch).toHaveBeenCalledTimes(2);
 
-        const secondCallHeaders = (global.fetch as jest.Mock).mock.calls[1][1].headers as Headers;
+        const secondCallHeaders = (globalThis.fetch as jest.Mock).mock.calls[1][1].headers as Headers;
         expect(secondCallHeaders.get('Authorization')).toBe('Bearer fresh-token');
     });
 
     test('apiPost forwards extraHeaders such as Idempotency-Key', async () => {
         mockedAuth.getAccessToken.mockReturnValue(null);
-        (global.fetch as jest.Mock).mockResolvedValueOnce(
+        (globalThis.fetch as jest.Mock).mockResolvedValueOnce(
             makeFetchResponse(201, { id: 99, order_number: 'ORD-0099' })
         );
 
@@ -69,7 +69,7 @@ describe('api service (token refresh & extraHeaders)', () => {
         );
 
         expect(data).toEqual({ id: 99, order_number: 'ORD-0099' });
-        const sentHeaders = (global.fetch as jest.Mock).mock.calls[0][1].headers as Headers;
+        const sentHeaders = (globalThis.fetch as jest.Mock).mock.calls[0][1].headers as Headers;
         expect(sentHeaders.get('Idempotency-Key')).toBe('idem-abc-123');
         expect(sentHeaders.get('Content-Type')).toBe('application/json');
     });

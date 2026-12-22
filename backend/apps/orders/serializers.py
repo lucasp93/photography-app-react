@@ -25,6 +25,14 @@ class OrderSerializer(serializers.ModelSerializer):
             "invalid_choice": f"Invalid status. Must be one of: {Order.STATUS_CHOISES}"
         },
     )
+    discount_code = serializers.SerializerMethodField()
+    discount_percentage = serializers.SerializerMethodField()
+
+    def get_discount_code(self, obj) -> str | None:
+        return obj.discount.code if obj.discount_id and obj.discount else None
+
+    def get_discount_percentage(self, obj) -> int | None:
+        return obj.discount.percentage if obj.discount_id and obj.discount else None
 
     def validate_order_number(self, value):
         if not str(value).startswith("ORD-"):
@@ -36,6 +44,9 @@ class OrderSerializer(serializers.ModelSerializer):
         fields = [
             "id",
             "user",
+            "discount",
+            "discount_code",
+            "discount_percentage",
             "order_number",
             "client_name",
             "client_email",
@@ -47,4 +58,12 @@ class OrderSerializer(serializers.ModelSerializer):
             "created_at",
             "updated_at",
         ]
-        read_only_fields = ["id", "user", "created_at", "updated_at"]
+        read_only_fields = [
+            "id",
+            "user",
+            "discount",
+            "discount_code",
+            "discount_percentage",
+            "created_at",
+            "updated_at",
+        ]
