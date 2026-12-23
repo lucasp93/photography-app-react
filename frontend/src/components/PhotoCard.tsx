@@ -4,8 +4,11 @@ import IconButton from '@mui/material/IconButton';
 import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import FavoriteIcon from '@mui/icons-material/Favorite';
+import StarBorderIcon from '@mui/icons-material/StarBorder';
+import StarIcon from '@mui/icons-material/Star';
 import { PrintSizeModal } from './PrintSizeModal';
 import api from '../services/api';
+import { updatePhotoFeatured } from '../services/photoService';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 
@@ -14,8 +17,10 @@ export interface PhotoCardProps {
   isFavorited?: boolean;
   showAlbum?: boolean;
   showLinks?: boolean;
+  showFeaturedToggle?: boolean;
   onPhotoClick?: (photo: Photo) => void;
   onFavoriteChange?: (photoId: number, newStatus: boolean) => void;
+  onFeaturedChange?: (photoId: number, newStatus: boolean) => void;
   toggleFavorite?: (photoId: string | number) => Promise<{ is_favorited: boolean }>;
 }
 
@@ -27,14 +32,22 @@ export const PhotoCard: React.FC<PhotoCardProps> = ({
   isFavorited = false,
   showAlbum = false,
   showLinks = true,
+  showFeaturedToggle = false,
   onPhotoClick,
   onFavoriteChange,
+  onFeaturedChange,
   toggleFavorite = defaultToggleFavorite,
 }) => {
   const [favorited, setFavorited] = useState<boolean>(isFavorited);
+  const [featured, setFeatured] = useState<boolean>(Boolean(photo?.featured));
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const { isAuthenticated } = useAuth();
+  const [isFeaturedLoading, setIsFeaturedLoading] = useState<boolean>(false);
+  const { isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
+
+  const canToggleFeatured = Boolean(
+    showFeaturedToggle && isAuthenticated && user?.role === 'admin' && photo
+  );
 
   const handleFavoriteToggle = async () => {
     if (!isAuthenticated) {
@@ -68,9 +81,40 @@ export const PhotoCard: React.FC<PhotoCardProps> = ({
     }
   }
 
+  const handleFeaturedToggle = async () => {
+    if (!canToggleFeatured || isFeaturedLoading || !photo) return;
+    setIsFeaturedLoading(true);
+    const previousState = featured;
+    const nextState = !previousState;
+    setFeatured(nextState);
+    try {
+      const updated = await updatePhotoFeatured(photo.id, nextState);
+      const actualStatus =
+        updated && typeof updated.featured === 'boolean'
+          ? updated.featured
+          : nextState;
+      setFeatured(actualStatus);
+      if (onFeaturedChange) {
+        onFeaturedChange(Number(photo.id), actualStatus);
+      }
+    } catch (err) {
+      console.error('Failed to toggle featured: ', err);
+      setFeatured(previousState);
+      if (onFeaturedChange) {
+        onFeaturedChange(Number(photo.id), previousState);
+      }
+    } finally {
+      setIsFeaturedLoading(false);
+    }
+  };
+
   useEffect(() => {
     setFavorited(isFavorited);
   }, [isFavorited]);
+
+  useEffect(() => {
+    setFeatured(Boolean(photo?.featured));
+  }, [photo?.featured]);
 
   const iconButtonSx = {
     bgcolor: 'rgba(0, 0, 0, 0.45)',
@@ -124,6 +168,23 @@ export const PhotoCard: React.FC<PhotoCardProps> = ({
           onClick={(e) => e.stopPropagation()}
           onKeyDown={(e) => e.stopPropagation()}
         >
+          {canToggleFeatured ? (
+            <IconButton
+              size="small"
+              aria-label="Featured"
+              title={featured ? 'Featured' : 'Not featured'}
+              aria-pressed={featured}
+              disabled={isFeaturedLoading}
+              onClick={handleFeaturedToggle}
+              sx={iconButtonSx}
+            >
+              {featured ? (
+                <StarIcon fontSize="small" className="text-amber-400" />
+              ) : (
+                <StarBorderIcon fontSize="small" />
+              )}
+            </IconButton>
+          ) : null}
           <IconButton
             size="small"
             aria-label="Favourite"

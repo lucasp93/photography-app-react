@@ -16,6 +16,7 @@ module.exports = {
           moduleResolution: 'node',
           lib: ['ES2022', 'DOM'],
           types: ['jest', 'node'],
+          noUncheckedSideEffectImports: false,
         },
       },
     ],

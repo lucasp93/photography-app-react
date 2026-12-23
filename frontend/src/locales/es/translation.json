@@ -203,6 +203,7 @@
         "shoppingBag": "Bolsa de compras",
         "languageSelector": "Selector de idioma",
         "users": "Usuarios",
+        "featured": "Destacadas",
         "albums": "Álbumes",
         "photos": "Fotos",
         "orders": "Pedidos",
@@ -472,5 +473,48 @@
             "promotion": "Promoción",
             "info": "Información"
         }
+    },
+    "featuredPage": {
+        "title": "Fotos Destacadas",
+        "infoAlert": "Fotos destacadas: {{count}} / {{limit}}. Límite del carrusel en la página de inicio: {{limit}}.",
+        "limitReached": "Se alcanzó el límite del carrusel. Desmarca una foto destacada antes de agregar otra.",
+        "overLimit": "Actualmente supera el límite del carrusel de inicio. Solo se mostrarán las primeras {{limit}} fotos destacadas.",
+        "noPhotosInType": "No se encontraron fotos para este tipo de álbum.",
+        "updateError": "No se pudo actualizar el estado de destacada.",
+        "loadError": "No se pudieron cargar las fotos y álbumes."
+    },
+    "settingsPage": {
+        "title": "Configuración",
+        "tabs": {
+            "orders": "Pedidos",
+            "albums": "Álbumes",
+            "users": "Usuarios",
+            "contact": "Contacto"
+        },
+        "addSetting": "Agregar Configuración",
+        "key": "Clave",
+        "label": "Etiqueta",
+        "type": "Tipo",
+        "valueType": "Tipo de Valor",
+        "value": "Valor",
+        "description": "Descripción",
+        "valueTypes": {
+            "string": "Texto",
+            "number": "Número",
+            "json": "JSON"
+        },
+        "saveSuccess": "Configuración \"{{label}}\" guardada correctamente.",
+        "saveError": "No se pudo guardar la configuración.",
+        "createSuccess": "Configuración creada correctamente.",
+        "createError": "No se pudo crear la configuración.",
+        "deleteError": "No se pudo eliminar la configuración.",
+        "loadError": "No se pudo cargar la configuración.",
+        "invalidJson": "Por favor ingresa un JSON válido.",
+        "invalidNumber": "Por favor ingresa un número válido.",
+        "noSettings": "No se encontraron configuraciones para esta categoría.",
+        "reset": "Restablecer",
+        "cancel": "Cancelar",
+        "save": "Guardar",
+        "saving": "Guardando..."
     }
 }

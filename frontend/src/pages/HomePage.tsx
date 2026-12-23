@@ -4,22 +4,30 @@ import { ApiUrls } from '../utils/ApiUrls';
 import api from '../services/api';
 import type { Photo } from '../interfaces/interfaces';
 import { PhotoCarousel } from '../components/PhotoCarousel';
+import { FEATURED_CAROUSEL_LIMIT } from '../constants/app.constant';
+import { useAppSettings } from '../hooks/useAppSettings';
 
 export const HomePage = () => {
     const { album_id } = useParams<{ album_id: string }>();
     const [photos, setPhotos] = useState<Photo[]>([]);
+    const { getValue: getAlbumSetting } = useAppSettings('albums');
+    const rawLimit = Number(
+        getAlbumSetting<number>('featured_carousel_limit', FEATURED_CAROUSEL_LIMIT)
+    );
+    const carouselLimit =
+        Number.isFinite(rawLimit) && rawLimit > 0 ? rawLimit : FEATURED_CAROUSEL_LIMIT;
 
     {/* Fetch photos from backend */ }
     const fetchPhotos = useCallback(async () => {
         const url = ApiUrls.getFeaturedPhotos;
         try {
             const data = await api.apiGet<Photo[]>(url);
-            setPhotos(data);
+            setPhotos(data.slice(0, carouselLimit));
         } catch (err) {
             console.error('Failed to fetch photos', err);
             setPhotos([]);
         }
-    }, [album_id]);
+    }, [album_id, carouselLimit]);
     useEffect(() => {
         fetchPhotos();
     }, [fetchPhotos]);

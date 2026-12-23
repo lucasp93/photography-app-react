@@ -16,10 +16,19 @@ jest.mock('react-router-dom', () => ({
     useNavigate: () => jest.fn(),
 }));
 
+const mockUseAuth = jest.fn(() => ({
+    isAuthenticated: true,
+    user: { role: 'user' },
+}));
+
 jest.mock('../context/AuthContext', () => ({
-    useAuth: () => ({
-        isAuthenticated: true,
-    }),
+    useAuth: () => mockUseAuth(),
+}));
+
+const mockedApiPatch = jest.fn();
+
+jest.mock('../services/photoService', () => ({
+    updatePhotoFeatured: (...args: unknown[]) => mockedApiPatch(...args),
 }));
 
 jest.mock('./PrintSizeModal', () => ({
@@ -137,5 +146,46 @@ describe('PhotoCard Component', () => {
         fireEvent.click(screen.getByRole('img'));
         expect(mockOnPhotoClick).toHaveBeenCalledTimes(1);
         expect(mockOnPhotoClick).toHaveBeenCalledWith(mockPhoto);
+    });
+
+    test('hides featured star toggle for non-admin users', () => {
+        mockUseAuth.mockReturnValue({
+            isAuthenticated: true,
+            user: { role: 'user' },
+        });
+
+        render(<PhotoCard photo={mockPhoto} showFeaturedToggle={true} />);
+
+        expect(screen.queryByLabelText('Featured')).not.toBeInTheDocument();
+    });
+
+    test('toggles featured status via star icon for admin users without bubbling click', async () => {
+        mockUseAuth.mockReturnValue({
+            isAuthenticated: true,
+            user: { role: 'admin' },
+        });
+        const mockOnPhotoClick = jest.fn();
+        const mockOnFeaturedChange = jest.fn();
+        mockedApiPatch.mockResolvedValueOnce({ ...mockPhoto, featured: false });
+
+        render(
+            <PhotoCard
+                photo={mockPhoto}
+                showFeaturedToggle={true}
+                onPhotoClick={mockOnPhotoClick}
+                onFeaturedChange={mockOnFeaturedChange}
+            />
+        );
+
+        const starButton = screen.getByLabelText('Featured');
+        expect(starButton).toHaveAttribute('aria-pressed', 'true');
+
+        fireEvent.click(starButton);
+        expect(mockOnPhotoClick).not.toHaveBeenCalled();
+
+        await waitFor(() => {
+            expect(mockedApiPatch).toHaveBeenCalledWith(101, false);
+            expect(mockOnFeaturedChange).toHaveBeenCalledWith(101, false);
+        });
     });
 });

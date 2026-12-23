@@ -24,6 +24,10 @@ export const ApiUrls = {
     announcements: '/api/announcements/',
     updateAnnouncement: '/api/announcements/:id/',
     deleteAnnouncement: '/api/announcements',
+    // Settings
+    settings: '/api/settings/',
+    updateSetting: '/api/settings/:id/',
+    deleteSetting: '/api/settings',
     // Discounts
     discounts: '/api/discounts/',
     updateDiscount: '/api/discounts/:id/',

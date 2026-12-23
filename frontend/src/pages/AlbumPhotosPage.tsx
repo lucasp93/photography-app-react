@@ -84,6 +84,15 @@ export const AlbumPhotosPage: React.FC = () => {
         });
     };
 
+    const handleFeaturedChange = (photoId: number, newStatus: boolean) => {
+        const numericId = Number(photoId);
+        setPhotos((prevPhotos) =>
+            prevPhotos.map((p) =>
+                Number(p.id) === numericId ? { ...p, featured: newStatus } : p
+            )
+        );
+    };
+
     useEffect(() => {
         fetchPhotos();
         fetchAlbum();
@@ -110,8 +119,10 @@ export const AlbumPhotosPage: React.FC = () => {
                                     photo={photo}
                                     isFavorited={Boolean(favoritePhotos.includes(Number(photo.id)))}
                                     showLinks={true}
+                                    showFeaturedToggle={isAuthenticated && user?.role === 'admin'}
                                     onPhotoClick={() => setSelectedPhotoIndex(index)}
-                                    onFavoriteChange={handleFavoriteChange} />
+                                    onFavoriteChange={handleFavoriteChange}
+                                    onFeaturedChange={handleFeaturedChange} />
                             </Col>
                         ))}
                     </Row> :

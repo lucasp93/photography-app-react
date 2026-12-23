@@ -12,6 +12,7 @@ import type { Photo } from '../interfaces/interfaces';
 import { Button } from 'react-bootstrap';
 import { useCart } from '../context/CartContext';
 import { PhotoPriceArray } from '../constants/app.constant';
+import { fetchSettingsByType, getSettingValue } from '../hooks/useAppSettings';
 import { ApiUrls } from '../utils/ApiUrls';
 import { useTranslation } from 'react-i18next';
 
@@ -28,14 +29,27 @@ function fetchPrintPrices(): Promise<PrintPriceItem[]> {
         return Promise.resolve(cachedPrintPrices);
     }
     if (!printPricesRequest) {
-        printPricesRequest = axios
-            .get<PrintPriceItem[]>(ApiUrls.getPrintPrices)
-            .then(({ data }) => {
-                if (Array.isArray(data) && data.length > 0) {
-                    cachedPrintPrices = data;
-                    return data;
+        printPricesRequest = fetchSettingsByType('orders')
+            .then((settings) => {
+                const configured = getSettingValue<PrintPriceItem[]>(
+                    settings,
+                    'photo_prices',
+                    []
+                );
+                if (Array.isArray(configured) && configured.length > 0) {
+                    cachedPrintPrices = configured;
+                    return configured;
                 }
-                return PhotoPriceArray;
+                return axios
+                    .get<PrintPriceItem[]>(ApiUrls.getPrintPrices)
+                    .then(({ data }) => {
+                        if (Array.isArray(data) && data.length > 0) {
+                            cachedPrintPrices = data;
+                            return data;
+                        }
+                        return PhotoPriceArray;
+                    })
+                    .catch(() => PhotoPriceArray);
             })
             .catch(() => PhotoPriceArray);
     }

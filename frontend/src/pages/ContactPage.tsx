@@ -2,6 +2,12 @@ import React, { useState } from 'react';
 import { Camera, Mail, Phone, MapPin, Send, CheckCircle2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { sendEmail } from '../services/emailService';
+import {
+  STUDIO_EMAIL,
+  STUDIO_LOCATION,
+  STUDIO_PHONE,
+} from '../constants/app.constant';
+import { useAppSettings } from '../hooks/useAppSettings';
 import Alert from '@mui/material/Alert';
 
 // Define the TypeScript interface for the form fields
@@ -16,6 +22,13 @@ interface ContactFormData {
 
 export const ContactPage: React.FC = () => {
   const { t } = useTranslation();
+  const { getValue: getContactSetting } = useAppSettings('contact');
+  const studioEmail = getContactSetting<string>('studio_email', STUDIO_EMAIL);
+  const studioPhone = getContactSetting<string>('studio_phone', STUDIO_PHONE);
+  const studioLocation = getContactSetting<string>(
+    'studio_location',
+    STUDIO_LOCATION
+  );
 
   // Initialize form state
   const [formData, setFormData] = useState<ContactFormData>({
@@ -95,8 +108,8 @@ export const ContactPage: React.FC = () => {
                 <div className="flex items-start space-x-4 justify-center">
                   <Mail className="w-5 h-5 text-neutral-400 mt-1" />
                   <div>
-                    <a href="mailto:hello@test.com" className="text-sm text-neutral-300 hover:text-neutral-500 transition">
-                      hello@test.com
+                    <a href={`mailto:${studioEmail}`} className="text-sm text-neutral-300 hover:text-neutral-500 transition">
+                      {studioEmail}
                     </a>
                   </div>
                 </div>
@@ -104,8 +117,8 @@ export const ContactPage: React.FC = () => {
                 <div className="flex items-start space-x-4 justify-center">
                   <Phone className="w-5 h-5 text-neutral-400 mt-1" />
                   <div>
-                    <a href="tel:+1234567890" className="text-sm text-neutral-300 hover:text-neutral-300 transition">
-                      +1 (555) 234-5678
+                    <a href={`tel:${studioPhone.replace(/[^\d+]/g, '')}`} className="text-sm text-neutral-300 hover:text-neutral-300 transition">
+                      {studioPhone}
                     </a>
                   </div>
                 </div>
@@ -114,9 +127,8 @@ export const ContactPage: React.FC = () => {
                   <MapPin className="w-5 h-5 text-neutral-400 mt-1" />
                   <div>
                     <p className="text-xs uppercase tracking-widest text-neutral-900">{t('contact.info.locationLabel')}</p>
-                    <p className="text-sm text-neutral-900">
-                      123 Creative Studio Way<br />
-                      New York, NY 10001
+                    <p className="text-sm text-neutral-900 whitespace-pre-line">
+                      {studioLocation}
                     </p>
                   </div>
                 </div>

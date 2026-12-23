@@ -22,6 +22,8 @@ import { AboutMe } from '../pages/AboutMe';
 import { UserOrderListPage } from '../pages/UserOrderListPage';
 import { DiscountListPage } from '../pages/DiscountListPage';
 import { AnnouncementListPage } from '../pages/AnnouncementListPage';
+import { SettingsPage } from '../pages/SettingsPage';
+import { FeaturedPhotosPage } from '../pages/FeaturedPhotosPage';
 
 function AppRoutes() {
     return (
@@ -48,6 +50,8 @@ function AppRoutes() {
                 <Route path='/admin/users' element={<UserListPage />} />
                 <Route path='/admin/orders' element={<OrderListPage />} />
                 <Route path='/admin/discounts' element={<DiscountListPage />} />
+                <Route path='/admin/settings' element={<SettingsPage />} />
+                <Route path='/admin/featured' element={<FeaturedPhotosPage />} />
                 <Route path='/admin/announcements' element={<AnnouncementListPage />} />
                 <Route path='/albums/create/:event' element={<FormPage target={"album"} action={"create"} />} />
                 <Route path='/albums/edit/:id' element={<FormPage target={"album"} action={"update"} />} />

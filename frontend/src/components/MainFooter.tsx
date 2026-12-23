@@ -5,17 +5,45 @@ import InstagramIcon from '@mui/icons-material/Instagram';
 import TwitterIcon from '@mui/icons-material/Twitter';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import type { AppFooterProps } from '../interfaces/interfaces';
+import { useAppSettings } from '../hooks/useAppSettings';
+
+interface SocialMediaLinks {
+    instagram?: string;
+    twitter?: string;
+    facebook?: string;
+}
+
+const DEFAULT_SOCIAL_LINKS: SocialMediaLinks = {
+    instagram: 'https://www.instagram.com',
+    twitter: 'https://www.twitter.com',
+    facebook: 'https://www.facebook.com',
+};
 
 export const MainFooter: React.FC<AppFooterProps> = ({ name }) => {
     const currentYear = new Date().getFullYear();
     const { t } = useTranslation();
+    const { getValue: getUserSetting } = useAppSettings('users');
+    const configuredLinks = getUserSetting<SocialMediaLinks>(
+        'social_media_links',
+        DEFAULT_SOCIAL_LINKS
+    );
+    const links: SocialMediaLinks =
+        configuredLinks && typeof configuredLinks === 'object'
+            ? configuredLinks
+            : DEFAULT_SOCIAL_LINKS;
 
     return (
         <footer className="flex flex-col items-center justify-center gap-1 py-4 px-16 sm:px-8 bg-white shadow-md">
             <Stack direction="row" spacing={2} className="justify-center">
-                <IconButton size="medium" color="inherit" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><InstagramIcon /></IconButton>
-                <IconButton size="medium" color="inherit" href="https://www.twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><TwitterIcon /></IconButton>
-                <IconButton size="medium" color="inherit" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FacebookIcon /></IconButton>
+                {links.instagram && (
+                    <IconButton size="medium" color="inherit" href={links.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><InstagramIcon /></IconButton>
+                )}
+                {links.twitter && (
+                    <IconButton size="medium" color="inherit" href={links.twitter} target="_blank" rel="noopener noreferrer" aria-label="Twitter"><TwitterIcon /></IconButton>
+                )}
+                {links.facebook && (
+                    <IconButton size="medium" color="inherit" href={links.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FacebookIcon /></IconButton>
+                )}
             </Stack>
             <div className="flex items-center justify-center">
                 <span className="font-semibold text-xs! sm:text-base text-center">©{currentYear} {name} | {t('footer.allRightsReserved')}</span>

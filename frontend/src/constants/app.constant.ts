@@ -25,6 +25,16 @@ export const PhotoPriceArray = [
 
 export const OrderStatusArray = ['pending', 'confirmed', 'cancelled', 'completed', 'delivered'];
 
+export const ALBUM_EVENT_TYPES = ['weddings', 'birthday', 'family', 'business', 'maternity', 'newborn'] as const;
+
+export const FEATURED_CAROUSEL_LIMIT = 12;
+
+export const SETTING_TYPES = ['orders', 'albums', 'users', 'contact'] as const;
+
+export const STUDIO_EMAIL = 'hello@test.com';
+export const STUDIO_PHONE = '+1 (555) 234-5678';
+export const STUDIO_LOCATION = '123 Creative Studio Way, New York, NY 10001';
+
 export const languageOptions = [
     { label: 'English', value: 'en' },
     { label: 'Spanish', value: 'es' }
@@ -70,6 +80,6 @@ export const HideNavMenu = [
     '/checkout',
 ];
 
-export const AdminSettings = ['Users', 'Albums', 'Photos', 'Orders', 'Discounts', 'Announcements', 'Statistics', 'Login', 'Logout'];
+export const AdminSettings = ['Users', 'Albums', 'Photos', 'Featured', 'Orders', 'Discounts', 'Announcements', 'Statistics', 'Settings', 'Login', 'Logout'];
 
 export const UserSettings = ['MyOrders', 'Favourites', 'Logout'];

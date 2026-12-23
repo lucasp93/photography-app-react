@@ -20,6 +20,7 @@
         "discounts": "Discounts",
         "announcements": "Announcements",
         "statistics": "Statistics",
+        "settings": "Settings",
         "addAlbum": "Add Album",
         "addNewAlbum": "Add New Album",
         "updateAlbum": "Update Album",
@@ -207,6 +208,7 @@
         "discounts": "Discounts",
         "announcements": "Announcements",
         "statistics": "Statistics",
+        "featured": "Featured",
         "myorders": "My Orders",
         "favourites": "Favourites",
         "login": "Login",
@@ -470,5 +472,48 @@
             "promotion": "Promotion",
             "info": "Info"
         }
+    },
+    "featuredPage": {
+        "title": "Featured Photos",
+        "infoAlert": "Featured photos: {{count}} / {{limit}}. Home page carousel limit: {{limit}}.",
+        "limitReached": "Carousel limit reached. Uncheck a featured photo before adding another.",
+        "overLimit": "Currently over the home page carousel limit. Only the first {{limit}} featured photos will be shown.",
+        "noPhotosInType": "No photos found for this album type.",
+        "updateError": "Failed to update featured status.",
+        "loadError": "Failed to load photos and albums."
+    },
+    "settingsPage": {
+        "title": "Settings",
+        "tabs": {
+            "orders": "Orders",
+            "albums": "Albums",
+            "users": "Users",
+            "contact": "Contact"
+        },
+        "addSetting": "Add Setting",
+        "key": "Key",
+        "label": "Label",
+        "type": "Type",
+        "valueType": "Value Type",
+        "value": "Value",
+        "description": "Description",
+        "valueTypes": {
+            "string": "Text",
+            "number": "Number",
+            "json": "JSON"
+        },
+        "saveSuccess": "Setting \"{{label}}\" saved successfully.",
+        "saveError": "Failed to save setting.",
+        "createSuccess": "Setting created successfully.",
+        "createError": "Failed to create setting.",
+        "deleteError": "Failed to delete setting.",
+        "loadError": "Failed to load settings.",
+        "invalidJson": "Please enter valid JSON.",
+        "invalidNumber": "Please enter a valid number.",
+        "noSettings": "No settings found for this category.",
+        "reset": "Reset",
+        "cancel": "Cancel",
+        "save": "Save",
+        "saving": "Saving..."
     }
 }

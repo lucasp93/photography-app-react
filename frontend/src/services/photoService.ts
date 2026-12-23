@@ -35,6 +35,14 @@ export async function updatePhoto(photoData: PhotoFormPayload, photoId: string |
     }
 }
 
+export async function updatePhotoFeatured(
+    photoId: string | number,
+    featured: boolean
+): Promise<Photo> {
+    const url = ApiUrls.updatePhoto.replace(':id', photoId.toString());
+    return api.apiPatch<Photo>(url, { featured });
+}
+
 export async function getPhotos(): Promise<Photo[] | null> {
     const url = ApiUrls.getPhotos;
     try {

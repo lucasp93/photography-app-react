@@ -14,6 +14,7 @@ import { Typography } from '@mui/material';
 
 import { getOrders } from '../services/orderService';
 import { OrderStatusArray } from '../constants/app.constant';
+import { useAppSettings } from '../hooks/useAppSettings';
 import { useTranslation } from 'react-i18next';
 
 // Pie chart settings and styling
@@ -61,6 +62,13 @@ function PieCenterLabel({ total }: PieCenterLabelProps): React.ReactElement {
 
 export const StatisticsPage: React.FC = () => {
     const { t } = useTranslation();
+    const { getValue: getOrderSetting } = useAppSettings('orders');
+    const orderStatuses = useMemo(() => {
+        const configured = getOrderSetting<string[]>('order_statuses', OrderStatusArray);
+        return Array.isArray(configured) && configured.length > 0
+            ? configured
+            : OrderStatusArray;
+    }, [getOrderSetting]);
     const [orders, setOrders] = useState<Order[]>([]);
     const [errorMessage, setErrorMessage] = useState<string>('');
     const [loading, setLoading] = useState<boolean>(false);
@@ -242,7 +250,7 @@ export const StatisticsPage: React.FC = () => {
     // Status pie chart dataset
     const statusPieDataset = useMemo(
         () =>
-            OrderStatusArray.map((status) => {
+            orderStatuses.map((status) => {
                 const count = filteredOrders.filter((order) => order.status === status).length;
                 return {
                     id: status,
@@ -253,7 +261,7 @@ export const StatisticsPage: React.FC = () => {
                     color: STATUS_COLORS[status] ?? '#9CA3AF',
                 };
             }).filter((item) => item.value > 0),
-        [filteredOrders, t]
+        [filteredOrders, orderStatuses, t]
     );
 
     if (loading) return (

@@ -13,6 +13,7 @@ import { useAuth } from '../context/AuthContext';
 import { DrawerContent } from './DrawerContent';
 import { LanguageSelector } from './LanguageSelector';
 import { AdminSettings, UserSettings } from '../constants/app.constant';
+import { useAppSettings } from '../hooks/useAppSettings';
 
 
 export const UserDropdownComponent: React.FC = () => {
@@ -22,6 +23,17 @@ export const UserDropdownComponent: React.FC = () => {
     const navigate = useNavigate();
     const { logout, isAuthenticated, user } = useAuth();
     const { t } = useTranslation();
+    const { getValue: getUserSetting } = useAppSettings('users');
+    const configuredAdminSettings = getUserSetting<string[]>('admin_settings', AdminSettings);
+    const configuredUserSettings = getUserSetting<string[]>('user_settings', UserSettings);
+    const adminMenuItems =
+        Array.isArray(configuredAdminSettings) && configuredAdminSettings.length > 0
+            ? configuredAdminSettings
+            : AdminSettings;
+    const userMenuItems =
+        Array.isArray(configuredUserSettings) && configuredUserSettings.length > 0
+            ? configuredUserSettings
+            : UserSettings;
     const handleCloseUserMenu = () => setAnchorElUser(null);
 
     const settingLabel = (setting: string) => t(`userMenu.${setting.toLowerCase()}`);
@@ -53,6 +65,12 @@ export const UserDropdownComponent: React.FC = () => {
                 break;
             case 'Statistics':
                 navigate('/admin/statistics');
+                break;
+            case 'Settings':
+                navigate('/admin/settings');
+                break;
+            case 'Featured':
+                navigate('/admin/featured');
                 break;
             case 'Logout':
                 logout();
@@ -92,7 +110,7 @@ export const UserDropdownComponent: React.FC = () => {
                 </Tooltip>
             </Box>
             <Menu sx={{ mt: '45px' }} anchorEl={anchorElUser} open={Boolean(anchorElUser)} onClose={handleCloseUserMenu} anchorOrigin={{ vertical: 'top', horizontal: 'right' }} transformOrigin={{ vertical: 'top', horizontal: 'right' }}>
-                {isAuthenticated && user?.role === "admin" ? AdminSettings.map((setting) => (
+                {isAuthenticated && user?.role === "admin" ? adminMenuItems.map((setting) => (
                     setting != 'Login' ?
                         <MenuItem key={setting} onClick={() => {
                             handleUserMenuClick(setting);
@@ -100,7 +118,7 @@ export const UserDropdownComponent: React.FC = () => {
                             <Typography sx={{ textAlign: "center" }}>{settingLabel(setting)}</Typography>
                         </MenuItem>
                         : null
-                )) : isAuthenticated && user?.role === "user" ? UserSettings.map((setting) => (
+                )) : isAuthenticated && user?.role === "user" ? userMenuItems.map((setting) => (
                     setting != 'Login' ?
                         <MenuItem key={setting} onClick={() => {
                             handleUserMenuClick(setting);

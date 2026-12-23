@@ -8,11 +8,26 @@ import ListItemText from '@mui/material/ListItemText';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import RadioButtonChecked from '@mui/icons-material/RadioButtonChecked';
 import RadioButtonUnchecked from '@mui/icons-material/RadioButtonUnchecked';
-import { languageOptions } from '../constants/app.constant';
+import { languageOptions as defaultLanguageOptions } from '../constants/app.constant';
+import { useAppSettings } from '../hooks/useAppSettings';
+
+interface LanguageOption {
+    label: string;
+    value: string;
+}
 
 export const LanguageSelector: React.FC = () => {
     const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
     const { i18n } = useTranslation();
+    const { getValue: getUserSetting } = useAppSettings('users');
+    const configuredLanguages = getUserSetting<LanguageOption[]>(
+        'language_options',
+        defaultLanguageOptions
+    );
+    const languageOptions =
+        Array.isArray(configuredLanguages) && configuredLanguages.length > 0
+            ? configuredLanguages
+            : defaultLanguageOptions;
     const selected = i18n.resolvedLanguage ?? 'en';
 
     const open = Boolean(anchorEl);

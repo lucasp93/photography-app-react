@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     "apps.users",
     "apps.albums",
     "apps.announcements",
+    "apps.app_settings",
     "apps.discounts",
     "apps.orders",
     "apps.photos",
