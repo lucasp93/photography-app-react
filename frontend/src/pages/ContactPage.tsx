@@ -85,13 +85,13 @@ export const ContactPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
 
           {/* Contact Details & Info */}
-          <div className="lg:col-span-1 space-y-8 bg-neutral-100/50 p-8 rounded-2xl border border-neutral-600">
+          <div className="lg:col-span-1 space-y-8 bg-neutral-200/50 p-8 rounded-2xl border border-neutral-600">
             <div>
-              <h2 className="text-xl font-medium tracking-wide uppercase text-neutral-200 mb-6">
+              <h2 className="text-xl font-medium tracking-wide uppercase text-neutral-100 mb-6">
                 {t('contact.info.title')}
               </h2>
 
-              <div className="space-y-6">
+              <div className="space-y-6 py-3">
                 <div className="flex items-start space-x-4 justify-center">
                   <Mail className="w-5 h-5 text-neutral-400 mt-1" />
                   <div>
@@ -114,7 +114,7 @@ export const ContactPage: React.FC = () => {
                   <MapPin className="w-5 h-5 text-neutral-400 mt-1" />
                   <div>
                     <p className="text-xs uppercase tracking-widest text-neutral-900">{t('contact.info.locationLabel')}</p>
-                    <p className="text-sm text-neutral-600">
+                    <p className="text-sm text-neutral-900">
                       123 Creative Studio Way<br />
                       New York, NY 10001
                     </p>
@@ -130,14 +130,14 @@ export const ContactPage: React.FC = () => {
               <span className="text-lg text-neutral-600 uppercase tracking-widest mb-2">
                 {t('contact.info.responseTimeLabel')}
               </span>
-              <p className="text-sm text-neutral-400 leading-relaxed">
+              <p className="text-sm text-neutral-500 leading-relaxed py-2">
                 {t('contact.info.responseTimeText')}
               </p>
             </div>
           </div>
 
           {/* Form Section */}
-          <div className="lg:col-span-2 bg-neutral-100/50 p-8 rounded-2xl border border-neutral-800">
+          <div className="lg:col-span-2 bg-neutral-200/50 p-8 rounded-2xl border border-neutral-800">
             {isSubmitted ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-12">
                 <CheckCircle2 className="w-16 h-16 text-emerald-500 mb-4 animate-bounce" />
