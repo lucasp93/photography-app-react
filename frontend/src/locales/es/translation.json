@@ -306,7 +306,25 @@
             }
         ],
         "ratingLabel": "Calificación en más de 120 reseñas verificadas de clientes",
-        "featuredLabel": "Destacada en Test Weddings & Portraits"
+        "ratingLabelCount": "Calificación en {{count}} reseña(s) verificada(s) de clientes",
+        "featuredLabel": "Destacada en Test Weddings & Portraits",
+        "leaveReview": "Dejar una Reseña",
+        "alreadyReviewed": "Ya has enviado una reseña.",
+        "noReviews": "Aún no hay reseñas. ¡Sé el primero en compartir tu experiencia!",
+        "dialog": {
+            "title": "Dejar una Reseña",
+            "albumLabel": "Álbum",
+            "photoLabel": "Foto",
+            "ratingLabel": "Calificación",
+            "commentLabel": "Tu Reseña (máx. 200 caracteres)",
+            "cancel": "Cancelar",
+            "submit": "Enviar Reseña",
+            "submitting": "Enviando...",
+            "selectAlbumPhotoError": "Por favor selecciona un álbum y una foto.",
+            "commentRequiredError": "Por favor escribe tu reseña.",
+            "maxLengthError": "La reseña debe tener 200 caracteres o menos.",
+            "submitError": "No se pudo enviar la reseña. Es posible que ya hayas enviado una."
+        }
     },
     "experience": {
         "title": "Experiencias",

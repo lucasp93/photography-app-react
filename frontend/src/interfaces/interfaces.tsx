@@ -64,6 +64,26 @@ export interface BrandItem {
     link_url: string;
 }
 
+export interface UserReview {
+    id: number;
+    user: number;
+    user_name: string;
+    album: number;
+    album_name: string;
+    photo: number;
+    photo_name: string;
+    photo_url: string;
+    rating: number;
+    comment: string;
+    created_at?: string;
+    updated_at?: string;
+}
+
+export interface UserReviewSummary {
+    count: number;
+    average_rating: number;
+}
+
 export interface Announcement {
     id: string | number;
     text_en: string;

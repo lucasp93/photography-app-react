@@ -47,4 +47,8 @@ export const ApiUrls = {
     chatBot: "/api/chat/",
     // Print prices
     getPrintPrices: "/api/print-prices/",
+    // Reviews
+    reviews: "/api/reviews/",
+    reviewsSummary: "/api/reviews/summary/",
+    myReview: "/api/reviews/mine/",
 }

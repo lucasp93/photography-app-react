@@ -304,7 +304,25 @@
             }
         ],
         "ratingLabel": "Rating across 120+ Verified Client Reviews",
-        "featuredLabel": "Featured in Test Weddings & Portraits"
+        "ratingLabelCount": "Rating across {{count}} Verified Client Review(s)",
+        "featuredLabel": "Featured in Test Weddings & Portraits",
+        "leaveReview": "Leave a Review",
+        "alreadyReviewed": "You have already submitted a review.",
+        "noReviews": "No reviews yet. Be the first to share your experience!",
+        "dialog": {
+            "title": "Leave a Review",
+            "albumLabel": "Album",
+            "photoLabel": "Photo",
+            "ratingLabel": "Rating",
+            "commentLabel": "Your Review (max 200 characters)",
+            "cancel": "Cancel",
+            "submit": "Submit Review",
+            "submitting": "Submitting...",
+            "selectAlbumPhotoError": "Please select an album and a photo.",
+            "commentRequiredError": "Please enter your review.",
+            "maxLengthError": "Review must be 200 characters or fewer.",
+            "submitError": "Failed to submit review. You may have already submitted one."
+        }
     },
     "experience": {
         "title": "Experiences",

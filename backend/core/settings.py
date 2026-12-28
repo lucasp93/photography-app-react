@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     "apps.discounts",
     "apps.orders",
     "apps.photos",
+    "apps.reviews",
     # 'anymail',
 ]
 
