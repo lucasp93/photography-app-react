@@ -25,7 +25,7 @@ class TestAppSettingsAPI:
 
     def test_seeded_default_settings_exist_for_all_types(self):
         types_present = set(AppSetting.objects.values_list("type", flat=True))
-        assert types_present == {"orders", "albums", "users", "contact"}
+        assert types_present == {"orders", "albums", "users", "contact", "brands"}
         user_keys = set(
             AppSetting.objects.filter(type="users").values_list("key", flat=True)
         )
@@ -35,6 +35,21 @@ class TestAppSettingsAPI:
             "about_me_text_en",
             "about_me_text_es",
         }.issubset(user_keys)
+        assert AppSetting.objects.filter(key="brands", type="brands").exists()
+
+    def test_upload_image_requires_admin_and_file(self):
+        url = reverse("app-setting-upload-image")
+
+        # Anonymous blocked
+        assert self.client.post(url, {}, format="multipart").status_code == 401
+
+        # Regular user blocked
+        self.client.force_authenticate(user=self.regular_user)
+        assert self.client.post(url, {}, format="multipart").status_code == 403
+
+        # Admin without file returns 400
+        self.client.force_authenticate(user=self.admin)
+        assert self.client.post(url, {}, format="multipart").status_code == 400
 
     def test_public_can_list_and_filter_settings_by_type(self):
         url = reverse("app-setting-list")

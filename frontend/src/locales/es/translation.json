@@ -250,7 +250,8 @@
         }
     },
     "footer": {
-        "allRightsReserved": "Todos los derechos reservados"
+        "allRightsReserved": "Todos los derechos reservados",
+        "trustInUs": "Confían en nosotros"
     },
     "chatbot": {
         "title": "Asistente de Chat",
@@ -490,7 +491,8 @@
             "orders": "Pedidos",
             "albums": "Álbumes",
             "users": "Usuarios",
-            "contact": "Contacto"
+            "contact": "Contacto",
+            "brands": "Marcas"
         },
         "addSetting": "Agregar Configuración",
         "key": "Clave",
@@ -516,6 +518,20 @@
         "reset": "Restablecer",
         "cancel": "Cancelar",
         "save": "Guardar",
-        "saving": "Guardando..."
+        "saving": "Guardando...",
+        "brands": {
+            "addTitle": "Agregar Marca",
+            "editTitle": "Editar Marca",
+            "addButton": "Agregar Marca",
+            "updateButton": "Actualizar Marca",
+            "keepImageHint": "Deja la imagen vacía para mantener el logo actual.",
+            "name": "Nombre de la Marca",
+            "linkUrl": "URL del Sitio Web",
+            "imageLabel": "Imagen de la Marca (URL o Subir)",
+            "noBrands": "Aún no hay marcas agregadas.",
+            "requiredFields": "Por favor ingresa el nombre y la URL de la marca.",
+            "imageRequired": "Por favor ingresa una URL de imagen o sube un archivo.",
+            "uploadError": "No se pudo subir o guardar la marca."
+        }
     }
 }

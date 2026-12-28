@@ -61,6 +61,7 @@ describe('SettingsPage', () => {
         expect(screen.getByRole('tab', { name: /albums/i })).toBeInTheDocument();
         expect(screen.getByRole('tab', { name: /users/i })).toBeInTheDocument();
         expect(screen.getByRole('tab', { name: /contact/i })).toBeInTheDocument();
+        expect(screen.getByRole('tab', { name: /brands/i })).toBeInTheDocument();
 
         await waitFor(() => {
             expect(mockGetSettings).toHaveBeenCalledWith('orders');

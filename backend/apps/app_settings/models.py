@@ -7,6 +7,7 @@ class AppSetting(models.Model):
         ("albums", "Albums"),
         ("users", "Users"),
         ("contact", "Contact"),
+        ("brands", "Brands"),
     )
 
     VALUE_TYPE_CHOICES = (

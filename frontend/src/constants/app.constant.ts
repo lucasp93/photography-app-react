@@ -29,7 +29,7 @@ export const ALBUM_EVENT_TYPES = ['weddings', 'birthday', 'family', 'business', 
 
 export const FEATURED_CAROUSEL_LIMIT = 12;
 
-export const SETTING_TYPES = ['orders', 'albums', 'users', 'contact'] as const;
+export const SETTING_TYPES = ['orders', 'albums', 'users', 'contact', 'brands'] as const;
 
 export const STUDIO_EMAIL = 'hello@test.com';
 export const STUDIO_PHONE = '+1 (555) 234-5678';

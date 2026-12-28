@@ -42,7 +42,7 @@ export interface Photo extends PhotoSummary {
 
 export type AnnouncementType = 'discount' | 'delivery' | 'promotion' | 'info';
 
-export type AppSettingType = 'orders' | 'albums' | 'users' | 'contact';
+export type AppSettingType = 'orders' | 'albums' | 'users' | 'contact' | 'brands';
 export type AppSettingValueType = 'string' | 'number' | 'json';
 
 export interface AppSetting {
@@ -55,6 +55,13 @@ export interface AppSetting {
     description?: string;
     created_at?: string;
     updated_at?: string;
+}
+
+export interface BrandItem {
+    id: string;
+    name: string;
+    image_url: string;
+    link_url: string;
 }
 
 export interface Announcement {

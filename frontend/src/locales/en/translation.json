@@ -248,7 +248,8 @@
         }
     },
     "footer": {
-        "allRightsReserved": "All Rights Reserved"
+        "allRightsReserved": "All Rights Reserved",
+        "trustInUs": "Trus in us"
     },
     "chatbot": {
         "title": "Chat Assistant",
@@ -488,7 +489,8 @@
             "orders": "Orders",
             "albums": "Albums",
             "users": "Users",
-            "contact": "Contact"
+            "contact": "Contact",
+            "brands": "Brands"
         },
         "addSetting": "Add Setting",
         "key": "Key",
@@ -514,6 +516,20 @@
         "reset": "Reset",
         "cancel": "Cancel",
         "save": "Save",
-        "saving": "Saving..."
+        "saving": "Saving...",
+        "brands": {
+            "addTitle": "Add Brand",
+            "editTitle": "Edit Brand",
+            "addButton": "Add Brand",
+            "updateButton": "Update Brand",
+            "keepImageHint": "Leave image empty to keep the current logo.",
+            "name": "Brand Name",
+            "linkUrl": "Website URL",
+            "imageLabel": "Brand Image (URL or Upload)",
+            "noBrands": "No brands added yet.",
+            "requiredFields": "Please enter a brand name and website URL.",
+            "imageRequired": "Please provide an image URL or upload an image file.",
+            "uploadError": "Failed to upload or save brand."
+        }
     }
 }

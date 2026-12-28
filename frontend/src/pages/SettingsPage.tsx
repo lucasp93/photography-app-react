@@ -23,6 +23,7 @@ import type {
     AppSetting,
     AppSettingType,
     AppSettingValueType,
+    BrandItem,
 } from '../interfaces/interfaces';
 import {
     createSetting,
@@ -31,6 +32,7 @@ import {
     updateSetting,
 } from '../services/settingsService';
 import { notifyAppSettingsUpdated } from '../hooks/useAppSettings';
+import { BrandsSettingEditor } from '../components/BrandsSettingEditor';
 
 const formatValueForInput = (setting: AppSetting): string => {
     if (setting.value_type === 'json') {
@@ -39,10 +41,22 @@ const formatValueForInput = (setting: AppSetting): string => {
     return String(setting.value ?? '');
 };
 
+interface ParseSuccess {
+    ok: true;
+    value: AppSetting['value'];
+    errorKey?: undefined;
+}
+
+interface ParseError {
+    ok: false;
+    value?: undefined;
+    errorKey: string;
+}
+
 const parseInputValue = (
     rawValue: string,
     valueType: AppSettingValueType
-): { ok: true; value: AppSetting['value'] } | { ok: false; errorKey: string } => {
+): ParseSuccess | ParseError => {
     if (valueType === 'number') {
         const parsed = Number(rawValue);
         if (rawValue.trim() === '' || Number.isNaN(parsed)) {
@@ -128,7 +142,7 @@ export const SettingsPage: React.FC = () => {
         setSuccessMessage(null);
         setErrorMessage(null);
 
-        if (!parsed.ok) {
+        if (parsed.ok === false) {
             setErrorMessage(t(parsed.errorKey));
             return;
         }
@@ -149,6 +163,41 @@ export const SettingsPage: React.FC = () => {
             notifyAppSettingsUpdated(setting.type);
         } catch (err) {
             console.error('Failed to save setting:', err);
+            setErrorMessage(t('settingsPage.saveError'));
+        } finally {
+            setSavingIds((prev) => {
+                const next = { ...prev };
+                delete next[keyId];
+                return next;
+            });
+        }
+    };
+
+    const handleSaveBrands = async (
+        setting: AppSetting,
+        nextBrands: BrandItem[]
+    ) => {
+        const keyId = String(setting.id);
+        setSuccessMessage(null);
+        setErrorMessage(null);
+        setSavingIds((prev) => ({ ...prev, [keyId]: true }));
+        try {
+            const updated = await updateSetting(setting.id, {
+                value: nextBrands,
+            });
+            setSettings((prev) =>
+                prev.map((item) => (String(item.id) === keyId ? updated : item))
+            );
+            setDraftValues((prev) => ({
+                ...prev,
+                [keyId]: formatValueForInput(updated),
+            }));
+            setSuccessMessage(
+                t('settingsPage.saveSuccess', { label: setting.label })
+            );
+            notifyAppSettingsUpdated(setting.type);
+        } catch (err) {
+            console.error('Failed to save brands setting:', err);
             setErrorMessage(t('settingsPage.saveError'));
         } finally {
             setSavingIds((prev) => {
@@ -190,7 +239,7 @@ export const SettingsPage: React.FC = () => {
         setErrorMessage(null);
 
         const parsed = parseInputValue(newValue, newValueType);
-        if (!parsed.ok) {
+        if (parsed.ok === false) {
             setErrorMessage(t(parsed.errorKey));
             return;
         }
@@ -275,6 +324,17 @@ export const SettingsPage: React.FC = () => {
                         const currentDraft = draftValues[keyId] ?? initialFormatted;
                         const isDirty = currentDraft !== initialFormatted;
                         const isSaving = Boolean(savingIds[keyId]);
+                        console.log('setting: ', setting)
+                        if (setting.key === 'brands') {
+                            return (
+                                <BrandsSettingEditor
+                                    key={setting.id}
+                                    setting={setting}
+                                    onSave={handleSaveBrands}
+                                    isSaving={isSaving}
+                                />
+                            );
+                        }
 
                         return (
                             <Card key={setting.id} variant="outlined">
@@ -342,9 +402,9 @@ export const SettingsPage: React.FC = () => {
                                                 sx:
                                                     setting.value_type === 'json'
                                                         ? {
-                                                              fontFamily: 'monospace',
-                                                              fontSize: '0.85rem',
-                                                          }
+                                                            fontFamily: 'monospace',
+                                                            fontSize: '0.85rem',
+                                                        }
                                                         : undefined,
                                             },
                                         }}

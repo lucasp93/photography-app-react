@@ -28,6 +28,7 @@ export const ApiUrls = {
     settings: '/api/settings/',
     updateSetting: '/api/settings/:id/',
     deleteSetting: '/api/settings',
+    uploadSettingImage: '/api/settings/upload-image/',
     // Discounts
     discounts: '/api/discounts/',
     updateDiscount: '/api/discounts/:id/',

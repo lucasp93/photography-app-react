@@ -11,11 +11,13 @@ export const MAX_IMAGE_SIZE_BYTES = 20 * 1024 * 1024; // 20 MB
 export interface ImageSourceFieldProps {
     onFileChange?: (file: File | null) => void;
     onValidationError?: (message: string | null) => void;
+    required?: boolean;
 }
 
 export const ImageSourceField: React.FC<ImageSourceFieldProps> = ({
     onFileChange,
     onValidationError,
+    required = true,
 }) => {
     const [fieldType, setFieldType] = useState<'url' | 'file'>('url');
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -101,7 +103,7 @@ export const ImageSourceField: React.FC<ImageSourceFieldProps> = ({
                         type="text"
                         placeholder={t('adminPage.placeholders.enterUrl')}
                         name="url"
-                        required
+                        required={required}
                     />
                 ) : (
                     <Form.Control
@@ -110,7 +112,7 @@ export const ImageSourceField: React.FC<ImageSourceFieldProps> = ({
                         name="image"
                         accept="image/jpeg,image/png,image/webp,image/gif"
                         onChange={handleFileChange}
-                        required
+                        required={required}
                     />
                 )}
             </Form.Group>

@@ -43,3 +43,9 @@ export async function deleteSetting(id: string | number): Promise<boolean> {
         return false;
     }
 }
+
+export async function uploadSettingImage(file: File): Promise<{ url: string }> {
+    const formData = new FormData();
+    formData.append('image', file);
+    return api.apiPost<{ url: string }>(ApiUrls.uploadSettingImage, formData);
+}

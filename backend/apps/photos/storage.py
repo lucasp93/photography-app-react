@@ -59,7 +59,7 @@ def compress_image_for_web(
         return output, ".webp", "image/webp"
 
 
-def upload_photo_to_gcs(uploaded_file, album_id=None) -> str:
+def upload_photo_to_gcs(uploaded_file, album_id=None, folder: str = "photos") -> str:
     """Compress and upload a Django UploadedFile to GCS and return its public URL."""
     bucket_name = (
         getattr(settings, "GCS_BUCKET_NAME", "") or os.getenv("GCS_BUCKET_NAME", "")
@@ -71,8 +71,8 @@ def upload_photo_to_gcs(uploaded_file, album_id=None) -> str:
 
     optimized_stream, ext, content_type = compress_image_for_web(uploaded_file)
 
-    folder = f"photos/album_{album_id}" if album_id else "photos"
-    blob_name = f"{folder}/{uuid.uuid4().hex}{ext}"
+    target_folder = f"{folder}/album_{album_id}" if album_id else folder
+    blob_name = f"{target_folder}/{uuid.uuid4().hex}{ext}"
 
     client = storage.Client()
     bucket = client.bucket(bucket_name)
