@@ -179,6 +179,7 @@
         "signUpSuccesful": "SignUp Successful!",
         "loginSuccessful": "Login Successful!",
         "loginStatus": "Loggin in...",
+        "tooManyAttempts": "Too many failed login attempts. Please try again in 10 minutes.",
         "createAccount": "Create Account",
         "createAccountStatus": "Creating account..."
     },

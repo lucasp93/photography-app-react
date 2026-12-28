@@ -45,7 +45,18 @@ export async function login(username: string, password: string): Promise<TokenPa
     body: JSON.stringify({ username, password }),
   });
   if (!res.ok) {
-    throw new Error('Login failed');
+    let detail = 'Login failed';
+    try {
+      const errData = await res.json();
+      if (errData && typeof errData.detail === 'string') {
+        detail = errData.detail;
+      }
+    } catch {
+      // keep default message
+    }
+    const err = new Error(detail) as Error & { status?: number };
+    err.status = res.status;
+    throw err;
   }
   const data = await res.json();
   const tokens: TokenPair = { access: data.access, refresh: data.refresh };

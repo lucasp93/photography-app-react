@@ -13,6 +13,7 @@ export interface LoginFormData {
 export const LoginPage: React.FC = () => {
     const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
     const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+    const [isLocked, setIsLocked] = useState<boolean>(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const { login } = useAuth();
     const { t } = useTranslation();
@@ -34,6 +35,9 @@ export const LoginPage: React.FC = () => {
             ...prev,
             [name]: value,
         }));
+        if (name === 'email' && isLocked) {
+            setIsLocked(false);
+        }
     };
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -49,7 +53,13 @@ export const LoginPage: React.FC = () => {
         } catch (err) {
             console.error('Failed to login:', err);
             setStatus('error');
-            setErrorMessage('Email/username or password is incorrect');
+            const authErr = err as Error & { status?: number };
+            if (authErr?.status === 429) {
+                setIsLocked(true);
+                setErrorMessage(t('loginPage.tooManyAttempts'));
+            } else {
+                setErrorMessage('Email/username or password is incorrect');
+            }
         } finally {
             setIsSubmitting(false);
         }
@@ -118,8 +128,8 @@ export const LoginPage: React.FC = () => {
                                     {/* Submit Button */}
                                     <button
                                         type="submit"
-                                        disabled={isSubmitting}
-                                        className="w-full max-w-3xs border-solid rounded-md bg-white text-black font-medium py-3.5 px-6 hover:bg-neutral-200 transition duration-200 space-x-2 disabled:opacity-50"
+                                        disabled={isSubmitting || isLocked}
+                                        className="w-full max-w-3xs border-solid rounded-md bg-white text-black font-medium py-3.5 px-6 hover:bg-neutral-200 transition duration-200 space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         {isSubmitting ? (
                                             <span>{t('loginPage.loginStatus')}</span>

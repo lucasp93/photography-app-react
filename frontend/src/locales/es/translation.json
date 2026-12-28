@@ -181,6 +181,7 @@
         "signUpSuccesful": "Registro exitoso!",
         "loginSuccessful": "Acceso exitoso!",
         "loginStatus": "Iniciando sesión...",
+        "tooManyAttempts": "Demasiados intentos fallidos. Por favor intenta de nuevo en 10 minutos.",
         "createAccount": "Crear Cuenta",
         "createAccountStatus": "Creando cuenta..."
     },
