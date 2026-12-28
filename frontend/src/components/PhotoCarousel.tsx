@@ -1,6 +1,5 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Paper, Typography } from '@mui/material';
 import Alert from '@mui/material/Alert';
 import type { Photo } from '../interfaces/interfaces';
 import { Swiper, SwiperSlide } from 'swiper/react';
