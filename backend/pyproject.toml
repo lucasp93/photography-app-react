@@ -44,7 +44,3 @@ dev = [
 [flake8]
 max-line-length = 120
 ignore = "E501"
-
-[[tool.uv.index]]
-url = "https://pypi.tuna.tsinghua.edu.cn/simple"
-default = true
