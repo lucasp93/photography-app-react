@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Paper, Typography } from '@mui/material';
+import Alert from '@mui/material/Alert';
 import type { Photo } from '../interfaces/interfaces';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
@@ -41,9 +42,12 @@ export const PhotoCarousel: React.FC<PhotoCarouselProps> = ({
 
     if (!photos || photos.length === 0) {
         return (
-            <Paper className="p-8 text-center text-gray-500 rounded-2xl">
-                <Typography variant="body1">{t('items.noPhotosAvailable')}</Typography>
-            </Paper>
+            <Alert severity="info" className='w-fit mx-auto!'>
+                <p>{t('items.noAlbumFound')}</p>
+            </Alert>
+            // <Paper className="p-8 text-center text-gray-500 rounded-2xl">
+            //     <Typography variant="body1">{t('items.noPhotosAvailable')}</Typography>
+            // </Paper>
         );
     }
 
