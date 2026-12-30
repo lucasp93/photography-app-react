@@ -35,7 +35,6 @@ function AppRoutes() {
             <Route path="*" element={<Navigate to="/" replace />} />
             <Route path="/portfolio/:event_name" element={<AlbumsPage />} />
             <Route path='/contact' element={<ContactPage />} />
-            <Route path='/reservations' element={<ReservationPage />} />
             <Route path='/info/experience' element={<ExperiencePage />} />
             <Route path='/info/testimonials' element={<TestimonialsPage />} />
             <Route path="/albums/:album_id" element={<AlbumPhotosPage />} />
@@ -45,6 +44,9 @@ function AppRoutes() {
             <Route path='/signup' element={<SignUpPage />} />
             <Route path='/checkout/cart' element={<CheckoutPage />} />
             <Route path='/about-me' element={<AboutMe />} />
+            <Route element={<ProtectedRoute redirectTo="/login" />}>
+                <Route path='/reservations' element={<ReservationPage />} />
+            </Route>
             {/* Protected Routes Group */}
             {/* Unauthenticated users attempting to access any child route will be redirected to "/" */}
             <Route element={<ProtectedRoute redirectTo="/" />}>
