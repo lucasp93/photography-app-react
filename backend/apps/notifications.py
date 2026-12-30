@@ -7,6 +7,7 @@ from .tasks import (
     send_discount_codes_email_task,
     send_order_confirmation_email,
     send_password_reset_email_task,
+    send_reservation_cancelled_email_task,
 )
 
 
@@ -18,6 +19,11 @@ def notify_order_created(order_id: int) -> None:
 def notify_password_reset(recipient_email: str, reset_url: str) -> None:
     """Dispatch an asynchronous password reset notification."""
     send_password_reset_email_task.delay(recipient_email, reset_url)
+
+
+def notify_reservation_cancelled(reservation_id: int) -> None:
+    """Dispatch an asynchronous reservation cancellation notification."""
+    send_reservation_cancelled_email_task.delay(reservation_id)
 
 
 def notify_discount_codes(

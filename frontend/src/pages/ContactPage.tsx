@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Camera, Mail, Phone, MapPin, Send, CheckCircle2 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Camera, Mail, Phone, MapPin, Send, CheckCircle2, CalendarDays } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { sendEmail } from '../services/emailService';
 import {
@@ -22,6 +23,7 @@ interface ContactFormData {
 
 export const ContactPage: React.FC = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const { getValue: getContactSetting } = useAppSettings('contact');
   const studioEmail = getContactSetting<string>('studio_email', STUDIO_EMAIL);
   const studioPhone = getContactSetting<string>('studio_phone', STUDIO_PHONE);
@@ -97,54 +99,76 @@ export const ContactPage: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
 
-          {/* Contact Details & Info */}
-          <div className="lg:col-span-1 space-y-8 bg-neutral-200/50 p-8 rounded-2xl border border-neutral-600">
-            <div>
-              <h2 className="text-xl font-medium tracking-wide uppercase text-neutral-100 mb-6">
-                {t('contact.info.title')}
-              </h2>
+          {/* Left Column: Reservation CTA + Contact Details */}
+          <div className="lg:col-span-1 flex flex-col gap-6">
+            <div className="flex flex-col items-center text-center gap-3 bg-neutral-200/70 p-6 rounded-2xl border border-neutral-600">
+              <CalendarDays className="w-8 h-8 text-neutral-700" />
+              <div>
+                <h2 className="text-lg font-medium text-neutral-900 mb-1">
+                  {t('contact.reservationBanner.title')}
+                </h2>
+                <p className="text-sm text-neutral-600 mb-0">
+                  {t('contact.reservationBanner.subtitle')}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate('/reservations')}
+                className="w-full px-5 py-2.5 rounded-sm! bg-neutral-600 text-white text-sm font-medium hover:bg-neutral-400 transition"
+              >
+                {t('contact.reservationBanner.button')}
+              </button>
+            </div>
 
-              <div className="space-y-6 py-3">
-                <div className="flex items-start space-x-4 justify-center">
-                  <Mail className="w-5 h-5 text-neutral-400 mt-1" />
-                  <div>
-                    <a href={`mailto:${studioEmail}`} className="text-sm text-neutral-300 hover:text-neutral-500 transition">
-                      {studioEmail}
-                    </a>
+            {/* Contact Details & Info */}
+            <div className="space-y-8 bg-neutral-200/50 p-8 rounded-2xl border border-neutral-600">
+              <div>
+                <h2 className="text-xl font-medium tracking-wide uppercase text-neutral-100 mb-6">
+                  {t('contact.info.title')}
+                </h2>
+
+                <div className="space-y-6 py-3">
+                  <div className="flex items-start space-x-4 justify-center">
+                    <Mail className="w-5 h-5 text-neutral-400 mt-1" />
+                    <div>
+                      <a href={`mailto:${studioEmail}`} className="text-sm text-neutral-300 hover:text-neutral-500 transition">
+                        {studioEmail}
+                      </a>
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex items-start space-x-4 justify-center">
-                  <Phone className="w-5 h-5 text-neutral-400 mt-1" />
-                  <div>
-                    <a href={`tel:${studioPhone.replace(/[^\d+]/g, '')}`} className="text-sm text-neutral-300 hover:text-neutral-300 transition">
-                      {studioPhone}
-                    </a>
+                  <div className="flex items-start space-x-4 justify-center">
+                    <Phone className="w-5 h-5 text-neutral-400 mt-1" />
+                    <div>
+                      <a href={`tel:${studioPhone.replace(/[^\d+]/g, '')}`} className="text-sm text-neutral-300 hover:text-neutral-300 transition">
+                        {studioPhone}
+                      </a>
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex items-start space-x-4 justify-center">
-                  <MapPin className="w-5 h-5 text-neutral-400 mt-1" />
-                  <div>
-                    <p className="text-xs uppercase tracking-widest text-neutral-900">{t('contact.info.locationLabel')}</p>
-                    <p className="text-sm text-neutral-900 whitespace-pre-line">
-                      {studioLocation}
-                    </p>
+                  <div className="flex items-start space-x-4 justify-center">
+                    <MapPin className="w-5 h-5 text-neutral-400 mt-1" />
+                    <div>
+                      <p className="text-xs uppercase tracking-widest text-neutral-900">{t('contact.info.locationLabel')}</p>
+                      <p className="text-sm text-neutral-900 whitespace-pre-line">
+                        {studioLocation}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <hr className="border-neutral-800" />
+              <hr className="border-neutral-800" />
 
-            {/* Response Time Notice */}
-            <div>
-              <span className="text-lg text-neutral-600 uppercase tracking-widest mb-2">
-                {t('contact.info.responseTimeLabel')}
-              </span>
-              <p className="text-sm text-neutral-500 leading-relaxed py-2">
-                {t('contact.info.responseTimeText')}
-              </p>
+              {/* Response Time Notice */}
+              <div>
+                <span className="text-lg text-neutral-600 uppercase tracking-widest mb-2">
+                  {t('contact.info.responseTimeLabel')}
+                </span>
+                <p className="text-sm text-neutral-500 leading-relaxed py-2">
+                  {t('contact.info.responseTimeText')}
+                </p>
+              </div>
             </div>
           </div>
 
@@ -277,7 +301,7 @@ export const ContactPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-white text-black font-medium py-3.5 px-6 rounded-lg hover:bg-neutral-200 transition duration-200 flex items-center justify-center space-x-2 disabled:opacity-50"
+                  className="w-full bg-white text-black font-medium py-3.5 px-6 rounded-sm! hover:bg-neutral-200 transition duration-200 flex items-center justify-center space-x-2 disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <span>{t('contact.form.sending')}</span>

@@ -51,4 +51,9 @@ export const ApiUrls = {
     reviews: "/api/reviews/",
     reviewsSummary: "/api/reviews/summary/",
     myReview: "/api/reviews/mine/",
+    // Reservations
+    reservations: "/api/reservations/",
+    myReservations: "/api/reservations/mine/",
+    reservationAvailability: "/api/reservations/availability/",
+    cancelReservation: "/api/reservations/:id/cancel/",
 }

@@ -84,6 +84,33 @@ export interface UserReviewSummary {
     average_rating: number;
 }
 
+export type ReservationType = 'meeting' | 'event';
+export type ReservationStatus = 'confirmed' | 'cancelled';
+
+export interface Reservation {
+    id: number;
+    user: number;
+    user_name: string;
+    user_email: string;
+    reservation_type: ReservationType;
+    event_type: string;
+    date: string;
+    start_time: string;
+    end_time: string;
+    description: string;
+    status: ReservationStatus;
+    cancellation_reason: string;
+    cancelled_by: string;
+    created_at?: string;
+    updated_at?: string;
+}
+
+export interface ReservationAvailability {
+    date: string;
+    full_day_booked: boolean;
+    booked_hours: string[];
+}
+
 export interface Announcement {
     id: string | number;
     text_en: string;

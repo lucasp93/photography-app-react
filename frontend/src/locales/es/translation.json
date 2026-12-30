@@ -209,10 +209,12 @@
         "albums": "Álbumes",
         "photos": "Fotos",
         "orders": "Pedidos",
+        "reservations": "Reservas",
         "discounts": "Descuentos",
         "announcements": "Anuncios",
         "statistics": "Estadísticas",
         "myorders": "My Orders",
+        "myreservations": "Mis Reservas",
         "favourites": "Favoritos",
         "login": "Iniciar sesión",
         "logout": "Cerrar sesión"
@@ -387,6 +389,11 @@
         ]
     },
     "contact": {
+        "reservationBanner": {
+            "title": "Reserva una Reunión o Fecha de Evento",
+            "subtitle": "Reserva una consulta o una sesión de día completo.",
+            "button": "Reservar Fecha"
+        },
         "header": {
             "title": "Capturemos Recuerdos",
             "subtitle": "Disponible para reservas en todo el mundo. Completa el siguiente formulario o contáctame directamente para hablar sobre tu próximo proyecto."
@@ -551,6 +558,71 @@
             "requiredFields": "Por favor ingresa el nombre y la URL de la marca.",
             "imageRequired": "Por favor ingresa una URL de imagen o sube un archivo.",
             "uploadError": "No se pudo subir o guardar la marca."
+        }
+    },
+    "reservationsPage": {
+        "title": "Reservar una Fecha",
+        "subtitle": "Horario disponible: 10:00 a 17:00.",
+        "adminTitle": "Reservas",
+        "myTitle": "Mis Reservas",
+        "reservationTypeLabel": "Tipo de Reserva",
+        "types": {
+            "meeting": "Reunión (1 hora)",
+            "event": "Evento (Día completo, 10:00 - 17:00)",
+            "meetingShort": "Reunión",
+            "eventShort": "Evento"
+        },
+        "status": {
+            "confirmed": "Confirmada",
+            "cancelled": "Cancelada"
+        },
+        "dateLabel": "Fecha",
+        "eventTypeLabel": "Tipo de Evento",
+        "selectTimeSlot": "Selecciona un horario de 1 hora",
+        "descriptionLabel": "Descripción (máx. 200 caracteres)",
+        "checkingAvailability": "Verificando disponibilidad...",
+        "eventHoursInfo": "Las reservas de evento cubren el día completo de 10:00 a 17:00.",
+        "eventDayUnavailable": "Esta fecha ya tiene una reserva y no está disponible para un evento de día completo.",
+        "fullDayBooked": "Esta fecha está completamente reservada por un evento.",
+        "cancellationPolicy": "Las cancelaciones deben hacerse con al menos 7 días de anticipación indicando un motivo.",
+        "loginHint": "Por favor inicia sesión para completar tu reserva.",
+        "backToContact": "Volver a Contacto",
+        "submit": "Confirmar Reserva",
+        "submitting": "Enviando...",
+        "createSuccess": "¡Reserva confirmada correctamente!",
+        "createError": "No se pudo crear la reserva. La fecha u hora seleccionada puede no estar disponible.",
+        "loadError": "No se pudieron cargar las reservas.",
+        "cancelSuccess": "Reserva cancelada y notificación enviada.",
+        "dateRequired": "Por favor selecciona una fecha.",
+        "dateUnavailable": "La fecha seleccionada no está disponible.",
+        "timeRequired": "Por favor selecciona un horario de 1 hora.",
+        "descriptionRequired": "Por favor proporciona una breve descripción.",
+        "allTypes": "Todos los Tipos",
+        "allStatuses": "Todos los Estados",
+        "noReservations": "No se encontraron reservas.",
+        "cancelButton": "Cancelar Reserva",
+        "weekNoticeTooltip": "Las cancelaciones requieren al menos 7 días de anticipación.",
+        "table": {
+            "client": "Cliente",
+            "type": "Tipo",
+            "eventType": "Evento",
+            "date": "Fecha",
+            "time": "Horario",
+            "description": "Descripción",
+            "status": "Estado"
+        },
+        "cancelDialog": {
+            "title": "Cancelar Reserva",
+            "reasonLabel": "Motivo de Cancelación",
+            "reasonRequired": "Por favor ingresa un motivo de cancelación.",
+            "cancelError": "No se pudo cancelar la reserva.",
+            "close": "Cerrar",
+            "confirm": "Confirmar",
+            "cancelling": "Cancelando..."
+        },
+        "reasonDialog": {
+            "title": "Motivo de Cancelación",
+            "cancelledBy": "Cancelada por: {{actor}}"
         }
     }
 }

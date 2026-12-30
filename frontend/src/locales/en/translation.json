@@ -206,11 +206,13 @@
         "albums": "Albums",
         "photos": "Photos",
         "orders": "Orders",
+        "reservations": "Reservations",
         "discounts": "Discounts",
         "announcements": "Announcements",
         "statistics": "Statistics",
         "featured": "Featured",
         "myorders": "My Orders",
+        "myreservations": "My Reservations",
         "favourites": "Favourites",
         "login": "Login",
         "logout": "Logout"
@@ -385,6 +387,11 @@
         ]
     },
     "contact": {
+        "reservationBanner": {
+            "title": "Book a Meeting or Event Date",
+            "subtitle": "Reserve a consultation or a full-day shoot.",
+            "button": "Reserve a Date"
+        },
         "header": {
             "title": "Let's Capture Memories",
             "subtitle": "Available for bookings worldwide. Fill out the form below or reach out directly to discuss your upcoming project."
@@ -549,6 +556,71 @@
             "requiredFields": "Please enter a brand name and website URL.",
             "imageRequired": "Please provide an image URL or upload an image file.",
             "uploadError": "Failed to upload or save brand."
+        }
+    },
+    "reservationsPage": {
+        "title": "Reserve a Date",
+        "subtitle": "Available hours: 10:00 AM to 5:00 PM.",
+        "adminTitle": "Reservations",
+        "myTitle": "My Reservations",
+        "reservationTypeLabel": "Reservation Type",
+        "types": {
+            "meeting": "Meeting (1 hour)",
+            "event": "Event (Full day, 10:00 - 17:00)",
+            "meetingShort": "Meeting",
+            "eventShort": "Event"
+        },
+        "status": {
+            "confirmed": "Confirmed",
+            "cancelled": "Cancelled"
+        },
+        "dateLabel": "Date",
+        "eventTypeLabel": "Event Type",
+        "selectTimeSlot": "Select a 1-hour time slot",
+        "descriptionLabel": "Description (max 200 characters)",
+        "checkingAvailability": "Checking availability...",
+        "eventHoursInfo": "Full-day event reservations cover 10:00 AM to 5:00 PM.",
+        "eventDayUnavailable": "This date already has a booking and cannot be reserved for a full-day event.",
+        "fullDayBooked": "This date is fully booked for an event.",
+        "cancellationPolicy": "Cancellations must be made at least 7 days in advance with a reason.",
+        "loginHint": "Please log in to complete your reservation.",
+        "backToContact": "Back to Contact",
+        "submit": "Confirm Reservation",
+        "submitting": "Submitting...",
+        "createSuccess": "Reservation confirmed successfully!",
+        "createError": "Failed to create reservation. The selected date or time may be unavailable.",
+        "loadError": "Failed to load reservations.",
+        "cancelSuccess": "Reservation cancelled and notification sent.",
+        "dateRequired": "Please select a date.",
+        "dateUnavailable": "Selected date is not available.",
+        "timeRequired": "Please select a 1-hour time slot.",
+        "descriptionRequired": "Please provide a brief description.",
+        "allTypes": "All Types",
+        "allStatuses": "All Statuses",
+        "noReservations": "No reservations found.",
+        "cancelButton": "Cancel Reservation",
+        "weekNoticeTooltip": "Cancellations require at least 7 days notice.",
+        "table": {
+            "client": "Client",
+            "type": "Type",
+            "eventType": "Event",
+            "date": "Date",
+            "time": "Time",
+            "description": "Description",
+            "status": "Status"
+        },
+        "cancelDialog": {
+            "title": "Cancel Reservation",
+            "reasonLabel": "Cancellation Reason",
+            "reasonRequired": "Please enter a cancellation reason.",
+            "cancelError": "Failed to cancel reservation.",
+            "close": "Close",
+            "confirm": "Confirm",
+            "cancelling": "Cancelling..."
+        },
+        "reasonDialog": {
+            "title": "Cancellation Reason",
+            "cancelledBy": "Cancelled by: {{actor}}"
         }
     }
 }

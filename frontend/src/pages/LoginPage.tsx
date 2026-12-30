@@ -129,7 +129,7 @@ export const LoginPage: React.FC = () => {
                                     <button
                                         type="submit"
                                         disabled={isSubmitting || isLocked}
-                                        className="w-full max-w-3xs border-solid rounded-md bg-white text-black font-medium py-3.5 px-6 hover:bg-neutral-200 transition duration-200 space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="w-full max-w-3xs border-solid rounded-sm! bg-white text-black font-medium py-3.5 px-6 hover:bg-neutral-200 transition duration-200 space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         {isSubmitting ? (
                                             <span>{t('loginPage.loginStatus')}</span>

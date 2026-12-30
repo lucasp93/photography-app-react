@@ -280,7 +280,7 @@ export const SignUpPage: React.FC = () => {
                                     <button
                                         type="submit"
                                         disabled={isSubmitting}
-                                        className="w-full max-w-3xs border-solid rounded-md bg-white text-black font-medium py-3.5 px-6 hover:bg-neutral-200 transition duration-200 space-x-2 disabled:opacity-50"
+                                        className="w-full max-w-3xs border-solid rounded-md! bg-white text-black font-medium py-3.5 px-6 hover:bg-neutral-200 transition duration-200 space-x-2 disabled:opacity-50"
                                     >
                                         {isSubmitting ? (
                                             <span>{t('loginPage.createAccountStatus')}</span>

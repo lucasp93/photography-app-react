@@ -24,6 +24,9 @@ import { DiscountListPage } from '../pages/DiscountListPage';
 import { AnnouncementListPage } from '../pages/AnnouncementListPage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { FeaturedPhotosPage } from '../pages/FeaturedPhotosPage';
+import { ReservationPage } from '../pages/ReservationPage';
+import { AdminReservationListPage } from '../pages/AdminReservationListPage';
+import { UserReservationListPage } from '../pages/UserReservationListPage';
 
 function AppRoutes() {
     return (
@@ -32,6 +35,7 @@ function AppRoutes() {
             <Route path="*" element={<Navigate to="/" replace />} />
             <Route path="/portfolio/:event_name" element={<AlbumsPage />} />
             <Route path='/contact' element={<ContactPage />} />
+            <Route path='/reservations' element={<ReservationPage />} />
             <Route path='/info/experience' element={<ExperiencePage />} />
             <Route path='/info/testimonials' element={<TestimonialsPage />} />
             <Route path="/albums/:album_id" element={<AlbumPhotosPage />} />
@@ -45,10 +49,12 @@ function AppRoutes() {
             {/* Unauthenticated users attempting to access any child route will be redirected to "/" */}
             <Route element={<ProtectedRoute redirectTo="/" />}>
                 <Route path='/my-orders' element={<UserOrderListPage />} />
+                <Route path='/my-reservations' element={<UserReservationListPage />} />
                 <Route path='/admin/albums' element={<AlbumListPage />} />
                 <Route path='/admin/photos' element={<PhotoListPage />} />
                 <Route path='/admin/users' element={<UserListPage />} />
                 <Route path='/admin/orders' element={<OrderListPage />} />
+                <Route path='/admin/reservations' element={<AdminReservationListPage />} />
                 <Route path='/admin/discounts' element={<DiscountListPage />} />
                 <Route path='/admin/settings' element={<SettingsPage />} />
                 <Route path='/admin/featured' element={<FeaturedPhotosPage />} />

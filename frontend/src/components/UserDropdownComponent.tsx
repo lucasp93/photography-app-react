@@ -54,6 +54,9 @@ export const UserDropdownComponent: React.FC = () => {
             case 'Orders':
                 navigate('/admin/orders');
                 break;
+            case 'Reservations':
+                navigate('/admin/reservations');
+                break;
             case 'Discounts':
                 navigate('/admin/discounts');
                 break;
@@ -62,6 +65,9 @@ export const UserDropdownComponent: React.FC = () => {
                 break;
             case 'MyOrders':
                 navigate('/my-orders');
+                break;
+            case 'MyReservations':
+                navigate('/my-reservations');
                 break;
             case 'Statistics':
                 navigate('/admin/statistics');
@@ -109,7 +115,25 @@ export const UserDropdownComponent: React.FC = () => {
                     </IconButton>
                 </Tooltip>
             </Box>
-            <Menu sx={{ mt: '45px' }} anchorEl={anchorElUser} open={Boolean(anchorElUser)} onClose={handleCloseUserMenu} anchorOrigin={{ vertical: 'top', horizontal: 'right' }} transformOrigin={{ vertical: 'top', horizontal: 'right' }}>
+            <Menu
+                sx={{ mt: '45px' }}
+                anchorEl={anchorElUser}
+                open={Boolean(anchorElUser)}
+                onClose={handleCloseUserMenu}
+                anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+                transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+                slotProps={{
+                    paper: {
+                        sx: {
+                            scrollbarWidth: 'none',
+                            msOverflowStyle: 'none',
+                            '&::-webkit-scrollbar': {
+                                display: 'none',
+                            },
+                        },
+                    },
+                }}
+            >
                 {isAuthenticated && user?.role === "admin" ? adminMenuItems.map((setting) => (
                     setting != 'Login' ?
                         <MenuItem key={setting} onClick={() => {
