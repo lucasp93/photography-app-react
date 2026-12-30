@@ -621,6 +621,12 @@
         "reasonDialog": {
             "title": "Cancellation Reason",
             "cancelledBy": "Cancelled by: {{actor}}"
+        },
+        "calendar": {
+            "eventLegend": "Event (Full day unavailable)",
+            "meetingLegend": "Meeting (Check available hours)",
+            "eventBooked": "Booked for a full-day event",
+            "meetingBooked": "Has meeting booking(s)"
         }
     }
 }

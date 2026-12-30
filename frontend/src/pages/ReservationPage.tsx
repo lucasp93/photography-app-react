@@ -17,12 +17,15 @@ import { useAuth } from '../context/AuthContext';
 import { useAppSettings } from '../hooks/useAppSettings';
 import type {
     ReservationAvailability,
+    ReservationMonthAvailability,
     ReservationType,
 } from '../interfaces/interfaces';
 import {
     createReservation,
+    getMonthAvailability,
     getReservationAvailability,
 } from '../services/reservationService';
+import { ReservationCalendar } from '../components/ReservationCalendar';
 
 const MAX_DESCRIPTION_LENGTH = 200;
 const MEETING_SLOTS = [
@@ -63,6 +66,13 @@ export const ReservationPage: React.FC = () => {
         useState<ReservationType>('meeting');
     const [eventType, setEventType] = useState<string>('');
     const [date, setDate] = useState<string>(today);
+    const [visibleMonth, setVisibleMonth] = useState<string>(today.slice(0, 7));
+    const [monthAvailability, setMonthAvailability] =
+        useState<ReservationMonthAvailability>({
+            month: today.slice(0, 7),
+            event_dates: [],
+            meeting_dates: [],
+        });
     const [startTime, setStartTime] = useState<string>('');
     const [description, setDescription] = useState<string>('');
     const [availability, setAvailability] =
@@ -71,6 +81,28 @@ export const ReservationPage: React.FC = () => {
     const [submitting, setSubmitting] = useState<boolean>(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const [successMessage, setSuccessMessage] = useState<string | null>(null);
+
+    useEffect(() => {
+        let active = true;
+        getMonthAvailability(visibleMonth)
+            .then((data) => {
+                if (active) {
+                    setMonthAvailability(data);
+                }
+            })
+            .catch(() => {
+                if (active) {
+                    setMonthAvailability({
+                        month: visibleMonth,
+                        event_dates: [],
+                        meeting_dates: [],
+                    });
+                }
+            });
+        return () => {
+            active = false;
+        };
+    }, [visibleMonth]);
 
     useEffect(() => {
         if (!date) {
@@ -158,8 +190,12 @@ export const ReservationPage: React.FC = () => {
             setSuccessMessage(t('reservationsPage.createSuccess'));
             setDescription('');
             setStartTime('');
-            const updated = await getReservationAvailability(date);
-            setAvailability(updated);
+            const [updatedDay, updatedMonth] = await Promise.all([
+                getReservationAvailability(date),
+                getMonthAvailability(visibleMonth),
+            ]);
+            setAvailability(updatedDay);
+            setMonthAvailability(updatedMonth);
         } catch (err) {
             console.error('Failed to create reservation:', err);
             setErrorMessage(t('reservationsPage.createError'));
@@ -227,33 +263,25 @@ export const ReservationPage: React.FC = () => {
                             </ToggleButtonGroup>
                         </Box>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <TextField
-                                label={t('reservationsPage.dateLabel')}
-                                type="date"
-                                value={date}
-                                onChange={(e) => {
-                                    setDate(e.target.value);
-                                    setStartTime('');
-                                    setErrorMessage(null);
-                                }}
-                                slotProps={{
-                                    inputLabel: { shrink: true },
-                                    htmlInput: { min: today },
-                                }}
-                                sx={{
-                                    '& input': {
-                                        colorScheme: 'light',
-                                    },
-                                    '& input::-webkit-calendar-picker-indicator': {
-                                        opacity: 1,
-                                        cursor: 'pointer',
-                                    },
-                                }}
-                                size="small"
-                                required
-                                fullWidth
-                            />
+                        <div className="flex flex-col gap-4">
+                            <Box>
+                                <Typography variant="subtitle2" className="mb-2 font-semibold">
+                                    {t('reservationsPage.dateLabel')}
+                                </Typography>
+                                <ReservationCalendar
+                                    selectedDate={date}
+                                    onSelectDate={(iso) => {
+                                        setDate(iso);
+                                        setStartTime('');
+                                        setErrorMessage(null);
+                                    }}
+                                    eventDates={monthAvailability.event_dates}
+                                    meetingDates={monthAvailability.meeting_dates}
+                                    reservationType={reservationType}
+                                    minDate={today}
+                                    onMonthChange={setVisibleMonth}
+                                />
+                            </Box>
 
                             <TextField
                                 select

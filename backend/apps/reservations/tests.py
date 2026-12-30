@@ -82,6 +82,26 @@ class TestReservationsAPI:
         assert avail.data["full_day_booked"] is False
         assert "10:00" in avail.data["booked_hours"]
 
+        # Monthly availability distinguishes event vs meeting dates
+        event_date = self.future_date + timedelta(days=1)
+        Reservation.objects.create(
+            user=self.user,
+            reservation_type="event",
+            event_type="weddings",
+            date=event_date,
+            start_time="10:00",
+            end_time="17:00",
+            description="Full day event.",
+        )
+        month_str = self.future_date.strftime("%Y-%m")
+        month_avail = self.client.get(
+            f"{reverse('reservation-availability')}?month={month_str}"
+        )
+        assert month_avail.status_code == 200
+        assert str(self.future_date) in month_avail.data["meeting_dates"]
+        if event_date.month == self.future_date.month:
+            assert str(event_date) in month_avail.data["event_dates"]
+
     def test_user_cancel_requires_one_week_notice_and_sends_email(self):
         self.client.force_authenticate(user=self.user)
         soon = Reservation.objects.create(

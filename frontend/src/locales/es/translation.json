@@ -623,6 +623,12 @@
         "reasonDialog": {
             "title": "Motivo de Cancelación",
             "cancelledBy": "Cancelada por: {{actor}}"
+        },
+        "calendar": {
+            "eventLegend": "Evento (Día completo ocupado)",
+            "meetingLegend": "Reunión (Ver horarios disponibles)",
+            "eventBooked": "Reservado por un evento de día completo",
+            "meetingBooked": "Tiene reunión(es) reservada(s)"
         }
     }
 }

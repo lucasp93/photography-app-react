@@ -69,15 +69,22 @@ class ReservationViewSet(viewsets.ModelViewSet):
 
     @extend_schema(
         tags=["Reservations"],
-        summary="Check booked dates and time slots",
+        summary="Check booked dates and time slots (by ?date=YYYY-MM-DD or ?month=YYYY-MM)",
         responses={
             200: inline_serializer(
                 name="ReservationAvailabilityResponse",
                 fields={
-                    "date": drf_serializers.DateField(),
-                    "full_day_booked": drf_serializers.BooleanField(),
+                    "date": drf_serializers.DateField(required=False),
+                    "full_day_booked": drf_serializers.BooleanField(required=False),
                     "booked_hours": drf_serializers.ListField(
-                        child=drf_serializers.CharField()
+                        child=drf_serializers.CharField(), required=False
+                    ),
+                    "month": drf_serializers.CharField(required=False),
+                    "event_dates": drf_serializers.ListField(
+                        child=drf_serializers.CharField(), required=False
+                    ),
+                    "meeting_dates": drf_serializers.ListField(
+                        child=drf_serializers.CharField(), required=False
                     ),
                 },
             )
@@ -85,10 +92,50 @@ class ReservationViewSet(viewsets.ModelViewSet):
     )
     @action(detail=False, methods=["get"], url_path="availability")
     def availability(self, request):
+        month_param = request.query_params.get("month")
+        if month_param:
+            try:
+                year_str, mon_str = month_param.split("-")
+                year, month = int(year_str), int(mon_str)
+                if not (1 <= month <= 12):
+                    raise ValueError
+            except ValueError:
+                return Response(
+                    {"detail": "Query parameter 'month' must be in YYYY-MM format."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+            active_month = Reservation.objects.filter(
+                date__year=year,
+                date__month=month,
+                status="confirmed",
+            )
+            event_dates = sorted(
+                {
+                    r.date.isoformat()
+                    for r in active_month.filter(reservation_type="event")
+                }
+            )
+            meeting_dates = sorted(
+                {
+                    r.date.isoformat()
+                    for r in active_month.filter(reservation_type="meeting")
+                    if r.date.isoformat() not in event_dates
+                }
+            )
+            return Response(
+                {
+                    "month": month_param,
+                    "event_dates": event_dates,
+                    "meeting_dates": meeting_dates,
+                },
+                status=status.HTTP_200_OK,
+            )
+
         date_param = request.query_params.get("date")
         if not date_param:
             return Response(
-                {"detail": "Query parameter 'date' (YYYY-MM-DD) is required."},
+                {"detail": "Query parameter 'date' (YYYY-MM-DD) or 'month' (YYYY-MM) is required."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 

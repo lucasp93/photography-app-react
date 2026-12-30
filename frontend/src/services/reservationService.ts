@@ -1,6 +1,7 @@
 import type {
     Reservation,
     ReservationAvailability,
+    ReservationMonthAvailability,
     ReservationType,
 } from '../interfaces/interfaces';
 import { ApiUrls } from '../utils/ApiUrls';
@@ -27,6 +28,14 @@ export async function getReservationAvailability(
 ): Promise<ReservationAvailability> {
     return api.apiGet<ReservationAvailability>(
         `${ApiUrls.reservationAvailability}?date=${encodeURIComponent(date)}`
+    );
+}
+
+export async function getMonthAvailability(
+    month: string
+): Promise<ReservationMonthAvailability> {
+    return api.apiGet<ReservationMonthAvailability>(
+        `${ApiUrls.reservationAvailability}?month=${encodeURIComponent(month)}`
     );
 }
 

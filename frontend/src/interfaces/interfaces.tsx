@@ -111,6 +111,12 @@ export interface ReservationAvailability {
     booked_hours: string[];
 }
 
+export interface ReservationMonthAvailability {
+    month: string;
+    event_dates: string[];
+    meeting_dates: string[];
+}
+
 export interface Announcement {
     id: string | number;
     text_en: string;
